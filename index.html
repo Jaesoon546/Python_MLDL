@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python 머신러닝·딥러닝 학습노트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* R 학습노트와 같은 디자인: 빨강 = 행·앞 피연산자, 파랑 = 열·뒤 피연산자 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e7e9ee);--mute:light-dark(#596070,#9aa3b3);--rule:light-dark(#dde1e8,#2a303b);--panel:light-dark(#f5f6f8,#171b23);--row:light-dark(#c1121f,#ff6f76);--col:light-dark(#0b4f8a,#72b4ff);--rowbg:light-dark(#fce8e9,#3b1619);--colbg:light-dark(#e4eef8,#11283f);--f2:light-dark(#ffffff,#222834);--f3:light-dark(#dfe3ea,#0c0f14)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 Literata,"Noto Serif KR",serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px);border-top:1px solid var(--rule)}
+.wrap{max-width:1140px;margin:0 auto}
+h1,h2,h3{font-family:Literata,"Noto Serif KR",serif;line-height:1.15;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,48px);font-weight:700}
+h2{font-size:clamp(25px,3.2vw,32px);font-weight:700}
+h3{font-size:20px;font-weight:600;margin-top:1.4em}
+p{margin:0 0 1em;max-width:68ch}
+.lede{font-size:18px;color:var(--mute);max-width:60ch}
+.rt{color:var(--row);font-weight:600}.ct{color:var(--col);font-weight:600}
+nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);background:var(--bg);border-top:1px solid var(--rule);white-space:nowrap}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;padding:8px 12px;border-radius:999px;border:1px solid var(--rule)}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--ink)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+pre,.scroll{overflow-x:auto}
+code{font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.code{position:relative;margin:0 0 1.2em}
+.code pre{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:14px 16px;margin:0}
+.code pre code{overflow-wrap:normal}
+.copy{position:absolute;top:6px;right:6px;font:13px Literata,"Noto Serif KR",serif;padding:4px 10px;border-radius:6px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:18px}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;border-bottom:1.5px solid var(--ink)}
+td.n{text-align:right;white-space:nowrap}
+.tbl{overflow-x:auto;margin:0 0 1.4em}
+/* matrices */
+.mat{--cs:clamp(34px,8.6vw,50px);display:inline-grid;grid-template-columns:repeat(var(--n),var(--cs));gap:4px;padding:5px 6px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:7px;vertical-align:middle}
+.mat .cell{width:var(--cs);height:var(--cs);display:grid;place-items:center;font:500 17px Literata,serif;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:4px;padding:0;transition:background .2s,color .2s}
+.mat.sm{--cs:30px;gap:2px;padding:3px 4px}
+.mat.sm .cell{font-size:14.5px;border-color:transparent;background:transparent}
+.mat.aug .cell[data-j="3"]{margin-left:8px;box-shadow:-6px 0 0 -4.5px var(--ink)}
+.mat.sm.aug{--cs:36px}
+.mat .cell.r{background:var(--rowbg);color:var(--row);border-color:var(--row)}
+.mat .cell.k{background:var(--colbg);color:var(--col);border-color:var(--col)}
+.mat .cell.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mat .cell.hl{background:var(--rowbg);color:var(--row)}
+button.cell{cursor:pointer}
+button.cell:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--col);outline-offset:2px}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:0 0 1em}
+.op{font-size:22px;color:var(--mute)}
+/* hero */
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:20px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.falk{display:grid;grid-template-columns:auto auto;gap:10px;justify-content:start;align-items:start}
+.falk .lab{font-size:14px;color:var(--mute);align-self:end;justify-self:end;text-align:right;line-height:1.3}
+.big{font-size:clamp(30px,4.4vw,44px);font-weight:600;line-height:1.1;margin:0 0 .4em}
+.readout p{margin:0 0 .5em}
+.sum{font-size:20px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font:15px Literata,"Noto Serif KR",serif;cursor:pointer}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.note{font-size:14px;color:var(--mute)}
+/* figures */
+.fig{position:relative;min-height:340px}
+.fig.sm{min-height:200px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:14px Literata,"Noto Serif KR",serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.gl{stroke:var(--rule);stroke-width:1}.gl.ax{stroke:var(--mute);stroke-width:1.3}
+.va{stroke:var(--row);stroke-width:3}.vb{stroke:var(--col);stroke-width:3}
+.pj{stroke:var(--col);stroke-width:9;opacity:.25;stroke-linecap:round}
+.dash{stroke:var(--mute);stroke-width:1.5;stroke-dasharray:4 4}
+.arc{fill:none;stroke:var(--ink);stroke-width:1.5}
+.ln{stroke-width:2.6;fill:none}.l1{stroke:var(--row)}.l2{stroke:var(--col)}.dsh{stroke-dasharray:9 7;stroke-width:4}
+.pt{fill:var(--ink)}
+.par{fill:color-mix(in srgb,var(--row) 20%,transparent);stroke:var(--row);stroke-width:2}
+.par.flip{fill:color-mix(in srgb,var(--col) 20%,transparent);stroke:var(--col)}
+.uc{fill:none;stroke:var(--mute);stroke-width:1.3}.ucirc{fill:none;stroke:var(--rule);stroke-width:1.3;stroke-dasharray:3 4}.eline{stroke:var(--ink);stroke-width:1.4;stroke-dasharray:7 5;opacity:.55}
+.stackbar{display:flex;height:44px;border-radius:6px;overflow:hidden;margin:10px 0 6px}.stackbar div{display:grid;place-items:center;color:#fff;font-size:15px;white-space:nowrap;padding:0 8px}
+.gmat{display:inline-grid;grid-template-columns:repeat(2,5.2em);gap:6px;padding:6px 8px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:7px;vertical-align:middle}
+.gmat input{width:100%}
+.tog{display:flex;flex-wrap:wrap;gap:4px 14px;margin:6px 0}
+.tog label{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px;cursor:pointer}
+.tog input{width:20px;height:20px;accent-color:var(--ink)}
+#gSvg{touch-action:none;cursor:crosshair}
+.cmp{stroke:var(--mute);stroke-width:2;stroke-dasharray:5 4}
+.fan{stroke:var(--mute);stroke-width:1;stroke-dasharray:3 3;opacity:.7}
+.dv{fill:var(--row)}.da{fill:var(--col)}
+.mpar{fill:color-mix(in srgb,var(--row) 14%,transparent);stroke:var(--row);stroke-width:1.5}.ppar{fill:color-mix(in srgb,var(--col) 14%,transparent);stroke:var(--col);stroke-width:1.5}.vb2{stroke:var(--col);stroke-width:2.2;opacity:.75}.va2{stroke:var(--row);stroke-width:2.2;opacity:.75}
+.usq{fill:none;stroke:var(--mute);stroke-dasharray:4 4}
+.cf1{fill:var(--panel);stroke:var(--ink);stroke-width:1}.cf2{fill:var(--f2);stroke:var(--ink);stroke-width:1}.cf3{fill:var(--f3);stroke:var(--ink);stroke-width:1}
+.hi{fill:var(--rowbg);stroke:var(--row);stroke-width:1.6}
+.ctrl{display:grid;grid-template-columns:auto minmax(0,1fr) 3.6em;gap:6px 12px;align-items:center;margin:12px 0}
+.ctrl label{font-size:15px;white-space:nowrap}
+.ctrl output{text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;accent-color:var(--ink)}
+input[type=number]{font:16px Literata,serif;width:4.2em;min-height:44px;padding:6px 8px;border:1px solid var(--mute);border-radius:6px;background:var(--bg);color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;margin:8px 0}
+.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+/* bars */
+.bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 12px;align-items:center;margin:8px 0 14px}
+.bar{height:22px;background:var(--row);border-radius:3px}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* dimension blocks */
+.dims{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0}
+.blk{display:inline-block;border:2px solid var(--ink);border-radius:3px;background:var(--panel);vertical-align:middle}
+.blk.a{border-color:var(--row);background:var(--rowbg)}.blk.b{border-color:var(--col);background:var(--colbg)}
+.ok{color:var(--col);font-weight:600}.bad{color:var(--row);font-weight:600}
+.pipe{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 14px;font-size:15.5px}
+.pipe span{border:1px solid var(--rule);border-radius:6px;padding:4px 10px;background:var(--panel);white-space:nowrap}
+.pipe b{white-space:nowrap}
+/* types */
+.types{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
+.type{border:1px solid var(--rule);border-radius:10px;padding:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-content:start}
+.type h3{margin:0;grid-column:2;font-size:19px}
+.type .pat{grid-row:1/span 3;display:inline-grid;gap:2px;align-self:start}
+.type .pat i{width:22px;height:22px;display:grid;place-items:center;font:normal 11.5px Literata,serif;border-radius:2px;background:var(--panel);color:var(--mute)}
+.type .pat i.v{background:var(--ink);color:var(--bg)}
+.type .pat i.o{background:var(--row);color:#fff}
+.type .pat i.p{background:var(--col);color:#fff}
+.type .pat i.q{background:var(--rowbg);color:var(--row)}
+.type .def{grid-column:2;margin:0;font-size:15px;color:var(--mute)}
+.type ul{grid-column:1/-1;margin:8px 0 0;padding-left:1.2em;font-size:15px}
+.type li{margin:2px 0}
+.type .gain{grid-column:1/-1;margin:6px 0 0;font-size:14.5px;border-top:1px solid var(--rule);padding-top:8px}
+/* tidy / sql / join */
+.sqlgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:820px){.sqlgrid{grid-template-columns:minmax(0,1fr)}}
+.sqlgrid h4{margin:0 0 6px;font-size:15px;color:var(--mute);font-weight:600}
+.codeview{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:10px 0;font:14px/1.75 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}
+.codeview div{padding:0 14px;white-space:pre;border-left:3px solid transparent}
+.codeview div b{display:inline-block;min-width:1.6em;color:var(--mute);font-weight:400}
+.codeview div.on{background:var(--rowbg);border-left-color:var(--row);color:var(--row)}
+.codeview div.on b{color:var(--row);font-weight:700}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.steps .btn{min-width:44px}
+.jgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start}
+@media(max-width:820px){.jgrid{grid-template-columns:minmax(0,1fr)}}
+.jt{border-collapse:collapse;width:100%;font-size:14.5px}
+.jt th,.jt td{padding:6px 8px;border-bottom:1px solid var(--rule);text-align:left;white-space:nowrap}
+.jt th{border-bottom:1.5px solid var(--ink)}
+.jt tr.hit td{background:var(--colbg)}
+.jt tr.miss td{background:var(--rowbg)}
+.jt tr.out td{color:var(--mute);text-decoration:line-through}
+.jt td.na{color:var(--row);font-style:italic}
+.jt td.key{font-weight:600}
+.legend i.swatch{width:14px;height:14px}
+.swatch{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;border:1px solid var(--rule)}
+.warnbox{border-left:4px solid var(--row);background:var(--rowbg);padding:12px 16px;border-radius:0 8px 8px 0;margin:0 0 1.2em}
+.warnbox p{margin:0 0 .5em;max-width:none}.warnbox p:last-child{margin:0}
+.wl{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.2fr);gap:12px;align-items:center}
+@media(max-width:700px){.wl{grid-template-columns:minmax(0,1fr)}}
+.wl .arr{font-size:16px;color:var(--mute);text-align:center}
+/* regex tester */
+.rxform{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center;margin:0 0 12px}
+.rxform label{font-size:15px;white-space:nowrap}
+.rxform input[type=text],.rxform select,.rxform textarea{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;min-height:44px;padding:8px 10px;border:1px solid var(--mute);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+.rxform input:disabled{opacity:.45}
+.rxform input[type=checkbox]{width:22px;height:22px;accent-color:var(--ink)}
+#rxPre .btn{min-height:40px;padding:6px 12px;font-size:14px}
+/* mask */
+.mask{display:inline-grid;grid-template-columns:auto repeat(5,minmax(52px,auto));gap:3px;font-size:14px}
+.mask div{padding:8px 6px;text-align:center;border-radius:3px;white-space:nowrap}
+.mask .on{background:var(--rowbg);color:var(--row);font-weight:600}
+.mask .off{background:var(--panel);color:var(--mute)}
+.mask .hd{color:var(--mute)}
+details{border:1px solid var(--rule);border-radius:8px;padding:10px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+ol.quiz>li{margin:0 0 12px}
+.strip{width:100%;height:auto;display:block;margin:0 0 6px}
+.bars>span:first-child,.bars>span{white-space:nowrap}
+.cube{max-width:390px;width:100%;height:auto;display:block}
+@media(max-width:600px){table{font-size:13.5px}th,td{padding:7px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);font-size:12.5px;white-space:normal}.stack td:empty{display:none}.falk .lab{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.mat .cell{transition:none}}
+.part-band{background:var(--panel)}.part-band .part-h{margin-bottom:.3em}.part-band p:last-child{margin-bottom:0;color:var(--mute)}
+.part-no{font-size:14px;font-weight:600;letter-spacing:.08em;color:var(--row);margin:0 0 .2em}
+.road{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 1.4em}.part-card{border:1px solid var(--rule);border-radius:10px;padding:14px 16px;background:var(--panel)}.part-card p{margin:0 0 .4em;font-size:15px}.part-title{font-size:19px;font-weight:700}
+@media(max-width:760px){.road{grid-template-columns:1fr}}
+nav .nav-part{font-weight:700;color:var(--row)}
+
+.hero .mat{--cs:clamp(48px,10vw,64px)}
+.hero .mat .cell{font-size:22px}
+#slOut{font-size:14.5px;line-height:1.55}
+footer.band{padding-block:24px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band" style="border-top:0">
+<div class="wrap">
+<h1>Python 머신러닝·딥러닝 학습노트</h1>
+<p class="lede">R 수업을 마치고 Python으로 다시 시작해요. 머신러닝·딥러닝의 모든 데이터는 결국 <b>ndarray</b>(NumPy 배열)로 들어가기 때문에 1부는 NumPy예요. R 학습노트와 같은 규칙으로 <span class="rt">빨강은 행·axis 1 방향·앞 피연산자</span>, <span class="ct">파랑은 열·axis 0 방향·뒤 피연산자</span>를 뜻해요. 수업 코드는 <a href="python_begin/Python_programing_1.py">python_begin/Python_programing_1.py</a>에 있어요.</p>
+<div class="hero">
+  <div>
+    <div class="mat" id="hx" style="--n:3" aria-label="arr 2×3 행렬"></div>
+    <p class="note" style="margin-top:8px">arr = np.array([[1,2,3],[4,5,6]]) · shape (2, 3)</p>
+  </div>
+  <div class="readout">
+    <p class="big" id="hxRes">[2.5 3.5 4.5]</p>
+    <p><code id="hxCode">arr.mean(axis=0)</code> → shape <b id="hxShape">(3,)</b></p>
+    <div class="btns" role="group" aria-label="axis 선택">
+      <button class="btn" type="button" data-ax="0" aria-pressed="true">axis=0</button>
+      <button class="btn" type="button" data-ax="1" aria-pressed="false">axis=1</button>
+      <button class="btn" type="button" data-ax="n" aria-pressed="false">axis 없음</button>
+    </div>
+    <div class="btns" role="group" aria-label="함수 선택">
+      <button class="btn" type="button" data-fn="mean" aria-pressed="true">mean</button>
+      <button class="btn" type="button" data-fn="sum" aria-pressed="false">sum</button>
+      <button class="btn" type="button" data-fn="max" aria-pressed="false">max</button>
+    </div>
+    <p class="note" id="hxNote">axis=0은 위→아래(행 번호가 바뀌는 방향)로 접어요. 같은 색 칸끼리 하나로 합쳐지고, <b>지정한 축(길이 2)이 사라져</b> 결과 shape이 (3,)이 돼요.</p>
+  </div>
+</div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="목차">
+<a href="#map">흐름</a><a href="#part1" class="nav-part">1부</a><a href="#why">왜 ndarray</a><a href="#attr">속성·dtype</a><a href="#create">만들기</a><a href="#random">난수</a><a href="#axis">axis</a><a href="#reshape">reshape·차원</a><a href="#index">인덱싱</a><a href="#method">함수 vs 메서드</a><a href="#ops">연산·행렬곱</a><a href="#bcast">브로드캐스팅</a><a href="#vector">벡터화·ufunc</a><a href="#rpy">R ↔ Python</a><a href="#cheat">명령어</a><a href="#quiz">확인 문제</a>
+</nav>
+
+<section class="band" id="map"><div class="wrap">
+<h2>이 노트의 흐름: NumPy → 데이터 → 머신러닝 → 딥러닝</h2>
+<p>수업이 진행되면 부를 하나씩 추가해요. 지금은 1부(12/08)만 있어요. R 노트에서 손으로 계산한 행렬·통계가 여기서는 배열 연산 한 줄로 바뀌어요.</p>
+<div class="road">
+<div class="part-card"><p class="part-no">1부 · 12/08</p><p class="part-title">NumPy ndarray 기초</p><p><a href="#why">왜 ndarray</a> · <a href="#attr">속성·dtype</a> · <a href="#create">만들기</a> · <a href="#random">난수</a> · <a href="#axis">axis</a> · <a href="#reshape">reshape</a> · <a href="#index">인덱싱</a> · <a href="#method">함수 vs 메서드</a> · <a href="#ops">행렬곱</a> · <a href="#bcast">브로드캐스팅</a> · <a href="#vector">벡터화</a></p></div>
+<div class="part-card"><p class="part-no">다음 수업</p><p class="part-title">이어서 추가할 내용</p><p>수업 진도에 맞춰 부를 추가해요. 확실히 이어질 개념은 불리언 인덱싱, 선형대수(<code>np.linalg</code>), pandas예요.</p></div>
+</div>
+<div class="tbl"><table class="stack">
+<thead><tr><th>오늘 나온 곳</th><th>개념</th><th>R 노트에서 / 앞으로 쓰이는 곳</th></tr></thead>
+<tbody>
+<tr><td><a href="#ops">행렬곱 <code>@</code></a></td><td>(n, k) @ (k, m) → (n, m)</td><td>R의 <code>%*%</code>와 같아요. 딥러닝 선형층 y = Wx + b의 Wx</td></tr>
+<tr><td><a href="#axis">axis 집계</a></td><td>지정한 축이 사라져요</td><td>R의 <code>colMeans</code>·<code>rowMeans</code>·<code>apply(m, 2, f)</code>. 표준화 X − X.mean(axis=0)</td></tr>
+<tr><td><a href="#bcast">브로드캐스팅</a></td><td>길이 1인 축을 늘려 맞춰요</td><td>R의 재활용 규칙보다 엄격해요(맞지 않으면 바로 에러). 정규화·배치 연산</td></tr>
+<tr><td><a href="#attr">dtype</a></td><td>원소 하나의 크기와 종류</td><td>float64 → float32 → int8이 메모리 1/2 → 1/8, 모델 경량화(양자화)의 출발점</td></tr>
+<tr><td><a href="#reshape">reshape·transpose</a></td><td>원소는 그대로, 모양만 바꿔요</td><td>이미지 (H, W, C) → (C, H, W), 배치 축 추가 (1, …)</td></tr>
+<tr><td><a href="#random">난수 시드</a></td><td>같은 시드 + 같은 호출 순서 = 같은 값</td><td>R의 <code>set.seed()</code>. 학습/평가 분할, 가중치 초기화 재현</td></tr>
+</tbody></table></div>
+</div></section>
+
+<div class="band part-band" id="part1"><div class="wrap"><p class="part-no">1부</p><h2 class="part-h">NumPy ndarray 기초</h2><p>ndarray가 무엇이고(단일 dtype + 연속 메모리), 어떻게 만들고, 모양을 바꾸고, 잘라 내고, 계산하는지 봐요. 마지막에 반복문 대신 배열 연산을 써야 하는 이유를 속도로 확인해요.</p></div></div>
+
+<section class="band" id="why"><div class="wrap">
+<h2>ndarray는 같은 자료형의 값을 연속된 메모리에 담아요</h2>
+<p>NumPy는 SciPy, Matplotlib, pandas, scikit-learn의 바탕이고 PyTorch 텐서도 같은 개념이에요. 핵심은 두 가지예요.</p>
+<div class="two">
+<div class="panel">
+<h3 style="margin-top:0">파이썬 리스트</h3>
+<p>칸마다 <b>다른 곳에 흩어진 객체를 가리키는 주소</b>가 들어 있어요. 그래서 자료형을 섞을 수 있지만, 값 하나를 읽을 때마다 주소를 따라가고 자료형을 확인해야 해요.</p>
+<svg viewBox="0 0 320 120" class="strip" role="img" aria-label="리스트는 주소 배열이 흩어진 객체를 가리킴">
+<g font-size="13" font-family="ui-monospace,monospace" fill="currentColor">
+<rect x="10" y="10" width="60" height="30" class="cf1"/><rect x="70" y="10" width="60" height="30" class="cf1"/><rect x="130" y="10" width="60" height="30" class="cf1"/>
+<text x="26" y="30">주소</text><text x="86" y="30">주소</text><text x="146" y="30">주소</text>
+<rect x="20" y="78" width="46" height="30" class="cf2"/><text x="30" y="98">1</text>
+<rect x="150" y="84" width="58" height="30" class="cf2"/><text x="160" y="104">2.5</text>
+<rect x="240" y="60" width="70" height="30" class="cf2"/><text x="250" y="80">'a'</text>
+<line x1="40" y1="40" x2="42" y2="78" class="dash"/><line x1="100" y1="40" x2="176" y2="84" class="dash"/><line x1="160" y1="40" x2="250" y2="60" class="dash"/>
+</g></svg>
+</div>
+<div class="panel">
+<h3 style="margin-top:0">ndarray</h3>
+<p><b>header</b>(dtype, shape, strides)와 값이 <b>빈틈없이 붙은 데이터 블록</b>으로 되어 있어요. 원소 크기가 모두 같아서 i번째 값의 위치를 곱셈 한 번으로 계산하고, C 코드가 블록을 한 번에 훑어요.</p>
+<svg viewBox="0 0 320 120" class="strip" role="img" aria-label="ndarray는 header와 연속 데이터 블록">
+<g font-size="13" font-family="ui-monospace,monospace" fill="currentColor">
+<rect x="10" y="10" width="300" height="30" class="cf1"/><text x="20" y="30">header: int64 · shape (5,) · strides (8,)</text>
+<rect x="10" y="70" width="60" height="34" class="hi"/><rect x="70" y="70" width="60" height="34" class="hi"/><rect x="130" y="70" width="60" height="34" class="hi"/><rect x="190" y="70" width="60" height="34" class="hi"/><rect x="250" y="70" width="60" height="34" class="hi"/>
+<text x="36" y="92">0</text><text x="96" y="92">1</text><text x="156" y="92">2</text><text x="216" y="92">3</text><text x="276" y="92">4</text>
+<text x="14" y="118" font-size="11">8바이트씩 연속 →</text>
+</g></svg>
+</div>
+</div>
+<p style="margin-top:1em">그래서 <b>모든 원소는 dtype 하나</b>로 통일돼요. 섞어서 넣으면 NumPy가 모두 담을 수 있는 쪽으로 바꿔요(R 벡터의 자동 형 변환과 같은 원리).</p>
+<div class="code"><pre><code>np.array([1, 2.5, True]).dtype   # float64  (정수·bool → 실수)
+np.array([1, 2.5, 'a']).dtype    # &lt;U32     (숫자도 문자열로)
+np.array([1, True]).dtype        # int64</code></pre></div>
+<p>원소 하나를 꺼내면 파이썬 <code>int</code>가 아니라 <b>array scalar</b>(<code>np.int64</code>, <code>np.float64</code>)가 나와요. NumPy 2부터 노트북에서 <code>np.int64(49999995000000)</code>처럼 자료형과 함께 표시돼요. <code>print()</code>하면 숫자만 보여요.</p>
+</div></section>
+
+<section class="band" id="attr"><div class="wrap">
+<h2>속성 네 가지(ndim, dtype, shape, strides)로 배열의 모든 것을 알 수 있어요</h2>
+<div class="tbl"><table class="stack">
+<thead><tr><th>속성</th><th>뜻</th><th><code>np.arange(10)</code></th></tr></thead>
+<tbody>
+<tr><td><code>type(a)</code></td><td>그릇의 종류 (파이썬 내장 함수)</td><td><code>&lt;class 'numpy.ndarray'&gt;</code></td></tr>
+<tr><td><code>a.dtype</code></td><td>원소의 자료형</td><td><code>int64</code></td></tr>
+<tr><td><code>a.ndim</code></td><td>차원(축) 수</td><td><code>1</code></td></tr>
+<tr><td><code>a.shape</code></td><td>축마다 길이 (튜플)</td><td><code>(10,)</code></td></tr>
+<tr><td><code>a.size</code></td><td>전체 원소 수 = shape의 곱</td><td><code>10</code></td></tr>
+<tr><td><code>a.itemsize</code> = <code>a.dtype.itemsize</code></td><td>원소 1개의 바이트</td><td><code>8</code></td></tr>
+<tr><td><code>a.nbytes</code></td><td>데이터 전체 바이트 = itemsize × size</td><td><code>80</code></td></tr>
+<tr><td><code>a.strides</code></td><td>축마다 다음 원소로 가려면 건너뛸 바이트</td><td><code>(8,)</code></td></tr>
+<tr><td><code>a.dtype.type</code></td><td>원소를 꺼냈을 때의 타입</td><td><code>&lt;class 'numpy.int64'&gt;</code></td></tr>
+</tbody></table></div>
+
+<h3>strides 계산기: shape·dtype·order를 바꿔 보세요</h3>
+<div class="two">
+<div class="panel">
+<div class="rxform">
+<label for="stShape">shape</label><input type="text" id="stShape" value="2, 3, 4" inputmode="numeric">
+<label for="stType">dtype</label><select id="stType"><option value="1">int8 / bool (1바이트)</option><option value="4">int32 / float32 (4바이트)</option><option value="8" selected>int64 / float64 (8바이트)</option></select>
+<label for="stOrd">order</label><select id="stOrd"><option value="C" selected>C (행 우선, 기본)</option><option value="F">F (열 우선, R·Fortran)</option></select>
+</div>
+<div class="btns"><button class="btn" type="button" data-st="2, 3|8|C">수업 2×3 int64</button><button class="btn" type="button" data-st="3, 3|8|C">arr2d 3×3</button><button class="btn" type="button" data-st="2, 2|8|F">order='F' 2×2</button><button class="btn" type="button" data-st="2, 3, 4|4|C">(2,3,4) int32</button></div>
+</div>
+<div class="readout" aria-live="polite">
+<p class="big" id="stOut">(96, 32, 8)</p>
+<p id="stDetail"></p>
+<p class="note" id="stNote"></p>
+</div>
+</div>
+
+<h3>dtype 종류와 크기</h3>
+<div class="tbl"><table class="stack">
+<thead><tr><th>기본 타입</th><th>NumPy dtype</th><th>바이트</th><th>메모</th></tr></thead>
+<tbody>
+<tr><td>Boolean</td><td><code>bool</code></td><td class="n">1</td><td>비교 연산 결과</td></tr>
+<tr><td>정수</td><td><code>int8, int16, int32, int64</code></td><td class="n">1·2·4·8</td><td>정수 기본은 int64 (Windows 구버전은 int32)</td></tr>
+<tr><td>부호 없는 정수</td><td><code>uint8 … uint64</code></td><td class="n">1~8</td><td>이미지 픽셀 0~255 = uint8</td></tr>
+<tr><td>실수</td><td><code>float16, float32, float64</code></td><td class="n">2·4·8</td><td>NumPy 기본 float64, <b>PyTorch 기본 float32</b></td></tr>
+<tr><td>복소수</td><td><code>complex64, complex128</code></td><td class="n">8·16</td><td>FFT 결과</td></tr>
+<tr><td>문자열</td><td><code>np.str_ (&lt;U), np.bytes_ (S)</code></td><td class="n">가변</td><td><code>&lt;U32</code> = 최대 32글자 유니코드</td></tr>
+<tr><td>객체</td><td><code>object</code></td><td class="n">8</td><td>파이썬 객체 주소 → 느림, 피하기</td></tr>
+</tbody></table></div>
+<div class="code"><pre><code>a = np.arange(10)
+b = a.astype(np.float32)   # 새 배열을 돌려줌, a는 그대로 int64
+a.nbytes, b.nbytes         # (80, 40)  → 메모리 절반
+a = a.astype(np.float32)   # 바꾼 결과를 쓰려면 다시 담기</code></pre></div>
+<p class="note">float32 → int8로 바꾸면 원소당 4바이트 → 1바이트예요. 모델 양자화(경량화)가 메모리를 1/4로 줄이는 원리가 이 itemsize 차이예요.</p>
+</div></section>
+
+<section class="band" id="create"><div class="wrap">
+<h2>만들기 함수는 "무엇으로 채우나"와 "구간을 어떻게 나누나"로 고르세요</h2>
+<div class="tbl"><table class="stack">
+<thead><tr><th>함수</th><th>예</th><th>결과</th><th>주의</th></tr></thead>
+<tbody>
+<tr><td><code>np.array</code></td><td><code>np.array([[1,2],[3,4]])</code></td><td>리스트 → ndarray</td><td>중첩 리스트 길이가 같아야 2차원</td></tr>
+<tr><td><code>np.zeros</code> / <code>ones</code></td><td><code>np.zeros((2,3))</code></td><td>0 / 1로 채움</td><td>shape은 <b>튜플</b>. <code>zeros(2,3)</code>은 3이 dtype 자리라 에러. 기본 float64</td></tr>
+<tr><td><code>np.full</code></td><td><code>np.full((2,3), 7)</code></td><td>7로 채움</td><td>dtype은 넣은 값을 따라감(7 → int64, 7.0 → float64)</td></tr>
+<tr><td><code>np.empty</code></td><td><code>np.empty((2,2))</code></td><td><b>초기화 안 함</b></td><td>메모리에 남은 값(쓰레기 값)이 보임. 전부 덮어쓸 때만</td></tr>
+<tr><td><code>np.eye</code> / <code>identity</code></td><td><code>np.eye(3, k=1)</code></td><td>단위행렬</td><td><code>eye</code>는 직사각형·대각선 이동(k)·dtype 지원</td></tr>
+<tr><td><code>np.diag</code></td><td><code>np.diag([1,2,3])</code></td><td>1차원 → 대각행렬</td><td>2차원을 넣으면 반대로 <b>대각선 값을 꺼냄</b></td></tr>
+<tr><td><code>np.arange</code></td><td><code>np.arange(0, 1, 0.25)</code></td><td>[0. 0.25 0.5 0.75]</td><td><b>간격</b> 지정, 끝값 미포함, 소수 간격 가능</td></tr>
+<tr><td><code>np.linspace</code></td><td><code>np.linspace(0, 1, 5)</code></td><td>[0. 0.25 0.5 0.75 1.]</td><td><b>개수</b> 지정, 끝값 포함</td></tr>
+<tr><td><code>np.logspace</code></td><td><code>np.logspace(0, 3, 4)</code></td><td>[1. 10. 100. 1000.]</td><td>10<sup>a</sup> ~ 10<sup>b</sup>, 학습률 후보 만들 때</td></tr>
+<tr><td><code>zeros_like</code> 등</td><td><code>np.ones_like(a, dtype=float)</code></td><td>a와 같은 shape</td><td>dtype을 안 주면 a를 따라감</td></tr>
+<tr><td><code>np.ndarray(...)</code></td><td><code>np.ndarray((2,2), float, order='F')</code></td><td>생성자 직접 호출</td><td>empty처럼 초기화 안 됨. 보통은 위 함수들을 씀</td></tr>
+</tbody></table></div>
+<div class="warnbox"><p><b>소수 간격 arange는 개수가 흔들려요.</b> <code>np.arange(1, 1.3, 0.1)</code>은 끝값 1.3이 빠져야 하는데 부동소수점 오차 때문에 <code>[1. 1.1 1.2 1.3]</code>으로 4개가 나와요. 소수 구간은 <code>np.linspace(1, 1.3, 4)</code>처럼 개수로 정하세요.</p></div>
+<div class="warnbox"><p><b>in-place 메서드는 None을 돌려줘요.</b> <code>first = np.ndarray(...).fill(10)</code>이라고 쓰면 first는 None이에요. <code>fill</code>은 단독 줄로 쓰세요. 같은 결과를 한 줄로: <code>np.full((2,2), 10.0, order='F')</code></p></div>
+</div></section>
+
+<section class="band" id="random"><div class="wrap">
+<h2>난수는 Generator를 만들고, 시드로 재현해요</h2>
+<div class="two">
+<div>
+<div class="code"><pre><code>rng = np.random.default_rng(42)   # 시드 고정
+rng.random(3)            # [0.774 0.439 0.859]  균등 [0, 1)
+rng.normal(58, 11, 200)  # 정규분포 평균 58, 표준편차 11
+rng.uniform(0.1, 1.5, 200)  # 균등분포 0.1 ~ 1.5
+rng.integers(0, 10, 5)   # 정수 0 ~ 9
+rng.standard_normal((2, 2))  # 표준정규 (randn 대체)
+print(rng)               # Generator(PCG64)  ← 값이 아니라 생성기</code></pre></div>
+</div>
+<div>
+<p><b>rng는 주사위, <code>rng.random(3)</code>은 3번 굴린 결과</b>예요. <code>print(rng)</code>는 주사위 정보(알고리즘 PCG64)만 보여줘요.</p>
+<p>표본이 200개라 평균·표준편차가 지정값과 조금 달라요(수업 결과: 평균 57.77, 표준편차 9.69). 정규분포라 음수 나이도 이론상 나올 수 있으니 실제 데이터처럼 쓰려면 <code>np.clip(age, 18, 100).round()</code>로 다듬어요.</p>
+</div>
+</div>
+<h3>시드가 같아도 호출 순서가 다르면 값이 달라요</h3>
+<div class="tbl"><table class="stack">
+<thead><tr><th>코드</th><th>normal(58, 11, 3)의 처음 3개</th></tr></thead>
+<tbody>
+<tr><td><code>rng = default_rng(42)</code> → <code>rng.random(3)</code> → <code>rng.normal(...)</code> (수업 코드)</td><td>68.35, 36.54, 43.68</td></tr>
+<tr><td><code>rng = default_rng(42)</code> → 바로 <code>rng.normal(...)</code></td><td>61.35, 46.56, 66.25</td></tr>
+</tbody></table></div>
+<p>생성기는 내부 상태가 앞으로만 나아가요. 중간에 한 줄을 넣거나 노트북 셀을 순서 없이 다시 실행하면 뒤 값이 모두 바뀌어요. R의 <code>set.seed()</code>도 같은 성질이에요.</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>예전 방식 (전역 상태)</th><th>권장 방식 (Generator)</th></tr></thead>
+<tbody>
+<tr><td><code>np.random.seed(42)</code></td><td><code>rng = np.random.default_rng(42)</code></td></tr>
+<tr><td><code>np.random.rand(2, 2)</code> (인수 여러 개)</td><td><code>rng.random((2, 2))</code> (튜플)</td></tr>
+<tr><td><code>np.random.randn(2, 2)</code></td><td><code>rng.standard_normal((2, 2))</code></td></tr>
+<tr><td><code>np.random.randint(0, 10)</code></td><td><code>rng.integers(0, 10)</code></td></tr>
+</tbody></table></div>
+<div class="warnbox"><p><b>노트북은 셀의 마지막 줄 값만 자동으로 보여줘요.</b> <code>rng_unseeded.random(3)</code>이 중간 줄이면 계산만 하고 버려져요. 보려면 <code>print()</code>로 감싸거나 변수에 담으세요.</p></div>
+</div></section>
+
+<section class="band" id="axis"><div class="wrap">
+<h2>axis를 지정하면 그 축이 사라져요</h2>
+<p>맨 위 그림에서 확인한 규칙이에요. shape에서 지정한 자리의 숫자를 지우면 결과 shape이 돼요.</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>배열 shape</th><th>호출</th><th>결과 shape</th><th>뜻</th></tr></thead>
+<tbody>
+<tr><td>(2, 3)</td><td><code>mean(axis=0)</code></td><td>(3,)</td><td><span class="ct">열마다</span> 평균 = R <code>colMeans</code></td></tr>
+<tr><td>(2, 3)</td><td><code>mean(axis=1)</code></td><td>(2,)</td><td><span class="rt">행마다</span> 평균 = R <code>rowMeans</code></td></tr>
+<tr><td>(2, 3)</td><td><code>mean()</code></td><td>()</td><td>전체 평균 3.5 (스칼라)</td></tr>
+<tr><td>(2, 3, 4)</td><td><code>sum(axis=2)</code></td><td>(2, 3)</td><td>면·행마다 4개 열을 합침</td></tr>
+<tr><td>(2, 3)</td><td><code>mean(axis=0, keepdims=True)</code></td><td>(1, 3)</td><td>축을 길이 1로 남김 → 브로드캐스팅에 바로 쓰기 좋음</td></tr>
+</tbody></table></div>
+<div class="code"><pre><code>arr = np.array([[1,2,3],[4,5,6]])
+arr.mean(axis=0)            # 메서드           [2.5 3.5 4.5]
+np.mean(arr, axis=0)        # 함수             [2.5 3.5 4.5]
+np.mean([[1,2,3],[4,5,6]], axis=0)   # 리스트도 함수는 받아 줌
+# [[1,2,3],[4,5,6]].mean()  → AttributeError (리스트에는 mean 메서드가 없음)</code></pre></div>
+<p class="note">정수 배열이라도 mean의 결과는 float64예요.</p>
+</div></section>
+
+<section class="band" id="reshape"><div class="wrap">
+<h2>reshape은 원소 수를 지키면서 모양만 바꿔요</h2>
+<div class="two">
+<div>
+<div class="code"><pre><code>e = np.arange(24).reshape(2, 3, 4)   # 면, 행, 열
+e.reshape(1, 1, 1, 2, 3, 4)  # 6차원, 원소 24개 그대로
+e.reshape(-1, 4)             # -1 = 나머지 자동 → (6, 4)
+e.flatten()                  # (24,) 1차원
+np.arange(10).reshape(3, 3)  # ValueError: size 10 → (3,3) 불가</code></pre></div>
+<p>값은 <b>행 방향(C order)</b>으로 채워요. <code>np.arange(10).reshape(5, 2)</code>은 <code>[[0 1] [2 3] …]</code>이에요. R의 <code>matrix(0:9, 5, 2)</code>는 <b>열 방향</b>으로 채워서 <code>[[0 5] [1 6] …]</code>이 돼요.</p>
+</div>
+<div class="panel">
+<h3 style="margin-top:0">(2, 3, 4)는 3×4 행렬 2장</h3>
+<div class="dims">
+<div><div class="mat sm" style="--n:4" id="e0"></div><p class="note" style="text-align:center;margin:4px 0 0">면 0</p></div>
+<div><div class="mat sm" style="--n:4" id="e1"></div><p class="note" style="text-align:center;margin:4px 0 0">면 1</p></div>
+</div>
+<p class="note">출력에서 빈 줄이 첫 번째 축(면)이 바뀌는 곳이에요. 대괄호 겹 수 = ndim.</p>
+</div>
+</div>
+<h3>길이 1인 축 붙이기·떼기</h3>
+<div class="tbl"><table class="stack">
+<thead><tr><th>코드</th><th>shape 변화</th><th>쓰는 곳</th></tr></thead>
+<tbody>
+<tr><td><code>x[np.newaxis, :]</code> = <code>x[None, :]</code></td><td>(28, 28) → (1, 28, 28)</td><td>배치 축 추가</td></tr>
+<tr><td><code>np.expand_dims(x, axis=0)</code></td><td>(28, 28) → (1, 28, 28)</td><td>같은 효과, 위치를 숫자로</td></tr>
+<tr><td><code>v[:, None]</code> = <code>v.reshape(-1, 1)</code></td><td>(4,) → (4, 1)</td><td>세로 벡터 → 브로드캐스팅</td></tr>
+<tr><td><code>np.squeeze(e)</code></td><td>(1, 1, 1, 2, 3, 4) → (2, 3, 4)</td><td>길이 1인 축 모두 제거</td></tr>
+</tbody></table></div>
+<h3>전치: .T는 축을 전부 뒤집고, transpose는 순서를 지정해요</h3>
+<div class="tbl"><table class="stack">
+<thead><tr><th>코드</th><th>(2, 3, 4)에 적용</th><th>메모</th></tr></thead>
+<tbody>
+<tr><td><code>a.T</code></td><td>(4, 3, 2)</td><td>2차원에서는 행 ↔ 열 = R <code>t(m)</code></td></tr>
+<tr><td><code>a.transpose()</code></td><td>(4, 3, 2)</td><td>인수 없으면 .T와 같음</td></tr>
+<tr><td><code>a.transpose(0, 2, 1)</code></td><td>(2, 4, 3)</td><td>이미지 (H, W, C) → (C, H, W)는 <code>transpose(2, 0, 1)</code></td></tr>
+</tbody></table></div>
+<p>리스트에는 <code>.T</code>가 없어요. 중첩 반복문으로 만든 2차원 리스트는 <code>np.array(arr)</code>로 바꾼 뒤 전치하세요(안 하면 <code>AttributeError: 'list' object has no attribute 'transpose'</code>). 1차원 배열은 <code>.T</code>를 해도 (n,) 그대로예요.</p>
+<h3>복사본(copy)인가, 원본을 공유하는 view인가</h3>
+<div class="tbl"><table class="stack">
+<thead><tr><th>방법</th><th>메모리</th><th>결과를 고치면 원본도?</th></tr></thead>
+<tbody>
+<tr><td><code>reshape</code>, <code>.T</code>, 슬라이싱 <code>a[1:3]</code></td><td>가능하면 view</td><td class="bad">바뀜</td></tr>
+<tr><td><code>ravel()</code></td><td>가능하면 view</td><td class="bad">바뀜</td></tr>
+<tr><td><code>flatten()</code>, <code>.copy()</code>, <code>astype</code></td><td>항상 새 배열</td><td class="ok">안 바뀜</td></tr>
+</tbody></table></div>
+<div class="code"><pre><code>b = np.arange(6); c = b.reshape(2, 3)
+c[0, 0] = 100
+b[0]          # 100  ← reshape은 b와 메모리를 공유
+d = b.reshape(2, 3).copy()   # 원본을 지키려면 copy</code></pre></div>
+</div></section>
+
+<section class="band" id="index"><div class="wrap">
+<h2>인덱싱은 0부터, 슬라이스 끝값은 빼고, 정수를 쓰면 차원이 줄어요</h2>
+<p>수업의 <code>arr[i, j] = i*10 + j</code> 배열이에요. 십의 자리 = 행 번호, 일의 자리 = 열 번호라서 어느 칸이 골라졌는지 바로 보여요. 직접 입력하거나 버튼을 눌러 보세요.</p>
+<div class="two">
+<div>
+<div class="mat sm" style="--n:6;--cs:38px" id="sl" aria-label="6×6 배열"></div>
+</div>
+<div class="readout">
+<div class="rxform"><label for="slIn">arr[</label><input type="text" id="slIn" value="1:3, 2:" spellcheck="false" autocomplete="off"></div>
+<div class="btns" id="slPre"></div>
+<p class="big" id="slShape">shape (2, 4)</p>
+<p id="slOut" style="font-family:ui-monospace,monospace;white-space:pre;overflow-x:auto"></p>
+<p class="note" id="slNote"></p>
+</div>
+</div>
+<h3>수업 예제 (arr2d = 1~9의 3×3)</h3>
+<div class="tbl"><table class="stack">
+<thead><tr><th>코드</th><th>결과</th><th>shape</th><th>뜻</th></tr></thead>
+<tbody>
+<tr><td><code>arr2d[:2]</code></td><td>[[1 2 3] [4 5 6]]</td><td>(2, 3)</td><td>0~1행</td></tr>
+<tr><td><code>arr2d[0]</code></td><td>[1 2 3]</td><td>(3,)</td><td>0행</td></tr>
+<tr><td><code>arr2d[0][2]</code> / <code>arr2d[0, 2]</code></td><td>3</td><td>()</td><td>같은 값. <code>[0, 2]</code>가 한 번에 찾아가는 표준 방식</td></tr>
+<tr><td><code>arr2d[:2, 1:]</code></td><td>[[2 3] [5 6]]</td><td>(2, 2)</td><td>0~1행, 1열~끝</td></tr>
+<tr><td><code>arr2d[1, :2]</code></td><td>[4 5]</td><td>(2,)</td><td>1행, 0~1열</td></tr>
+<tr><td><code>arr2d[2, :1]</code></td><td>[7]</td><td>(1,)</td><td>슬라이스라 <b>배열</b>로 남음</td></tr>
+<tr><td><code>arr2d[2, 0]</code></td><td>7</td><td>()</td><td>정수라 <b>스칼라</b></td></tr>
+<tr><td><code>arr2d[:2, :1] = 0</code></td><td>[[0 2 3] [0 5 6] [7 8 9]]</td><td>—</td><td>영역에 한꺼번에 대입(원본 변경)</td></tr>
+</tbody></table></div>
+<div class="warnbox"><p><b><code>a[:2][1:]</code>과 <code>a[:2, 1:]</code>은 달라요.</b> 앞쪽은 "0~1행을 꺼낸 다음, 그중 1행부터"라서 행만 두 번 자른 것이고, 뒤쪽은 "0~1행의 1열부터"예요. NumPy에서는 쉼표 한 번으로 쓰세요.</p></div>
+</div></section>
+
+<section class="band" id="method"><div class="wrap">
+<h2>함수는 새 배열을 돌려주고, 메서드는 원본을 바꾸기도 해요</h2>
+<div class="tbl"><table class="stack">
+<thead><tr><th></th><th>함수 중심</th><th>데이터(메서드) 중심</th></tr></thead>
+<tbody>
+<tr><td>정렬</td><td><code>b = np.sort(a)</code> → 새 배열, a 유지</td><td><code>a.sort()</code> → a 자체를 정렬, <b>None 반환</b></td></tr>
+<tr><td>자르기</td><td><code>np.clip(a, a_min=2, a_max=8)</code></td><td><code>a.clip(min=2, max=8)</code></td></tr>
+<tr><td>채우기</td><td><code>np.full_like(a, 10)</code></td><td><code>a.fill(10)</code> → None 반환</td></tr>
+<tr><td>리스트 입력</td><td>받아 줌 (내부에서 변환)</td><td>리스트에는 메서드가 없음</td></tr>
+</tbody></table></div>
+<div class="two">
+<div>
+<h3 style="margin-top:0">매개변수 이름이 달라요</h3>
+<p>예전에는 함수는 <code>a_min</code>/<code>a_max</code>, 메서드는 <code>min</code>/<code>max</code>였어요. NumPy 2.1부터 함수도 <code>min</code>/<code>max</code>를 받아요. 메서드에 <code>a_min</code>을 넣으면 지금도 TypeError예요. 이름 없이 <code>np.clip(a, 2, 8)</code>, <code>a.clip(2, 8)</code>로 쓰면 둘 다 안전하고, 한쪽만 자를 때는 <code>None</code>을 넣어요.</p>
+</div>
+<div>
+<h3 style="margin-top:0">같은 패턴</h3>
+<ul>
+<li>파이썬 리스트: <code>sorted(lst)</code> 새 리스트 / <code>lst.sort()</code> None</li>
+<li>pandas: <code>df.sort_values()</code> 새 객체 / <code>inplace=True</code>면 원본 변경</li>
+<li>R: <code>sort()</code>는 항상 새 객체 (이 구분이 없음)</li>
+</ul>
+</div>
+</div>
+<div class="warnbox"><p><b><code>a = a.sort()</code>는 a를 None으로 만들어요.</b> 내림차순은 <code>np.sort(a)[::-1]</code>이에요(<code>reverse</code> 옵션 없음). 헷갈리면 노트북에서 <code>np.clip?</code>, <code>a.clip?</code>로 바로 확인하세요.</p></div>
+</div></section>
+
+<section class="band" id="ops"><div class="wrap">
+<h2>같은 기호도 리스트와 ndarray에서 뜻이 달라요</h2>
+<div class="tbl"><table class="stack">
+<thead><tr><th>연산</th><th>리스트 [1.0, 2.0, 3.0]</th><th>ndarray</th></tr></thead>
+<tbody>
+<tr><td><code>+</code></td><td>이어 붙이기 → 원소 6개</td><td>원소끼리 더하기 [2. 4. 6.]</td></tr>
+<tr><td><code>* 2</code></td><td>2번 반복 → 원소 6개</td><td>원소마다 ×2 [2. 4. 6.]</td></tr>
+<tr><td><code>* 2.0</code></td><td class="bad">TypeError (반복 횟수는 정수만)</td><td>[2. 4. 6.]</td></tr>
+</tbody></table></div>
+<p>이걸 <b>연산자 오버로딩</b>이라고 해요. 객체마다 기호의 뜻을 따로 정의해요. 수치 계산은 먼저 <code>np.array()</code>로 바꾸고 하세요.</p>
+
+<h3>원소별 곱 <code>*</code>와 행렬곱 <code>@</code></h3>
+<div class="eq">
+<div class="mat sm" style="--n:2"><span class="cell">1</span><span class="cell">2</span><span class="cell">3</span><span class="cell">4</span></div>
+<span class="op">@</span>
+<div class="mat sm" style="--n:3"><span class="cell">4</span><span class="cell">3</span><span class="cell">4</span><span class="cell">2</span><span class="cell">1</span><span class="cell">5</span></div>
+<span class="op">=</span>
+<div class="mat sm" style="--n:3"><span class="cell sel">8</span><span class="cell">5</span><span class="cell">14</span><span class="cell">20</span><span class="cell">13</span><span class="cell">32</span></div>
+</div>
+<p>첫 칸 8 = a의 <span class="rt">0행 (1, 2)</span> · b의 <span class="ct">0열 (4, 2)</span> = 1×4 + 2×2. R 노트의 행렬곱과 똑같고, 기호만 <code>%*%</code> → <code>@</code>로 바뀌었어요.</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>연산</th><th>조건</th><th>결과 shape</th><th>수업 예</th></tr></thead>
+<tbody>
+<tr><td><code>a + b</code>, <code>a * b</code></td><td>shape이 같거나 브로드캐스팅 가능</td><td>입력과 같음</td><td>(2,2) * (2,2) → [[1 4] [9 16]]</td></tr>
+<tr><td><code>a @ b</code>, <code>np.dot</code>, <code>np.matmul</code></td><td>(n, <b>k</b>) @ (<b>k</b>, m)</td><td>(n, m)</td><td>(2,2) @ (2,3) → (2,3)</td></tr>
+<tr><td><code>b @ a</code></td><td>(2, <b>3</b>) @ (<b>2</b>, 2)</td><td class="bad">ValueError</td><td>행렬곱은 순서를 바꿀 수 없음</td></tr>
+<tr><td><code>v @ v</code> (1차원)</td><td>길이 같음</td><td>스칼라</td><td>[1,2,3] @ [1,2,3] = 14 (내적)</td></tr>
+</tbody></table></div>
+<p class="note">에러가 나면 먼저 양쪽 <code>.shape</code>을 찍어 보세요. 딥러닝에서 가장 자주 보는 에러가 행렬곱 shape 불일치예요.</p>
+</div></section>
+
+<section class="band" id="bcast"><div class="wrap">
+<h2>브로드캐스팅은 shape을 오른쪽 끝부터 맞춰요</h2>
+<p>두 shape을 <b>오른쪽 끝을 기준으로</b> 한 자리씩 비교해요. 자리마다 두 수가 <b>같거나 한쪽이 1</b>이면 통과이고, 한쪽에 자리가 없으면 1로 봐요. 1인 쪽이 상대 길이만큼 늘어난 것처럼 계산돼요(실제로 복사하지는 않아요).</p>
+<div class="two">
+<div class="panel">
+<div class="rxform">
+<label for="bcA">A shape</label><input type="text" id="bcA" value="4, 3" spellcheck="false">
+<label for="bcB">B shape</label><input type="text" id="bcB" value="3" spellcheck="false">
+</div>
+<div class="btns" id="bcPre"></div>
+</div>
+<div class="readout" aria-live="polite">
+<div class="tbl"><table id="bcT"></table></div>
+<p class="big" id="bcRes"></p>
+<p class="note" id="bcNote"></p>
+</div>
+</div>
+<h3>수업 예: (4, 3) + (3,)</h3>
+<div class="eq">
+<div class="mat sm" style="--n:3"><span class="cell">0</span><span class="cell">0</span><span class="cell">0</span><span class="cell">10</span><span class="cell">10</span><span class="cell">10</span><span class="cell">20</span><span class="cell">20</span><span class="cell">20</span><span class="cell">30</span><span class="cell">30</span><span class="cell">30</span></div>
+<span class="op">+</span>
+<div class="mat sm" style="--n:3"><span class="cell k">1</span><span class="cell k">2</span><span class="cell k">3</span><span class="cell hl">1</span><span class="cell hl">2</span><span class="cell hl">3</span><span class="cell hl">1</span><span class="cell hl">2</span><span class="cell hl">3</span><span class="cell hl">1</span><span class="cell hl">2</span><span class="cell hl">3</span></div>
+<span class="op">=</span>
+<div class="mat sm" style="--n:3"><span class="cell">1</span><span class="cell">2</span><span class="cell">3</span><span class="cell">11</span><span class="cell">12</span><span class="cell">13</span><span class="cell">21</span><span class="cell">22</span><span class="cell">23</span><span class="cell">31</span><span class="cell">32</span><span class="cell">33</span></div>
+</div>
+<p class="note">파란 줄이 실제 b, 연한 빨강 줄은 늘어난 것처럼 보이는 부분이에요. b의 shape은 1×3이 아니라 (3,)이지만 (1, 3)으로 보고 맞춰져요. 스칼라 <code>a * 2.0</code>도 shape ()인 배열의 브로드캐스팅이에요.</p>
+<div class="code"><pre><code>c = np.array([1., 2., 3., 4.])
+a + c            # ValueError: shapes (4,3) (4,)  ← 오른쪽 끝 3 vs 4
+a + c[:, None]   # (4,3) + (4,1) → 행마다 다른 값을 더함
+
+# 실무: 열마다 표준화 (Z 점수)
+Z = (X - X.mean(axis=0)) / X.std(axis=0)   # (100,3) - (3,) → (100,3)</code></pre></div>
+<p>R의 재활용 규칙은 길이가 배수가 아니어도 경고만 내고 계산하지만, NumPy는 규칙에 안 맞으면 바로 에러를 내요. 더 엄격한 대신 실수를 일찍 잡아 줘요.</p>
+</div></section>
+
+<section class="band" id="vector"><div class="wrap">
+<h2>반복문 대신 배열 연산을 쓰면 수십 배 빨라요</h2>
+<p>0 ~ 9,999,999를 더한 결과는 모두 49999995000000이에요. 걸린 시간만 달라요(이 노트를 만들 때 측정, 환경마다 다르지만 비율은 비슷해요).</p>
+<div class="bars" role="img" aria-label="합계 계산 시간 비교">
+<span>ndarray를 <code>for</code>로</span><div class="bar" style="width:100%"></div><span class="v">약 0.65초</span>
+<span>파이썬 <code>sum(range(…))</code></span><div class="bar" style="width:18.5%"></div><span class="v">약 0.12초</span>
+<span><code>np.sum(a)</code></span><div class="bar" style="width:1.3%;min-width:3px;background:var(--col)"></div><span class="v">약 0.008초</span>
+</div>
+<p><b>ndarray를 for문으로 도는 게 순수 파이썬보다도 느려요.</b> 반복마다 C 배열에서 값을 꺼내 파이썬 객체(<code>np.int64</code>)로 포장하는 비용이 1,000만 번 생기기 때문이에요.</p>
+<div class="two">
+<div>
+<h3 style="margin-top:0">벡터화가 빠른 이유</h3>
+<ul>
+<li>파이썬 인터프리터 대신 <b>C로 짠 반복문</b>이 연속 메모리를 한 번에 훑어요.</li>
+<li>CPU의 <b>SIMD</b> 명령으로 숫자 여러 개를 한 번에 계산해요.</li>
+<li>수업 주석의 "병렬처리"는 보충이 필요해요. <code>np.sum</code>은 보통 <b>코어 하나</b>로 돌아요. 여러 코어를 쓰는 건 행렬곱(<code>@</code>)처럼 BLAS를 쓰는 연산이에요.</li>
+</ul>
+</div>
+<div>
+<h3 style="margin-top:0">ufunc (universal function)</h3>
+<p>원소마다 적용되고 결과도 배열인 함수예요. <code>np.sum(a)</code>은 <code>np.add.reduce(a)</code>와 같은 계산이에요.</p>
+<div class="tbl"><table>
+<thead><tr><th>계열</th><th>예</th></tr></thead>
+<tbody>
+<tr><td>산술</td><td><code>np.add</code> (+), <code>np.multiply</code> (*), <code>np.power</code></td></tr>
+<tr><td>수학</td><td><code>np.sqrt</code>, <code>np.exp</code>, <code>np.log</code>, <code>np.abs</code></td></tr>
+<tr><td>비교</td><td><code>np.greater</code> (&gt;) → bool 배열</td></tr>
+<tr><td>논리</td><td><code>np.logical_and</code>, <code>np.logical_not</code></td></tr>
+<tr><td>비트</td><td><code>np.bitwise_and</code> (&amp;)</td></tr>
+</tbody></table></div>
+</div>
+</div>
+<div class="code"><pre><code>%%time            # 셀 맨 첫 줄에. 셀 전체 실행 시간 (Wall time = 체감 시간)
+%time np.sum(a)   # 한 줄만
+%timeit np.sum(a) # 여러 번 돌려 평균 (더 정확)</code></pre></div>
+<p>수업 코드의 2차원 리스트도 반복문 없이 만들 수 있어요.</p>
+<div class="code"><pre><code># 중첩 반복문 (리스트의 리스트)
+arr = []
+for i in range(6):
+    arr.append([i * 10 + j for j in range(6)])
+
+# 브로드캐스팅 한 줄: (6,1) * 10 + (6,) → (6,6)
+arr = np.arange(6)[:, None] * 10 + np.arange(6)</code></pre></div>
+</div></section>
+
+<section class="band" id="rpy"><div class="wrap">
+<h2>R에서 넘어올 때 바뀌는 것</h2>
+<div class="tbl"><table class="stack">
+<thead><tr><th>할 일</th><th>R</th><th>Python (NumPy)</th></tr></thead>
+<tbody>
+<tr><td>첫 번째 원소</td><td><code>x[1]</code></td><td><code>x[0]</code></td></tr>
+<tr><td>범위</td><td><code>x[1:3]</code> (1, 2, 3 포함)</td><td><code>x[0:3]</code> (0, 1, 2 — 끝 미포함)</td></tr>
+<tr><td>마지막 원소</td><td><code>x[length(x)]</code></td><td><code>x[-1]</code> (R의 음수는 "제외")</td></tr>
+<tr><td>행렬 채우는 방향</td><td>열 우선 <code>matrix(0:9, 5, 2)</code></td><td>행 우선 <code>np.arange(10).reshape(5, 2)</code></td></tr>
+<tr><td>행렬곱</td><td><code>A %*% B</code></td><td><code>A @ B</code></td></tr>
+<tr><td>전치</td><td><code>t(A)</code></td><td><code>A.T</code></td></tr>
+<tr><td>단위행렬 / 대각</td><td><code>diag(5)</code> / <code>diag(c(1,2,3))</code></td><td><code>np.eye(5)</code> / <code>np.diag([1,2,3])</code></td></tr>
+<tr><td>열·행 평균</td><td><code>colMeans(m)</code> / <code>rowMeans(m)</code></td><td><code>m.mean(axis=0)</code> / <code>m.mean(axis=1)</code></td></tr>
+<tr><td>등간격 수열</td><td><code>seq(0, 1, length.out = 5)</code> / <code>seq(0, 1, by = 0.25)</code></td><td><code>np.linspace(0, 1, 5)</code> / <code>np.arange(0, 1.01, 0.25)</code></td></tr>
+<tr><td>시드</td><td><code>set.seed(42)</code></td><td><code>rng = np.random.default_rng(42)</code></td></tr>
+<tr><td>난수</td><td><code>runif(3)</code>, <code>rnorm(200, 58, 11)</code></td><td><code>rng.random(3)</code>, <code>rng.normal(58, 11, 200)</code></td></tr>
+<tr><td>정렬</td><td><code>sort(x)</code> 새 객체</td><td><code>np.sort(x)</code> 새 배열 / <code>x.sort()</code> 원본 변경</td></tr>
+<tr><td>범위 자르기</td><td><code>pmin(pmax(x, 2), 8)</code></td><td><code>np.clip(x, 2, 8)</code></td></tr>
+<tr><td>길이 안 맞는 연산</td><td>재활용 + 경고</td><td>브로드캐스팅 규칙, 안 맞으면 에러</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="cheat"><div class="wrap">
+<h2>NumPy 명령어 모음 (1부)</h2>
+<div class="tbl"><table class="stack">
+<thead><tr><th>분류</th><th>명령</th><th>한 줄 설명</th></tr></thead>
+<tbody>
+<tr><td>속성</td><td><code>ndim shape size dtype itemsize nbytes strides</code></td><td>차원·모양·개수·자료형·원소 바이트·전체 바이트·건너뛸 바이트</td></tr>
+<tr><td>생성</td><td><code>array zeros ones full empty eye identity diag</code></td><td>값으로 채워 만들기</td></tr>
+<tr><td>구간</td><td><code>arange(시작, 끝, 간격) linspace(시작, 끝, 개수) logspace</code></td><td>끝 미포함 / 끝 포함 / 로그 간격</td></tr>
+<tr><td>같은 모양</td><td><code>zeros_like ones_like full_like empty_like</code></td><td>기존 배열 shape·dtype 따라 만들기</td></tr>
+<tr><td>난수</td><td><code>default_rng(seed) .random .normal .uniform .integers .standard_normal</code></td><td>Generator 방식</td></tr>
+<tr><td>모양</td><td><code>reshape(-1, n) flatten ravel squeeze expand_dims [None]</code></td><td>모양 바꾸기·펴기·축 추가/제거</td></tr>
+<tr><td>전치</td><td><code>.T transpose(축 순서)</code></td><td>축 뒤집기 / 순서 지정</td></tr>
+<tr><td>형 변환</td><td><code>astype(np.float32)</code></td><td>새 배열 반환</td></tr>
+<tr><td>집계</td><td><code>sum mean std min max (axis=, keepdims=)</code></td><td>지정한 축이 사라짐</td></tr>
+<tr><td>정렬·자르기</td><td><code>np.sort / a.sort()  np.clip / a.clip  a.fill(v)</code></td><td>함수는 새 배열, in-place 메서드는 None</td></tr>
+<tr><td>연산</td><td><code>+ - * / ** @ np.dot np.matmul</code></td><td>원소별 / 행렬곱</td></tr>
+<tr><td>복사</td><td><code>a.copy()</code></td><td>view와 메모리를 끊기</td></tr>
+<tr><td>노트북</td><td><code>%%time %time %timeit  np.clip?</code></td><td>시간 측정 / 도움말</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="quiz"><div class="wrap">
+<h2>확인 문제</h2>
+<ol class="quiz">
+<li><code>a = np.arange(12).reshape(3, 4)</code>일 때 <code>a.sum(axis=0)</code>과 <code>a.sum(axis=1)</code>의 값과 shape은?</li>
+<li><code>np.arange(2, 11, 3)</code>과 <code>np.linspace(2, 11, 4)</code>의 결과는? 왜 다른가요?</li>
+<li>shape (2, 3, 4), dtype int32인 배열의 <code>strides</code>와 <code>nbytes</code>는? order='F'라면 strides는?</li>
+<li><code>np.array([1, 2.5, True])</code>와 <code>np.array([1, '2'])</code>의 dtype은?</li>
+<li><code>x = np.array([3, 1, 2]); y = x.sort(); print(y)</code>의 출력은? x는 어떻게 되나요?</li>
+<li>1~9의 3×3 배열 A에서 <code>A[1:, ::2]</code>는? <code>A[:, 1]</code>과 <code>A[:, 1:2]</code>의 shape은 각각?</li>
+<li><code>b = np.arange(6); c = b.reshape(2, 3); c[0, 0] = 100</code> 다음 <code>b[0]</code>은? reshape 대신 flatten으로 만든 배열을 고치면?</li>
+<li>(5, 1, 3) + (4, 1)의 결과 shape은? (3, 4) + (3,)은?</li>
+<li>(3, 2) @ (2, 4)의 결과 shape은? (2, 4) @ (3, 2)는?</li>
+<li><code>[1, 2] * 3</code>과 <code>np.array([1, 2]) * 3</code>의 결과는?</li>
+<li><code>e = np.arange(24).reshape(2, 3, 4)</code>에서 <code>e[1, 2, 3]</code>, <code>e[:, 0, :].shape</code>, <code>e.T.shape</code>은?</li>
+<li><code>np.arange(1, 1.3, 0.1)</code>의 원소 수는? 끝값 1.3이 포함되나요?</li>
+<li>X의 shape이 (100, 3)일 때 <code>(X - X.mean(axis=0)) / X.std(axis=0)</code>가 에러 없이 되는 이유와 결과 shape은?</li>
+<li>수업 문제 <code>np.arange(25, 10).reshape(5.5)</code>의 잘못된 곳 두 가지와 고친 코드는?</li>
+</ol>
+<details><summary>1 · 2번 정답</summary><p>1. axis=0: [12 15 18 21], shape (4,) / axis=1: [6 22 38], shape (3,)<br>2. arange: [2 5 8] (간격 3, 끝 11 미포함) / linspace: [2. 5. 8. 11.] (개수 4, 끝 포함). arange는 간격, linspace는 개수를 정해요.</p></details>
+<details><summary>3 · 4번 정답</summary><p>3. strides (48, 16, 4) = (3×4×4, 4×4, 4), nbytes = 24 × 4 = 96. order='F'면 (4, 8, 24)로 첫 축이 가장 촘촘해요.<br>4. float64 (정수·bool이 실수로) / &lt;U21 (숫자가 문자열로)</p></details>
+<details><summary>5 · 6번 정답</summary><p>5. None. x는 [1 2 3]으로 정렬돼 있어요(in-place).<br>6. [[4 6] [7 9]] (1행부터, 열은 0부터 2칸씩) / (3,)과 (3, 1). 정수 인덱스는 축을 없애고 슬라이스는 남겨요.</p></details>
+<details><summary>7 · 8번 정답</summary><p>7. 100. reshape은 메모리를 공유하는 view예요. flatten은 항상 복사본이라 고쳐도 b는 0 그대로예요.<br>8. (5, 4, 3): 오른쪽부터 3 vs 1 → 3, 1 vs 4 → 4, 5 vs 없음 → 5 / 에러: 오른쪽 끝 4 vs 3이 다르고 둘 다 1이 아니에요.</p></details>
+<details><summary>9 · 10번 정답</summary><p>9. (3, 4) / ValueError. 가운데 4와 3이 달라요.<br>10. [1, 2, 1, 2, 1, 2] (반복) / [3 6] (원소마다 ×3)</p></details>
+<details><summary>11 · 12번 정답</summary><p>11. 23 (1×12 + 2×4 + 3) / (2, 4) / (4, 3, 2)<br>12. 4개 [1. 1.1 1.2 1.3]. 0.1이 이진수로 정확히 표현되지 않아 마지막 값이 1.3보다 아주 조금 작게 계산돼서 포함돼요. <code>np.linspace(1, 1.3, 4)</code>를 쓰세요.</p></details>
+<details><summary>13 · 14번 정답</summary><p>13. <code>X.mean(axis=0)</code>은 (3,)이고, (100, 3)과 오른쪽 끝 3이 맞아서 100행 모두에 브로드캐스팅돼요. 결과는 (100, 3), 열마다 평균 0·표준편차 1.<br>14. arange(25, 10)은 시작 &gt; 끝이라 빈 배열, reshape(5.5)는 쉼표 대신 마침표라 TypeError. → <code>np.arange(11, 36).reshape(5, 5)</code></p></details>
+<p class="note">직접 확인하는 코드:</p>
+<div class="code"><pre><code>import numpy as np
+a = np.arange(12).reshape(3, 4); a.sum(axis=0), a.sum(axis=1)
+np.arange(2, 11, 3), np.linspace(2, 11, 4)
+z = np.zeros((2, 3, 4), np.int32); z.strides, z.nbytes, np.zeros((2, 3, 4), np.int32, order='F').strides
+np.array([1, 2.5, True]).dtype, np.array([1, '2']).dtype
+A = np.arange(1, 10).reshape(3, 3); A[1:, ::2], A[:, 1].shape, A[:, 1:2].shape
+b = np.arange(6); c = b.reshape(2, 3); c[0, 0] = 100; b[0]
+(np.zeros((5, 1, 3)) + np.zeros((4, 1))).shape
+(np.zeros((3, 2)) @ np.zeros((2, 4))).shape
+[1, 2] * 3, np.array([1, 2]) * 3
+e = np.arange(24).reshape(2, 3, 4); e[1, 2, 3], e[:, 0, :].shape, e.T.shape
+np.arange(1, 1.3, 0.1)
+np.arange(11, 36).reshape(5, 5)</code></pre></div>
+</div></section>
+
+<footer class="band"><div class="wrap"><p class="note">대전바이오융합 바이오메디컬 인공지능 과정 · Python 수업 학습노트 · 1부 2026-12-08 · NumPy 2.5 기준으로 결과를 확인했어요. R 노트: <a href="https://jaesoon546.github.io/R/">jaesoon546.github.io/R</a></p></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const shp=s=>'('+s.join(', ')+(s.length===1?',':'')+')';
+
+/* hero: axis explorer */
+{
+  const M=[[1,2,3],[4,5,6]];let ax='0',fn='mean';
+  const box=$('#hx');const cells=[];
+  M.forEach((r,i)=>r.forEach((v,j)=>{const c=document.createElement('span');c.className='cell';c.textContent=v;box.appendChild(c);cells.push({c,i,j})}));
+  const f={sum:a=>a.reduce((x,y)=>x+y,0),mean:a=>a.reduce((x,y)=>x+y,0)/a.length,max:a=>Math.max(...a)};
+  const num=(x,flt)=>flt?(Number.isInteger(x)?x+'.':String(+x.toFixed(4))):String(x);
+  function draw(){
+    const flt=fn==='mean';let res,shape,note;
+    cells.forEach(o=>{o.c.classList.remove('r','k','sel')});
+    if(ax==='0'){res=[0,1,2].map(j=>f[fn]([M[0][j],M[1][j]]));shape='(3,)';cells.forEach(o=>o.c.classList.add(o.j%2?'r':'k'));
+      note='axis=0은 위→아래(행 번호가 바뀌는 방향)로 접어요. 같은 열의 두 칸이 하나로 합쳐지고, 지정한 축(길이 2)이 사라져 결과 shape이 (3,)이 돼요. R의 colMeans와 같아요.';}
+    else if(ax==='1'){res=M.map(r=>f[fn](r));shape='(2,)';cells.forEach(o=>o.c.classList.add(o.i?'k':'r'));
+      note='axis=1은 왼쪽→오른쪽(열 번호가 바뀌는 방향)으로 접어요. 같은 행의 세 칸이 하나로 합쳐지고, 길이 3인 축이 사라져 결과 shape이 (2,)가 돼요. R의 rowMeans와 같아요.';}
+    else{res=null;shape='()';cells.forEach(o=>o.c.classList.add('sel'));
+      note='axis를 주지 않으면 모든 원소를 하나로 합쳐 스칼라가 돼요.';}
+    const out=res?'['+res.map(x=>num(x,flt)).join(' ')+']':num(f[fn](M.flat()),flt);
+    $('#hxRes').textContent=out;$('#hxShape').textContent=shape;
+    $('#hxCode').textContent='arr.'+fn+'('+(ax==='n'?'':'axis='+ax)+')';$('#hxNote').textContent=note;
+    $$('[data-ax]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ax===ax));
+    $$('[data-fn]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fn===fn));
+  }
+  $$('[data-ax]').forEach(b=>b.addEventListener('click',()=>{ax=b.dataset.ax;draw()}));
+  $$('[data-fn]').forEach(b=>b.addEventListener('click',()=>{fn=b.dataset.fn;draw()}));
+  draw();
+}
+
+/* 3D blocks */
+['e0','e1'].forEach((id,k)=>{const b=$('#'+id);for(let i=0;i<12;i++){const c=document.createElement('span');c.className='cell';c.textContent=k*12+i;b.appendChild(c)}});
+
+/* strides calculator */
+{
+  const parse=s=>{const p=s.split(',').map(t=>t.trim()).filter(t=>t!=='');if(!p.length||p.some(t=>!/^\d+$/.test(t)))return null;return p.map(Number)};
+  function calc(){
+    const s=parse($('#stShape').value),it=+$('#stType').value,ord=$('#stOrd').value;
+    if(!s){$('#stOut').textContent='—';$('#stDetail').textContent='shape은 쉼표로 구분한 0 이상의 정수로 입력하세요 (예: 2, 3, 4).';$('#stNote').textContent='';return}
+    const n=s.length,st=new Array(n);let acc=it;
+    if(ord==='C'){for(let i=n-1;i>=0;i--){st[i]=acc;acc*=s[i]}}else{for(let i=0;i<n;i++){st[i]=acc;acc*=s[i]}}
+    const size=s.reduce((a,b)=>a*b,1);
+    $('#stOut').textContent=shp(st);
+    $('#stDetail').innerHTML='ndim <b>'+n+'</b> · size <b>'+size+'</b> · itemsize <b>'+it+'</b> · nbytes <b>'+(size*it)+'</b>';
+    const fast=ord==='C'?n-1:0;
+    $('#stNote').textContent=(ord==='C'?'C order: 마지막 축(열)이 가장 촘촘해요. 앞 축으로 갈수록 뒤 축 길이를 곱해 커져요.':'F order: 첫 축(행)이 가장 촘촘해요. 같은 열의 원소가 메모리에 붙어 있어요(R과 같은 방식).')+' 가장 촘촘한 축은 axis '+fast+'이고, 그 방향으로 읽을 때 가장 빨라요.';
+  }
+  ['stShape','stType','stOrd'].forEach(id=>$('#'+id).addEventListener('input',calc));
+  $$('[data-st]').forEach(b=>b.addEventListener('click',()=>{const [s,t,o]=b.dataset.st.split('|');$('#stShape').value=s;$('#stType').value=t;$('#stOrd').value=o;calc()}));
+  calc();
+}
+
+/* slicer */
+{
+  const N=6,box=$('#sl'),cells=[];
+  for(let i=0;i<N;i++)for(let j=0;j<N;j++){const c=document.createElement('span');c.className='cell';c.textContent=i*10+j;box.appendChild(c);cells.push(c)}
+  function one(t){
+    t=t.trim();
+    if(/^-?\d+$/.test(t)){let k=+t;if(k<0)k+=N;if(k<0||k>=N)throw new Error('IndexError: index '+t+' is out of bounds for axis with size '+N);return {idx:[k],keep:false}}
+    const p=t.split(':');if(p.length<2||p.length>3||p.some(x=>x.trim()!==''&&!/^-?\d+$/.test(x.trim())))throw new Error('정수 또는 시작:끝:간격 형태로 입력하세요');
+    const v=p.map(x=>x.trim()===''?null:+x.trim());
+    let step=v[2]==null?1:v[2];if(step===0)throw new Error('ValueError: slice step cannot be zero');
+    let st,en;
+    const norm=(x,def,lo,hi)=>{if(x==null)return def;if(x<0)x+=N;return Math.min(Math.max(x,lo),hi)};
+    if(step>0){st=norm(v[0],0,0,N);en=norm(v[1],N,0,N)}else{st=norm(v[0],N-1,-1,N-1);en=norm(v[1],-1,-1,N-1);if(v[1]!=null&&v[1]<-N)en=-1}
+    const idx=[];if(step>0)for(let k=st;k<en;k+=step)idx.push(k);else for(let k=st;k>en;k+=step)idx.push(k);
+    return {idx,keep:true};
+  }
+  function run(){
+    const raw=$('#slIn').value;let parts=raw.split(',');
+    if(parts.length>1&&parts[parts.length-1].trim()==='')parts.pop();
+    cells.forEach(c=>c.classList.remove('r','k','sel'));
+    try{
+      if(parts.length>2)throw new Error('IndexError: too many indices for array (2차원 배열)');
+      const r=one(parts[0]===''?':':parts[0]),c=parts.length>1?one(parts[1]):{idx:[...Array(N).keys()],keep:true};
+      r.idx.forEach(i=>c.idx.forEach(j=>cells[i*N+j].classList.add('sel')));
+      const shape=[];if(r.keep)shape.push(r.idx.length);if(c.keep)shape.push(c.idx.length);
+      $('#slShape').textContent=shape.length?'shape '+shp(shape):'스칼라 ()';
+      let out;
+      if(!r.keep&&!c.keep)out=String(r.idx[0]*10+c.idx[0]);
+      else if(!r.keep)out='['+c.idx.map(j=>r.idx[0]*10+j).join(' ')+']';
+      else if(!c.keep)out='['+r.idx.map(i=>i*10+c.idx[0]).join(' ')+']';
+      else out=r.idx.length&&c.idx.length?'['+r.idx.map(i=>'['+c.idx.map(j=>String(i*10+j).padStart(2)).join(' ')+']').join('\n ')+']':'[]';
+      $('#slOut').textContent=out;
+      const kept=(r.keep?1:0)+(c.keep?1:0);
+      $('#slNote').textContent=kept===2?'두 자리 모두 슬라이스라 2차원이 유지돼요.':kept===1?'정수 인덱스를 쓴 축이 사라져 1차원이 됐어요.':'두 자리 모두 정수라 값 하나(스칼라)가 나와요.';
+    }catch(e){$('#slShape').textContent='에러';$('#slOut').textContent='';$('#slNote').textContent=e.message}
+  }
+  const pre=[['2',''],[':, 0','열 하나'],['1:3, 1:3',''],['::2, ::2',''],['-1',''],['2, :1','슬라이스 → (1,)'],['2, 0','정수 → 스칼라'],['::-1, 0','거꾸로']];
+  pre.forEach(([v])=>{const b=document.createElement('button');b.className='btn';b.type='button';b.textContent='arr['+v+']';b.addEventListener('click',()=>{$('#slIn').value=v;run()});$('#slPre').appendChild(b)});
+  $('#slIn').addEventListener('input',run);run();
+}
+
+/* broadcasting checker */
+{
+  const parse=s=>{s=s.trim().replace(/^\(|\)$/g,'');if(s==='')return [];const p=s.split(',').map(t=>t.trim()).filter(t=>t!=='');if(p.some(t=>!/^\d+$/.test(t)))return null;return p.map(Number)};
+  function run(){
+    const A=parse($('#bcA').value),B=parse($('#bcB').value),T=$('#bcT');
+    if(!A||!B){T.innerHTML='';$('#bcRes').textContent='—';$('#bcNote').textContent='shape은 쉼표로 구분한 정수로 입력하세요. 스칼라는 비워 두세요.';return}
+    const n=Math.max(A.length,B.length),pa=Array(n-A.length).fill(null).concat(A),pb=Array(n-B.length).fill(null).concat(B);
+    const res=[];let ok=true,bad=-1;
+    for(let i=0;i<n;i++){const a=pa[i]??1,b=pb[i]??1;if(a===b||a===1||b===1)res.push(a===1?b:a);else{ok=false;if(bad<0)bad=i;res.push(null)}}
+    const cell=v=>v==null?'<td style="color:var(--mute)">(없음→1)</td>':'<td>'+v+'</td>';
+    let h='<thead><tr><th></th>'+[...Array(n).keys()].map(i=>'<th>자리 '+(i-n)+'</th>').join('')+'</tr></thead><tbody>';
+    h+='<tr><td>A</td>'+pa.map(cell).join('')+'</tr><tr><td>B</td>'+pb.map(cell).join('')+'</tr>';
+    h+='<tr><td>판정</td>'+res.map((r,i)=>r==null?'<td class="bad">✗</td>':'<td class="ok">✓ '+r+'</td>').join('')+'</tr></tbody>';
+    T.innerHTML=h;
+    if(ok){$('#bcRes').textContent='결과 '+shp(res);$('#bcNote').textContent='자리마다 같거나 한쪽이 1이라 계산돼요. 1이거나 없는 쪽이 상대 길이만큼 늘어난 것처럼 계산돼요.'}
+    else{$('#bcRes').textContent='ValueError';$('#bcNote').textContent='operands could not be broadcast together with shapes '+shp(A)+' '+shp(B)+' — 오른쪽에서 '+(n-bad)+'번째 자리의 '+pa[bad]+'와 '+pb[bad]+'가 다르고 둘 다 1이 아니에요.'+(B.length===1&&A.length===2&&A[0]===B[0]?' 행마다 더하려면 B를 (n, 1)로: c[:, None]':'')}
+  }
+  const pre=[['4, 3','3'],['4, 3','4'],['4, 3','4, 1'],['5, 1, 3','4, 1'],['2, 2','2, 3'],['6, 1','6'],['100, 3','1, 3'],['2, 3','']];
+  pre.forEach(([a,b])=>{const x=document.createElement('button');x.className='btn';x.type='button';x.textContent='('+a+') + ('+(b||'스칼라')+')';x.addEventListener('click',()=>{$('#bcA').value=a;$('#bcB').value=b;run()});$('#bcPre').appendChild(x)});
+  ['bcA','bcB'].forEach(id=>$('#'+id).addEventListener('input',run));run();
+}
+
+/* copy buttons */
+$$('.code').forEach(box=>{
+  const b=document.createElement('button');b.className='copy';b.type='button';b.textContent='복사';
+  b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(box.querySelector('code').textContent);b.textContent='복사됨'}catch(e){b.textContent='복사 실패'}setTimeout(()=>b.textContent='복사',1500)});
+  box.appendChild(b);
+});
+}
+</script>
+</body>
+</html>
