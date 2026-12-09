@@ -190,6 +190,14 @@ nav .nav-part{font-weight:700;color:var(--row)}
 .hero .mat .cell{font-size:22px}
 #slOut{font-size:14.5px;line-height:1.55}
 footer.band{padding-block:24px}
+.key-band{background:var(--panel);border-top:3px solid var(--row)}
+.key-tag{display:inline-block;margin:0 0 .4em;padding:3px 10px;border-radius:999px;background:var(--rowbg);color:var(--row);font-weight:700;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0 12px}
+.kpi{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:10px 12px}
+.key-band .kpi{background:var(--bg)}
+.kpi-l{margin:0;font-size:13px;color:var(--mute)}.kpi-v{margin:2px 0 0;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.canvas-wrap{position:relative;width:100%;min-width:0}
+.rxform input[type=range]{flex:1;min-width:160px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -198,7 +206,7 @@ footer.band{padding-block:24px}
 <header class="band" style="border-top:0">
 <div class="wrap">
 <h1>Python 머신러닝·딥러닝 학습노트</h1>
-<p class="lede">R 수업을 마치고 Python으로 다시 시작해요. 머신러닝·딥러닝의 모든 데이터는 결국 <b>ndarray</b>(NumPy 배열)로 들어가기 때문에 1부는 NumPy예요. R 학습노트와 같은 규칙으로 <span class="rt">빨강은 행·axis 1 방향·앞 피연산자</span>, <span class="ct">파랑은 열·axis 0 방향·뒤 피연산자</span>를 뜻해요. 수업 코드는 <a href="python_begin/Python_programing_1.py">python_begin/Python_programing_1.py</a>에 있어요.</p>
+<p class="lede">R 수업을 마치고 Python으로 다시 시작해요. 머신러닝·딥러닝의 모든 데이터는 결국 <b>ndarray</b>(NumPy 배열)로 들어가기 때문에 1부는 NumPy예요. R 학습노트와 같은 규칙으로 <span class="rt">빨강은 행·axis 1 방향·앞 피연산자</span>, <span class="ct">파랑은 열·axis 0 방향·뒤 피연산자</span>를 뜻해요. 수업 코드는 <a href="python_begin/">python_begin/</a>에 날짜순으로 있어요.</p>
 <div class="hero">
   <div>
     <div class="mat" id="hx" style="--n:3" aria-label="arr 2×3 행렬"></div>
@@ -224,15 +232,15 @@ footer.band{padding-block:24px}
 </header>
 
 <nav class="scroll" aria-label="목차">
-<a href="#map">흐름</a><a href="#part1" class="nav-part">1부</a><a href="#why">왜 ndarray</a><a href="#attr">속성·dtype</a><a href="#create">만들기</a><a href="#random">난수</a><a href="#axis">axis</a><a href="#reshape">reshape·차원</a><a href="#index">인덱싱</a><a href="#method">함수 vs 메서드</a><a href="#ops">연산·행렬곱</a><a href="#bcast">브로드캐스팅</a><a href="#vector">벡터화·ufunc</a><a href="#rpy">R ↔ Python</a><a href="#cheat">명령어</a><a href="#quiz">확인 문제</a>
+<a href="#map">흐름</a><a href="#part1" class="nav-part">1부</a><a href="#why">왜 ndarray</a><a href="#attr">속성·dtype</a><a href="#create">만들기</a><a href="#random">난수</a><a href="#axis">axis</a><a href="#reshape">reshape·차원</a><a href="#index">인덱싱</a><a href="#method">함수 vs 메서드</a><a href="#ops">연산·행렬곱</a><a href="#bcast">브로드캐스팅</a><a href="#vector">벡터화·ufunc</a><a href="#part2" class="nav-part">2부</a><a href="#fancy">팬시·불리언</a><a href="#where">where</a><a href="#math">수학 함수</a><a href="#linalg">선형대수</a><a href="#extrema">★ 극값·변곡점</a><a href="#fit">최소제곱·과적합</a><a href="#stats">기술통계</a><a href="#mpl">Matplotlib</a><a href="#rpy">R ↔ Python</a><a href="#cheat">명령어</a><a href="#quiz">확인 문제</a>
 </nav>
 
 <section class="band" id="map"><div class="wrap">
 <h2>이 노트의 흐름: NumPy → 데이터 → 머신러닝 → 딥러닝</h2>
-<p>수업이 진행되면 부를 하나씩 추가해요. 지금은 1부(12/08)만 있어요. R 노트에서 손으로 계산한 행렬·통계가 여기서는 배열 연산 한 줄로 바뀌어요.</p>
+<p>수업이 진행되면 부를 하나씩 추가해요. 지금은 1부(12/08)와 2부(12/09)가 있어요. R 노트에서 손으로 계산한 행렬·통계가 여기서는 배열 연산 한 줄로 바뀌어요.</p>
 <div class="road">
 <div class="part-card"><p class="part-no">1부 · 12/08</p><p class="part-title">NumPy ndarray 기초</p><p><a href="#why">왜 ndarray</a> · <a href="#attr">속성·dtype</a> · <a href="#create">만들기</a> · <a href="#random">난수</a> · <a href="#axis">axis</a> · <a href="#reshape">reshape</a> · <a href="#index">인덱싱</a> · <a href="#method">함수 vs 메서드</a> · <a href="#ops">행렬곱</a> · <a href="#bcast">브로드캐스팅</a> · <a href="#vector">벡터화</a></p></div>
-<div class="part-card"><p class="part-no">다음 수업</p><p class="part-title">이어서 추가할 내용</p><p>수업 진도에 맞춰 부를 추가해요. 확실히 이어질 개념은 불리언 인덱싱, 선형대수(<code>np.linalg</code>), pandas예요.</p></div>
+<div class="part-card"><p class="part-no">2부 · 12/09</p><p class="part-title">인덱싱·수학·선형대수 + Matplotlib</p><p><a href="#fancy">팬시·불리언</a> · <a href="#where">np.where</a> · <a href="#math">수학 함수</a> · <a href="#linalg">선형대수</a> · <b><a href="#extrema">★ 극값·변곡점</a></b> · <a href="#fit">최소제곱·과적합</a> · <a href="#stats">기술통계</a> · <a href="#mpl">Matplotlib</a></p></div>
 </div>
 <div class="tbl"><table class="stack">
 <thead><tr><th>오늘 나온 곳</th><th>개념</th><th>R 노트에서 / 앞으로 쓰이는 곳</th></tr></thead>
@@ -634,6 +642,356 @@ for i in range(6):
 arr = np.arange(6)[:, None] * 10 + np.arange(6)</code></pre></div>
 </div></section>
 
+<div class="band part-band" id="part2"><div class="wrap"><p class="part-no">2부 · 12/09</p><h2 class="part-h">NumPy 인덱싱·수학·선형대수와 Matplotlib</h2><p>1부의 ndarray 위에서 데이터를 골라내고(팬시·불리언 인덱싱, <code>np.where</code>), 수학 함수와 선형대수로 계산하고, Matplotlib으로 그려요. 오늘의 핵심은 <a href="#extrema">극값과 변곡점</a>, 그리고 그 연장선인 <a href="#fit">최소제곱법과 과적합</a>이에요.</p></div></div>
+
+<section class="band" id="fancy"><div class="wrap">
+<h2>정수·슬라이스·리스트·불리언, 네 가지로 골라내요</h2>
+<p>3차원은 (면, 행, 열)로 읽어요. 인덱스를 하나 붙일 때마다 차원이 하나 줄어요. 쉼표 방식 <code>a[1, 0, 2]</code>이 표준이고, <code>a[:, 0, :]</code>처럼 슬라이스를 섞을 때는 이 방식만 돼요.</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>방식</th><th>예 (arr = 0~31의 8×4)</th><th>결과</th><th>메모리</th></tr></thead>
+<tbody>
+<tr><td>정수·슬라이스</td><td><code>arr[0:2, 0:2]</code></td><td>[[0 1] [4 5]]</td><td>view (원본 공유)</td></tr>
+<tr><td>조합 인덱스</td><td><code>arr[[1,5,7,2], [0,3,1,2]]</code></td><td>[ 4 23 29 10] ← 짝지은 좌표, <b>1차원</b></td><td>copy</td></tr>
+<tr><td>파이프</td><td><code>arr[[1,5,7,2]][[0,3,1]]</code></td><td>1·2·5행 ← 두 번째 리스트도 <b>행</b>을 고름</td><td>copy</td></tr>
+<tr><td>팬시 (교차 영역)</td><td><code>arr[[1,2,5,7]][:, [0,2,3]]</code> = <code>arr[np.ix_([1,2,5,7], [0,2,3])]</code></td><td>4×3 표</td><td>copy</td></tr>
+<tr><td>불리언</td><td><code>data[names == 'Seoul']</code></td><td>True인 행</td><td>copy</td></tr>
+</tbody></table></div>
+<div class="two">
+<div>
+<h3 style="margin-top:0">불리언 인덱싱은 행 이름을 대신해요</h3>
+<div class="code"><pre><code>names = np.array(['Seoul','Daejun','chungju','Seoul','chungju','Daejun','Daejun'])
+data  = np.random.randn(7, 4)        # names와 같은 순서·같은 개수
+data[names == 'Seoul']               # 0행, 3행
+data[names == 'Seoul', 2:]           # 그 행들의 2열~
+mask = (names == 'Seoul') | (names == 'chungju')
+np.isin(names, ['Seoul', 'chungju']) # 같은 마스크
+data[data[:, 0] > 0.5]               # 첫 열이 0.5보다 큰 행
+data[data < 0] = 0                   # 조건에 맞는 칸만 바꾸기</code></pre></div>
+</div>
+<div>
+<h3 style="margin-top:0">이름표와 복사</h3>
+<p>파이썬 변수는 값을 담는 상자가 아니라 <b>객체를 가리키는 이름표</b>예요. <code>b = a</code>는 이름표만 추가해요. 백업은 <code>a.copy()</code>, 복구도 <code>a = old.copy()</code>로 해야 백업이 살아남아요. R은 수정할 때 자동으로 복사(copy-on-modify)해서 이 차이가 낯설어요.</p>
+<div class="tbl"><table>
+<thead><tr><th>펴기</th><th>원본 고치면</th></tr></thead>
+<tbody><tr><td><code>ravel()</code>, <code>reshape(-1)</code></td><td class="bad">같이 바뀜 (view)</td></tr><tr><td><code>flatten()</code></td><td class="ok">그대로 (copy)</td></tr></tbody></table></div>
+<p class="note">전치처럼 메모리가 연속이 아니면 <code>ravel</code>도 복사본을 만들어요.</p>
+</div>
+</div>
+<div class="warnbox"><p><b>배열 조건에는 <code>and</code>·<code>or</code>·<code>not</code> 대신 <code>&amp;</code>·<code>|</code>·<code>~</code>를, 조건마다 괄호를 쓰세요.</b> <code>(a) or (b)</code>는 ValueError(truth value is ambiguous), <code>names=='A' | names=='B'</code>는 <code>|</code>가 먼저 계산돼서 TypeError예요. 마스크 길이는 고를 배열의 행 수와 같아야 해요(다르면 IndexError).</p></div>
+<p>문자열 정리는 NumPy 2.0의 <code>np.strings</code>가 권장이에요(<code>np.char</code>는 레거시). <code>np.strings.lower(np.strings.strip(arr))</code> → 공백 제거 후 소문자. 실무에서는 pandas <code>df['col'].str.strip().str.lower()</code>로 같은 일을 해요.</p>
+</div></section>
+
+<section class="band" id="where"><div class="wrap">
+<h2>np.where는 배열 전체에 적용하는 3항 연산자예요</h2>
+<div class="tbl"><table class="stack">
+<thead><tr><th>방법</th><th>코드</th><th>특징</th></tr></thead>
+<tbody>
+<tr><td>파이썬 3항 + zip</td><td><code>[(x if c else y) for x, y, c in zip(xarr, yarr, cond)]</code></td><td>반복문이라 느리고 결과는 리스트. <code>zip</code>은 이터레이터라 <code>print</code>하면 값이 안 보이고 한 번 꺼내면 소모돼요</td></tr>
+<tr><td><code>np.where(조건, 참, 거짓)</code></td><td><code>np.where(cond, xarr, yarr)</code> → [1.1 2.2 1.3 1.4 2.5]</td><td>벡터화, ndarray 결과. R의 <code>ifelse()</code></td></tr>
+<tr><td>스칼라 브로드캐스팅</td><td><code>np.where(arr &gt; 0, 2, -2)</code>, <code>np.where(a &gt; 0, a, 0)</code></td><td>두 번째는 ReLU. 원본은 그대로(새 배열)</td></tr>
+<tr><td>조건만</td><td><code>np.where(cond)</code> → (array([0, 2, 3]),)</td><td>값이 아니라 <b>위치</b>, 튜플로 감싸져 나옴 → <code>[0]</code></td></tr>
+<tr><td>조건 여러 개</td><td><code>np.select([c1 &amp; c2, c1, c2], [0, 1, 2], default=3)</code></td><td>위에서부터 먼저 맞는 조건. <b>가장 좁은 조건을 먼저</b></td></tr>
+</tbody></table></div>
+<p><code>np.meshgrid(np.arange(3), np.arange(4))</code>는 격자의 모든 점 좌표를 만들어요. x는 [0 1 2]를 아래로 4번, y는 [0 1 2 3]을 옆으로 3번 복사해서 shape이 (4, 3)이에요(행 = y 길이). <code>z = np.sqrt(x**2 + y**2)</code>처럼 격자 전체의 함숫값을 한 번에 계산해서 등고선·곡면·결정 경계를 그려요. 1부의 브로드캐스팅을 실제 배열로 펼쳐 놓은 거예요.</p>
+</div></section>
+
+<section class="band" id="math"><div class="wrap">
+<h2>수학 함수는 모두 ufunc라 배열 전체에 바로 적용돼요</h2>
+<div class="two">
+<div>
+<h3 style="margin-top:0">반올림 계열</h3>
+<div class="tbl"><table>
+<thead><tr><th>x</th><th>-1.5</th><th>-0.5</th><th>0.5</th><th>1.5</th><th>2.5</th></tr></thead>
+<tbody>
+<tr><td><code>floor</code> (−∞ 쪽)</td><td>-2</td><td>-1</td><td>0</td><td>1</td><td>2</td></tr>
+<tr><td><code>ceil</code> (+∞ 쪽)</td><td>-1</td><td>-0</td><td>1</td><td>2</td><td>3</td></tr>
+<tr><td><code>trunc</code> (0 쪽)</td><td>-1</td><td>-0</td><td>0</td><td>1</td><td>2</td></tr>
+<tr><td><code>round</code> (짝수 쪽)</td><td>-2</td><td>-0</td><td>0</td><td>2</td><td>2</td></tr>
+</tbody></table></div>
+<p class="note">결과 dtype은 float. <code>np.round</code>는 .5에서 짝수로 보내는 은행가 반올림(R·파이썬 <code>round</code>도 같음). factorial은 <code>math.factorial</code>, 최대공약수·최소공배수는 <code>np.gcd</code>·<code>np.lcm</code>.</p>
+</div>
+<div>
+<h3 style="margin-top:0">삼각함수는 라디안을 받아요</h3>
+<p>라디안 = 반지름 1인 원의 호의 길이. 180° = π. <code>np.sin(np.radians(30))</code> → 0.5, 그냥 <code>np.sin(30)</code>은 30라디안이라 −0.988.</p>
+<div class="tbl"><table>
+<thead><tr><th>θ</th><th>sin (높이/빗변)</th><th>cos (밑변/빗변)</th><th>tan (높이/밑변)</th></tr></thead>
+<tbody><tr><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>π/2</td><td>1</td><td>6.1e-17 (≈0)</td><td>1.6e+16 (≈∞)</td></tr><tr><td>π</td><td>1.2e-16 (≈0)</td><td>-1</td><td>-0</td></tr></tbody></table></div>
+<p class="note">이론상 0인 값이 1e-16으로 남는 건 부동소수점 오차예요. 비교는 <code>==</code> 대신 <code>np.isclose</code>.</p>
+</div>
+</div>
+<h3>직각삼각형: 무엇을 알고 무엇을 구하나</h3>
+<div class="tbl"><table class="stack">
+<thead><tr><th>알고 있는 것</th><th>구하는 것</th><th>식</th><th>수업 문제</th></tr></thead>
+<tbody>
+<tr><td>빗변, 각도</td><td>밑변</td><td>빗변 × cos θ</td><td>빗변 5, 60° → 2.5</td></tr>
+<tr><td>빗변, 각도</td><td>높이</td><td>빗변 × sin θ</td><td>빗변 8, 45° → 5.66 (밑변도 5.66)</td></tr>
+<tr><td>밑변, 각도</td><td><b>빗변</b></td><td><b>밑변 / cos θ</b></td><td>밑변 5, 60° → 10 (곱하면 2.5로 틀림 — 빗변이 밑변보다 짧을 수 없음)</td></tr>
+<tr><td>비율</td><td>각도</td><td><code>arcsin</code>·<code>arccos</code>·<code>arctan</code>, 좌표는 <code>arctan2(y, x)</code></td><td>arctan(1) = π/4 = 45°</td></tr>
+</tbody></table></div>
+<div class="two">
+<div>
+<h3 style="margin-top:0">지수·로그</h3>
+<div class="code"><pre><code>np.exp(x)        # e^x
+np.exp2(x)       # 2^x
+np.power(10, x)  # 10^x (정수끼리면 int64)
+np.log(x)        # 자연로그 ln (log10 아님!)
+np.log2(x); np.log10(x)
+np.log1p(x)      # log(1+x), 0이 있어도 안전</code></pre></div>
+</div>
+<div>
+<div class="warnbox"><p><b>경고 없이 틀리거나, 경고와 함께 inf·nan이 돼요.</b></p><p><code>np.power(10, [20])</code> → 7766279631452241920 (int64 넘침, 경고 없음) → <code>np.power(10.0, x)</code></p><p><code>np.power(10, -1)</code> → ValueError (정수의 음수 거듭제곱)</p><p><code>np.exp(1000)</code> → inf, <code>np.log(0)</code> → −inf, <code>np.log(-1)</code> → nan, <code>np.arcsin(2)</code> → nan</p><p>그래서 소프트맥스는 <code>exp(z - z.max())</code>, 크로스엔트로피는 <code>log(p + 1e-8)</code>로 계산해요.</p></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="linalg"><div class="wrap">
+<h2>선형대수: 방정식 풀기부터 내적·상관행렬까지</h2>
+<div class="tbl"><table class="stack">
+<thead><tr><th>할 일</th><th>코드</th><th>수업 결과 / 주의</th></tr></thead>
+<tbody>
+<tr><td>연립방정식 Ax = b</td><td><code>np.linalg.solve(a, b)</code></td><td>3x₀+x₁=9, x₀+2x₁=8 → [2. 3.]. <b>b는 (2,)</b>로, <code>[[9, 8]]</code>은 (1,2)라 에러. 3원 문제 → [1. -2. 1.]</td></tr>
+<tr><td>검산 / 해의 유일성</td><td><code>np.allclose(a @ x, b)</code>, <code>np.linalg.det(a)</code></td><td>det ≠ 0이면 해가 하나. 0이면 LinAlgError: Singular matrix</td></tr>
+<tr><td>비정방행렬의 역행렬</td><td><code>B = np.linalg.pinv(a)</code></td><td>(9,6) → B는 (6,9). <code>a @ B @ a ≈ a</code>, <code>B @ a = I₆</code>이지만 <code>a @ B ≠ I₉</code></td></tr>
+<tr><td>최소제곱 (정확한 해가 없을 때)</td><td><code>np.linalg.lstsq(A, y, rcond=None)[0]</code></td><td><a href="#fit">최소제곱법</a>에서 자세히</td></tr>
+<tr><td>원소별 거듭제곱 / 행렬 거듭제곱</td><td><code>A ** 2</code> / <code>A @ A</code>, <code>matrix_power(A, n)</code></td><td>[[1 4] [9 16]] / [[7 10] [15 22]]. 행렬은 정방만, A@A = 변환을 두 번 합성</td></tr>
+</tbody></table></div>
+<h3>내적 → 크기 → 코사인 → 상관계수는 하나로 이어져요</h3>
+<div class="two">
+<div class="code"><pre><code>v1, v2 = np.arange(5), np.arange(1, 6)
+v1 @ v2                       # 내적 40 = np.sum(v1 * v2)
+np.linalg.norm(v1)            # 크기 √30 = 5.477 (피타고라스)
+np.linalg.norm(v1 - v2)       # 거리 2.236
+cos = v1 @ v2 / (np.linalg.norm(v1) * np.linalg.norm(v2))   # 0.985 (약 10°)
+# 평균을 빼고(중심화) 코사인을 구하면 = 피어슨 상관계수
+v1c, v2c = v1 - v1.mean(), v2 - v2.mean()
+v1c @ v2c / (np.linalg.norm(v1c) * np.linalg.norm(v2c))      # 1.0</code></pre></div>
+<div>
+<div class="tbl"><table class="stack">
+<thead><tr><th>cos θ</th><th>뜻</th></tr></thead>
+<tbody><tr><td>1</td><td>방향 일치 ([1,2]와 [10,20], 크기 무관)</td></tr><tr><td>0</td><td>직교 ([1,0]과 [0,1])</td></tr><tr><td>−1</td><td>반대 방향</td></tr></tbody></table></div>
+<p class="note">노름 옵션: <code>norm(v)</code> L2 = √제곱합, <code>norm(v, 1)</code> L1 = 절댓값 합, <code>norm(v, np.inf)</code> 최댓값. Ridge는 L2, Lasso는 L1 벌점.</p>
+</div>
+</div>
+<div class="tbl"><table class="stack">
+<thead><tr><th></th><th><code>A.T @ A</code> (그람 행렬)</th><th><code>A @ A.T</code></th></tr></thead>
+<tbody>
+<tr><td>내적 대상</td><td>열끼리</td><td>행끼리</td></tr>
+<tr><td>데이터 X (n×p)일 때</td><td>p×p: 변수끼리의 관계</td><td>n×n: 샘플끼리의 유사도</td></tr>
+<tr><td>A = [[1,2],[3,4]]</td><td>[[10 14] [14 20]]</td><td>[[5 11] [11 25]]</td></tr>
+<tr><td>쓰는 곳</td><td>공분산·상관행렬, 정규방정식, PCA</td><td>거리·커널 행렬, 어텐션 <code>Q @ K.T</code></td></tr>
+</tbody></table></div>
+<div class="code"><pre><code>X = np.column_stack([study_hours, scores])   # (10, 2) 열 = 변수
+Xc = X - X.mean(axis=0)                      # 중심화
+cov = Xc.T @ Xc / (len(X) - 1)               # = np.cov(X, rowvar=False)
+Z = Xc / X.std(axis=0, ddof=1)               # 표준화
+corr = Z.T @ Z / (len(X) - 1)                # = np.corrcoef(X, rowvar=False) → 0.9763</code></pre></div>
+</div></section>
+
+<section class="band key-band" id="extrema"><div class="wrap">
+<p class="key-tag">핵심 개념</p>
+<h2>극값은 f′ = 0에서, 변곡점은 f″ = 0에서 부호가 바뀌는 점이에요</h2>
+<p>f′(x)는 f를 한 번 미분한 <b>기울기</b>(오르막·내리막), f″(x)는 두 번 미분한 <b>기울기가 변하는 속도</b>(휘는 방향)예요. 위치 → 속도 → 가속도와 같은 관계예요. 표기로는 dy/dx, d²y/dx²로도 써요.</p>
+<div class="two">
+<div class="panel">
+<h3 style="margin-top:0">극값 (극대·극소)</h3>
+<ul>
+<li>접선이 수평: <b>f′(x) = 0</b></li>
+<li>f′이 + → −면 <span class="rt">극대</span>, − → +면 <span class="ct">극소</span></li>
+<li>f′ = 0이어도 부호가 안 바뀌면 극값 아님 (y = x³의 x = 0)</li>
+<li>2계 도함수 판정: f′ = 0인 점에서 f″ &lt; 0이면 극대, f″ &gt; 0이면 극소</li>
+<li>극소 중 가장 낮은 곳 = <b>전역 최솟값</b>, 나머지 = <b>지역 최솟값</b></li>
+</ul>
+</div>
+<div class="panel">
+<h3 style="margin-top:0">변곡점</h3>
+<ul>
+<li>휘는 방향이 바뀌는 점: <span class="ct">∪ (아래로 볼록)</span> ↔ <span class="rt">∩ (위로 볼록)</span></li>
+<li><b>f″(x) = 0</b>이면서 부호가 바뀌어야 해요</li>
+<li>f″ &gt; 0 → ∪, f″ &lt; 0 → ∩</li>
+<li>y = x⁴는 f″(0) = 0이지만 f″ = 12x² ≥ 0이라 부호가 안 바뀜 → 변곡점 아님</li>
+<li>변곡점에서 기울기가 가장 가파르거나 가장 완만해요 (기울기의 극값)</li>
+</ul>
+</div>
+</div>
+
+<h3>점을 움직여 기울기와 휘는 방향을 확인해 보세요</h3>
+<div class="btns" id="exBtns"></div>
+<div class="rxform" style="margin-top:6px"><label for="exX">x</label><input type="range" id="exX" min="-1" max="3" step="0.01" value="0.2"></div>
+<div class="kpis">
+<div class="kpi"><p class="kpi-l">f(x) 높이</p><p class="kpi-v" id="exF">—</p></div>
+<div class="kpi"><p class="kpi-l">f′(x) 기울기</p><p class="kpi-v" id="exD">—</p></div>
+<div class="kpi"><p class="kpi-l">f″(x) 휘는 방향</p><p class="kpi-v" id="exDD">—</p></div>
+</div>
+<div class="canvas-wrap"><canvas id="exCv" role="img" aria-label="선택한 함수의 곡선, 극값(원)과 변곡점(사각형), 현재 점의 접선"></canvas></div>
+<p class="note" id="exNote"></p>
+<p class="note">곡선 색: <span class="ct">파랑 = ∪ 구간 (f″ &gt; 0)</span>, <span class="rt">빨강 = ∩ 구간 (f″ &lt; 0)</span> · ● 극값 · ■ 변곡점 · 주황 점선 = 접선</p>
+
+<h3>오늘 그린 세 그래프</h3>
+<div class="tbl"><table class="stack">
+<thead><tr><th>함수</th><th>f′</th><th>f″</th><th>극값</th><th>변곡점</th></tr></thead>
+<tbody>
+<tr><td>3x² + 2x + 1</td><td>6x + 2</td><td>6 (항상 양수)</td><td>1개: x = −1/3, 극소 2/3 (전역 최솟값)</td><td><b>0개</b> — 항상 ∪</td></tr>
+<tr><td>x³ − 3x² + 2x + 1</td><td>3x² − 6x + 2</td><td>6x − 6</td><td>2개: x ≈ 0.42 극대 1.38, x ≈ 1.58 극소 0.62</td><td>1개: x = 1 (y = 1)</td></tr>
+<tr><td>x⁴ − 4x² + 3</td><td>4x³ − 8x</td><td>12x² − 8</td><td>3개: x = 0 극대 3, x = ±√2 극소 −1</td><td>2개: x ≈ ±0.816</td></tr>
+<tr><td>x⁴ − 4x² + x + 3</td><td>4x³ − 8x + 1</td><td>12x² − 8</td><td>x ≈ −1.47 <b>전역 최솟값</b> −2.44, x ≈ 1.35 <b>지역 최솟값</b> 0.38</td><td>2개</td></tr>
+</tbody></table></div>
+<p><b>n차 다항식은 극값이 최대 n−1개, 변곡점이 최대 n−2개</b>예요. f′이 (n−1)차, f″이 (n−2)차라서 근이 그만큼까지 있어요. 수업 주석에서 3차를 "변곡점 2개", 4차를 "변곡점 3개"라고 적었던 건 극값의 개수였어요.</p>
+<div class="tbl"><table><thead><tr><th>차수</th><th>2차</th><th>3차</th><th>4차</th></tr></thead><tbody><tr><td>극값 (최대)</td><td>1</td><td>2</td><td>3</td></tr><tr><td>변곡점 (최대)</td><td>0</td><td>1</td><td>2</td></tr></tbody></table></div>
+<div class="code"><pre><code>p  = np.poly1d([1, -3, 2, 1])      # x³ − 3x² + 2x + 1
+d1 = p.deriv()                     # f′ = 3x² − 6x + 2
+d2 = p.deriv(2)                    # f″ = 6x − 6
+for x in np.sort(d1.roots.real):   # f′ = 0
+    print(round(x, 3), round(p(x), 3), '극대' if d2(x) &lt; 0 else '극소')
+# 0.423 1.385 극대 / 1.577 0.615 극소
+print(d2.roots)                    # [1.] → 변곡점 x = 1</code></pre></div>
+<h3>머신러닝과의 연결</h3>
+<ul>
+<li><b>경사하강법</b>은 f′(기울기)을 보고 내려가다 f′ = 0에서 멈춰요. 출발점에 따라 <b>지역 최솟값</b>에 빠질 수 있어요(x⁴ − 4x² + x + 3에서 오른쪽에서 출발하면 x ≈ 1.35에 멈춤).</li>
+<li><b>2차 함수(볼록 함수)</b>는 지역 최솟값이 없고 바닥이 하나라서 어디서 출발해도 같은 답에 도착해요. 선형회귀의 MSE 손실이 이 경우예요. 딥러닝 손실은 울퉁불퉁해서 학습률·모멘텀·초기화가 중요해요.</li>
+<li>2변수로 넓히면 <code>sin(x)cos(y)</code>의 달걀판 무늬처럼 극대·극소와 함께 <b>안장점</b>(한 방향은 오르막, 다른 방향은 내리막)이 생겨요.</li>
+</ul>
+</div></section>
+
+<section class="band" id="fit"><div class="wrap">
+<h2>최소제곱법으로 계수를 찾고, 검증 오차로 차수를 골라요</h2>
+<div class="two">
+<div>
+<p>점 4개에 직선 y = m·x + c를 맞추면 방정식 4개, 미지수 2개라 정확한 해가 없어요. <b>오차 제곱합이 가장 작은</b> 해를 찾는 게 최소제곱법이에요. 1로 채운 열이 절편 자리예요. 2차식은 <code>[x², x, 1]</code>처럼 열만 추가하면 같은 방법으로 풀려요(계수에 대해 선형 → "선형" 회귀).</p>
+<div class="code"><pre><code>A = np.vstack([x, np.ones(len(x))]).T   # 열 [x, 1]
+m, c = np.linalg.lstsq(A, y, rcond=None)[0]   # 1.0, -0.95
+# 같은 답
+np.linalg.pinv(A) @ y
+np.linalg.solve(A.T @ A, A.T @ y)       # 정규방정식
+np.polyfit(x, y, 1)                     # 높은 차수 계수부터
+f1 = np.poly1d(np.polyfit(t, y_noise, 1))   # 계수 → 함수
+f1(t)                                   # 예측 (= np.polyval)</code></pre></div>
+</div>
+<div>
+<div class="tbl"><table class="stack">
+<thead><tr><th>lstsq 결과</th><th>뜻</th></tr></thead>
+<tbody><tr><td>[0] <code>[1., -0.95]</code></td><td>해 (m, c)</td></tr><tr><td>[1] <code>[0.05]</code></td><td>잔차 제곱합</td></tr><tr><td>[2] <code>2</code></td><td>A의 랭크</td></tr><tr><td>[3]</td><td>특이값</td></tr></tbody></table></div>
+<p>노이즈를 얹은 y = 2t + 3 (1000점)에 polyfit을 하면 2.01t + 2.97처럼 진짜 값에 가깝게 나와요. <code>polyfit</code>(학습) → <code>poly1d</code>(모델) → <code>f1(t)</code>(예측)은 scikit-learn의 <code>fit</code> → <code>predict</code>와 같은 흐름이에요.</p>
+</div>
+</div>
+
+<h3>과적합: 차수를 바꿔 학습 오차와 검증 오차를 비교해 보세요</h3>
+<p>수업 문제 데이터예요(진짜 식 0.5x³ − 2x² + x + 3에 표준편차 3인 노이즈, 40점, 시드 42). 왼쪽은 피팅한 곡선, 오른쪽은 5-겹 교차검증의 학습·검증 RMSE예요. 모든 값은 NumPy로 미리 계산했어요.</p>
+<div class="rxform"><label for="fitD">차수</label><input type="range" id="fitD" min="0" max="10" step="1" value="3"></div>
+<div class="kpis">
+<div class="kpi"><p class="kpi-l">차수</p><p class="kpi-v" id="fitDeg">3</p></div>
+<div class="kpi"><p class="kpi-l">학습 RMSE</p><p class="kpi-v" id="fitTr">—</p></div>
+<div class="kpi"><p class="kpi-l">검증 RMSE</p><p class="kpi-v" id="fitVa">—</p></div>
+<div class="kpi"><p class="kpi-l">AIC / BIC</p><p class="kpi-v" id="fitIc">—</p></div>
+</div>
+<div class="two">
+<div class="canvas-wrap"><canvas id="fitCv" role="img" aria-label="데이터 40개와 선택한 차수의 다항식 곡선"></canvas></div>
+<div class="canvas-wrap"><canvas id="errCv" role="img" aria-label="차수별 학습 RMSE와 검증 RMSE, 검증 RMSE는 3차에서 최소"></canvas></div>
+</div>
+<p class="note" id="fitNote"></p>
+<div class="tbl"><table class="stack">
+<thead><tr><th></th><th>과소적합</th><th>적절</th><th>과적합</th></tr></thead>
+<tbody>
+<tr><td>6점 예제</td><td>1차: 오차 1.49</td><td>3차: 오차 0.04</td><td>30차: 오차 0, 하지만 x = 6에서 −703.75 (RankWarning: 계수 31개 &gt; 점 6개)</td></tr>
+<tr><td>학습 오차</td><td>큼</td><td>작음</td><td>가장 작음 (0까지)</td></tr>
+<tr><td>새 데이터</td><td>나쁨</td><td>좋음</td><td>나쁨 — 데이터를 외움</td></tr>
+</tbody></table></div>
+<div class="two">
+<div>
+<h3 style="margin-top:0">차수(하이퍼파라미터) 고르는 법</h3>
+<p>계수는 공식으로 바로 계산되지만 차수는 피팅 <b>전에</b> 정하는 값이라, 후보를 돌려 보며 평가하는 게 표준 절차예요(그리드 서치).</p>
+<ul>
+<li><b>교차검증</b>: 학습에 안 쓴 데이터로 오차 측정 → 3차 (검증 RMSE 3.12)</li>
+<li><b>BIC</b>: n·ln(RSS/n) + k·ln n → 3차 (91.85)</li>
+<li><b>AIC</b>: n·ln(RSS/n) + 2k → 3차 (85.10). 5차 85.48과 차이 2 미만이면 더 단순한 쪽</li>
+</ul>
+<p class="note">데이터를 한 번만 나눠(학습 30, 검증 10) 보면 9·10차가 좋게 나오기도 해요. 데이터가 적을수록 교차검증이 필요한 이유예요.</p>
+</div>
+<div>
+<h3 style="margin-top:0">잔차 진단 (좋은 모델은 잔차에 무작위 노이즈만 남아요)</h3>
+<div class="tbl"><table class="stack">
+<thead><tr><th>차수</th><th>RMSE</th><th>Res STD</th><th>DW</th><th>SW p</th><th>AIC</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>8.544</td><td>8.652</td><td class="bad">0.243</td><td class="bad">0.0000</td><td>173.61</td></tr>
+<tr><td>2</td><td>3.081</td><td>3.204</td><td>1.720</td><td>0.2818</td><td>96.03</td></tr>
+<tr><td><b>3</b></td><td>2.621</td><td>2.763</td><td class="ok">2.303</td><td class="ok">0.4440</td><td class="ok">85.10</td></tr>
+<tr><td>5</td><td>2.506</td><td>2.718</td><td>2.504</td><td>0.1795</td><td>85.48</td></tr>
+<tr><td>10</td><td>2.301</td><td>2.703</td><td>2.827</td><td>0.2713</td><td>88.68</td></tr>
+</tbody></table></div>
+<p class="note">Res STD = <code>np.std(res, ddof=k)</code>(k = 차수+1, R lm의 Residual standard error). DW(Durbin-Watson)는 2 근처면 자기상관 없음. SW(<code>scipy.stats.shapiro</code>) p &gt; 0.05면 정규성 기각 안 함.</p>
+</div>
+</div>
+<p>과적합을 막는 방법: 모델 단순화, 데이터 늘리기, 정규화(Ridge·Lasso), 딥러닝의 드롭아웃·조기 종료. 그리고 <b>학습 범위 밖(외삽)은 어떤 모델이든 믿기 어려워요</b>(3차식도 x = 10에서 22.6).</p>
+</div></section>
+
+<section class="band" id="stats"><div class="wrap">
+<h2>기술통계: NumPy의 표준편차는 기본이 n으로 나눠요</h2>
+<div class="tbl"><table class="stack">
+<thead><tr><th>함수</th><th>scores = [85 92 78 92 65 88 100 72 85 92]</th><th>메모</th></tr></thead>
+<tbody>
+<tr><td><code>mean</code> / <code>median</code></td><td>84.9 / 86.5</td><td>짝수 개면 가운데 둘의 평균</td></tr>
+<tr><td><code>argmax</code> / <code>argmin</code></td><td>6 / 4</td><td>값이 아니라 위치. 수업에서 min 줄에 argmax를 써서 6이 나왔던 실수</td></tr>
+<tr><td><code>ptp</code></td><td>35</td><td>최대 − 최소</td></tr>
+<tr><td><code>std</code> / <code>var</code></td><td>9.99 / 99.89</td><td><b>ddof=0</b>. R <code>sd()</code>·pandas는 ddof=1 → <code>np.std(x, ddof=1)</code> = 10.54</td></tr>
+<tr><td><code>quantile(x, 0.25)</code> / <code>percentile(x, 90)</code></td><td>79.75 / 92.8</td><td>비율 0~1 / 0~100. 선형 보간(R type 7과 같음)</td></tr>
+<tr><td><code>np.unique(x, return_counts=True)</code></td><td>92점 3명, 85점 2명</td><td>R <code>table()</code>. 최빈값 = <code>v[np.argmax(c)]</code></td></tr>
+<tr><td><code>np.corrcoef(a, b)[0, 1]</code></td><td>공부시간과 성적 0.9763</td><td>2×2 행렬이 나와서 [0,1]. p값은 <code>scipy.stats.pearsonr</code> (1.3e-06). 상관 ≠ 인과</td></tr>
+<tr><td><code>cumsum(0)</code> / <code>cumprod(1)</code></td><td>위→아래 누적합 / 왼→오 누적곱</td><td>shape 유지. 마지막 행 = 열 합계</td></tr>
+</tbody></table></div>
+<p class="note">축 라벨은 "결과가 무엇마다 나오는지"로 적으면 헷갈리지 않아요: <code>axis=0</code> → 열별, <code>axis=1</code> → 행별.</p>
+</div></section>
+
+<section class="band" id="mpl"><div class="wrap">
+<h2>Matplotlib: Figure는 도화지, Axes에 그려요</h2>
+<div class="two">
+<div>
+<div class="tbl"><table class="stack">
+<thead><tr><th>구성요소</th><th>뜻</th></tr></thead>
+<tbody>
+<tr><td>Figure</td><td>전체 도화지. 크기(figsize, 인치)·해상도(dpi)·화면 분할</td></tr>
+<tr><td>Axes</td><td>그래프 한 칸. 선·점·제목·범례를 여기에</td></tr>
+<tr><td>Axis</td><td>x축·y축 하나 (눈금 tick, 라벨)</td></tr>
+<tr><td>Spines</td><td>그림 영역의 테두리 선 4개</td></tr>
+<tr><td>3계층</td><td>Scripting(pyplot) / Artist(Figure·Axes·Line 객체) / Backend(화면·파일 출력)</td></tr>
+</tbody></table></div>
+<div class="tbl"><table class="stack">
+<thead><tr><th>보여줄 것</th><th>그래프</th></tr></thead>
+<tbody><tr><td>비교</td><td>bar</td></tr><tr><td>추세</td><td>plot (line)</td></tr><tr><td>관계</td><td>scatter</td></tr><tr><td>분포</td><td>hist, boxplot</td></tr><tr><td>2차원 값</td><td>imshow, contourf (meshgrid)</td></tr></tbody></table></div>
+</div>
+<div>
+<div class="code"><pre><code># 상태기반: plt가 '지금 그래프'를 기억
+plt.plot(x, y, 'bo-')
+plt.xlabel("x"); plt.grid(); plt.show()
+
+# 무상태기반(객체지향): 어디에 그릴지 지정
+fig, ax = plt.subplots(figsize=(6, 4))
+ax.plot(x, y, color='royalblue', ls='--', lw=2, label='sin')
+ax.set_xlabel("x"); ax.set_title("제목"); ax.legend()
+
+# 여러 칸: axes는 ndarray
+fig, axes = plt.subplots(1, 4, figsize=(12, 3), sharey=True)
+for j, ax in enumerate(axes):        # axes.plot 아님!
+    ax.plot(data[:, j], color=f"C{j}")</code></pre></div>
+<p class="note">포맷 문자열 = 색 + 마커 + 선: <code>'bo'</code> 파란 점, <code>'r--'</code> 빨간 점선, <code>'g^-'</code>. <code>ax.plot(2차원배열)</code>은 열마다 선 하나. 나중에 그린 게 위에 쌓여요.</p>
+</div>
+</div>
+<h3>설정: rcParams, 한글, 스타일</h3>
+<div class="tbl"><table class="stack">
+<thead><tr><th>할 일</th><th>코드</th><th>주의</th></tr></thead>
+<tbody>
+<tr><td>한글 폰트 (Colab)</td><td><code>!apt-get install fonts-nanum* -qq</code> → <code>fm.fontManager.ttflist.insert(0, fm.FontEntry(fname=경로, name='NanumGothic'))</code> → <code>rcParams.update({'font.family': 'NanumGothic', 'axes.unicode_minus': False})</code></td><td><code>famliy</code> 오타 → KeyError. FontEntry의 name은 별명일 뿐, 모양은 파일을 따라감(명조 이름에 Gothic.ttf). 런타임 재시작 시 다시 실행</td></tr>
+<tr><td>설정 확인</td><td><code>plt.rcParams['font.family']</code></td><td>"Glyph … missing from font(s) Liberation Sans" 경고 = 한글 폰트 설정이 풀린 것</td></tr>
+<tr><td>크기·해상도</td><td><code>figure.figsize = (10, 6)</code>, <code>savefig.dpi = 300</code></td><td>픽셀 = 인치 × dpi → 3000×1800. 화면은 figure.dpi, 저장은 savefig.dpi</td></tr>
+<tr><td>한 그래프만 설정</td><td><code>with plt.rc_context({...}):</code></td><td>블록이 끝나면 원래대로</td></tr>
+<tr><td>스타일</td><td><code>with plt.style.context('ggplot'):</code></td><td><code>plt.style.use</code>는 전역으로 남고 seaborn-v0_8이 한글 폰트를 덮어씀. 스타일은 Figure 단위로</td></tr>
+<tr><td>수식 제목</td><td><code>plt.title(r"$\sqrt{x^2+y^2}$")</code></td><td>r 없이 쓰면 <code>\s</code> SyntaxWarning (Python 3.12+)</td></tr>
+<tr><td>imshow 좌표</td><td><code>imshow(z, extent=[-5,5,-5,5], origin='lower')</code></td><td>기본 축은 배열 번호, y는 위가 0. 분석용 컬러맵은 viridis, ± 데이터는 RdBu_r</td></tr>
+<tr><td>막대 라벨</td><td><code>plt.text(x, y + 0.05, f'{y:.2f}', ha='center', va='bottom')</code> 또는 <code>ax.bar_label(bars)</code></td><td>옛 예제의 <code>x+0.4</code>는 matplotlib 1.x 왼쪽 정렬 기준</td></tr>
+<tr><td>축 범위</td><td><code>plt.ylim(y.min() - 2, y.max() + 2)</code></td><td>다른 예제의 ylim(-4,4)를 그대로 쓰면 점 40개 중 17개가 잘림</td></tr>
+<tr><td>저장</td><td><code>fig.savefig('a.png', dpi=300)</code>, <code>'a.svg'</code></td><td>벡터(SVG·PDF)는 확대해도 깨지지 않음, 래스터(PNG·JPG)는 dpi</td></tr>
+</tbody></table></div>
+<div class="warnbox"><p><b>오늘 실제로 만난 에러</b></p><p><code>np.linalg.solve</code>에 (1,2) b → ValueError · <code>[4, 3.4]</code> 마침표 오타 → inhomogeneous shape · <code>(50,4).cumsum()</code> → 'tuple' has no attribute · <code>lable=</code>, <code>eunmerate</code>, <code>xlable</code> 오타 · 반복문에서 <code>axes.plot</code> → 'numpy.ndarray' has no attribute 'plot' · <code>bic[0]</code> → 스칼라 인덱싱 · <code>X</code>·<code>stats</code> 미정의 → NameError · 함수 매개변수 미사용·<code>xlabel</code> 두 번 → 에러 없이 틀린 그래프</p></div>
+</div></section>
+
 <section class="band" id="rpy"><div class="wrap">
 <h2>R에서 넘어올 때 바뀌는 것</h2>
 <div class="tbl"><table class="stack">
@@ -653,6 +1011,14 @@ arr = np.arange(6)[:, None] * 10 + np.arange(6)</code></pre></div>
 <tr><td>정렬</td><td><code>sort(x)</code> 새 객체</td><td><code>np.sort(x)</code> 새 배열 / <code>x.sort()</code> 원본 변경</td></tr>
 <tr><td>범위 자르기</td><td><code>pmin(pmax(x, 2), 8)</code></td><td><code>np.clip(x, 2, 8)</code></td></tr>
 <tr><td>길이 안 맞는 연산</td><td>재활용 + 경고</td><td>브로드캐스팅 규칙, 안 맞으면 에러</td></tr>
+<tr><td>논리 연산 (배열)</td><td><code>&amp;</code> <code>|</code> <code>!</code>, <code>%in%</code></td><td><code>&amp;</code> <code>|</code> <code>~</code>, <code>np.isin</code></td></tr>
+<tr><td>조건 선택</td><td><code>ifelse(c, x, y)</code></td><td><code>np.where(c, x, y)</code>, 여러 조건은 <code>np.select</code></td></tr>
+<tr><td>수정 시 복사</td><td>자동 (copy-on-modify)</td><td><code>=</code>는 이름표, 필요하면 <code>.copy()</code></td></tr>
+<tr><td>연립방정식 / 역행렬</td><td><code>solve(A, b)</code>, <code>solve(A)</code></td><td><code>np.linalg.solve</code>, <code>np.linalg.inv</code>·<code>pinv</code></td></tr>
+<tr><td>회귀 직선</td><td><code>lm(y ~ x)</code></td><td><code>np.polyfit(x, y, 1)</code>, <code>np.linalg.lstsq</code></td></tr>
+<tr><td>표준편차·분산</td><td><code>sd()</code>, <code>var()</code> (n−1)</td><td><code>np.std(x, ddof=1)</code> (기본 ddof=0은 n)</td></tr>
+<tr><td>빈도표 / 상관</td><td><code>table(x)</code> / <code>cor()</code>, <code>cor.test()</code></td><td><code>np.unique(x, return_counts=True)</code> / <code>np.corrcoef</code>, <code>scipy.stats.pearsonr</code></td></tr>
+<tr><td>그룹별 색</td><td>ggplot2 <code>aes(color = g)</code></td><td>그룹마다 반복문으로 그리기 (seaborn은 <code>hue=</code>)</td></tr>
 </tbody></table></div>
 </div></section>
 
@@ -674,11 +1040,21 @@ arr = np.arange(6)[:, None] * 10 + np.arange(6)</code></pre></div>
 <tr><td>연산</td><td><code>+ - * / ** @ np.dot np.matmul</code></td><td>원소별 / 행렬곱</td></tr>
 <tr><td>복사</td><td><code>a.copy()</code></td><td>view와 메모리를 끊기</td></tr>
 <tr><td>노트북</td><td><code>%%time %time %timeit  np.clip?</code></td><td>시간 측정 / 도움말</td></tr>
+<tr><td>2부 인덱싱</td><td><code>a[1, :, 2]  a[[r…], [c…]]  a[np.ix_(r, c)]  a[mask]  np.isin</code></td><td>쉼표 인덱싱 / 짝지은 좌표 / 교차 영역 / 불리언</td></tr>
+<tr><td>2부 조건</td><td><code>np.where(c, x, y)  np.where(c)  np.select(조건들, 값들, default)</code></td><td>3항 연산 / 위치 / 다중 조건</td></tr>
+<tr><td>2부 격자</td><td><code>np.meshgrid(x, y)</code></td><td>격자 좌표 → 함숫값·등고선</td></tr>
+<tr><td>2부 수학</td><td><code>floor ceil trunc round  sin cos tan  arcsin arctan2  radians degrees  exp log log1p  gcd lcm</code></td><td>모두 ufunc. 삼각함수는 라디안</td></tr>
+<tr><td>2부 선형대수</td><td><code>solve  det  inv  pinv  lstsq(A, y, rcond=None)  norm  matrix_power</code></td><td>np.linalg</td></tr>
+<tr><td>2부 다항식</td><td><code>np.polyfit(x, y, d)  np.poly1d(계수)  p(x)  p.deriv(n)  p.roots  np.polyval</code></td><td>피팅 / 함수 / 미분 / 근</td></tr>
+<tr><td>2부 통계</td><td><code>median argmin argmax ptp quantile percentile unique corrcoef cov cumsum cumprod</code></td><td>std·var는 ddof 주의</td></tr>
+<tr><td>2부 Matplotlib</td><td><code>plt.subplots(r, c, sharey=)  ax.plot/scatter/bar/imshow  ax.set_title/xlabel  legend  plt.text  savefig(dpi=)</code></td><td>무상태(객체지향) 방식</td></tr>
+<tr><td>2부 설정</td><td><code>plt.rcParams[…]  plt.rc_context({…})  plt.style.context(…)  fm.FontEntry</code></td><td>with로 범위를 한정</td></tr>
 </tbody></table></div>
 </div></section>
 
 <section class="band" id="quiz"><div class="wrap">
 <h2>확인 문제</h2>
+<h3>1부 확인 문제</h3>
 <ol class="quiz">
 <li><code>a = np.arange(12).reshape(3, 4)</code>일 때 <code>a.sum(axis=0)</code>과 <code>a.sum(axis=1)</code>의 값과 shape은?</li>
 <li><code>np.arange(2, 11, 3)</code>과 <code>np.linspace(2, 11, 4)</code>의 결과는? 왜 다른가요?</li>
@@ -716,9 +1092,45 @@ b = np.arange(6); c = b.reshape(2, 3); c[0, 0] = 100; b[0]
 e = np.arange(24).reshape(2, 3, 4); e[1, 2, 3], e[:, 0, :].shape, e.T.shape
 np.arange(1, 1.3, 0.1)
 np.arange(11, 36).reshape(5, 5)</code></pre></div>
+<h3>2부 확인 문제</h3>
+<ol class="quiz" start="15">
+<li><code>arr = np.arange(24).reshape(2, 3, 4)</code>에서 <code>arr[1, :, 2]</code>의 값과 shape은?</li>
+<li><code>a = np.arange(16).reshape(4, 4)</code>에서 <code>a[[0, 2], [1, 3]]</code>과 <code>a[[0, 2]][:, [1, 3]]</code>은?</li>
+<li><code>b = np.arange(6)</code>에서 <code>c = b[[0, 1, 2]]; c[0] = 99</code> 후 <code>b[0]</code>은? <code>d = b[0:3]; d[0] = 99</code>라면?</li>
+<li><code>np.where([True, False, True], [1, 2, 3], 0)</code>과 <code>np.where(np.array([3, -1, 0]) &gt; 0)</code>은?</li>
+<li><code>np.round([0.5, 1.5, 2.5])</code>, <code>np.trunc(-1.7)</code>, <code>np.floor(-1.7)</code>은?</li>
+<li><code>np.sin(np.radians(30))</code>과 <code>np.sin(30)</code>이 다른 이유는?</li>
+<li>f(x) = x³ − 6x² + 9x + 1의 극대·극소와 변곡점은?</li>
+<li>y = x⁴는 f″(0) = 0인데 x = 0이 변곡점인가요?</li>
+<li>2차 함수에 변곡점이 없는 이유는?</li>
+<li>x + y = 10, x − y = 2를 <code>np.linalg.solve</code>로 풀면? a와 b를 쓰세요.</li>
+<li>점 11개에 2차식을 최소제곱으로 맞출 때 행렬 A의 열과 shape은?</li>
+<li>학습 RMSE가 가장 작은 10차 모델을 고르면 안 되는 이유와 대신 쓰는 방법은?</li>
+<li><code>np.std([2, 4, 4, 4, 5, 5, 7, 9])</code>와 <code>ddof=1</code>일 때 값은? R의 <code>sd()</code>는 어느 쪽?</li>
+<li>[1, 0]과 [1, 1]의 코사인 유사도와 사이각은?</li>
+<li>X의 shape이 (100, 3)일 때 <code>X.T @ X</code>와 <code>X @ X.T</code>의 shape과 의미는?</li>
+<li><code>fig, axes = plt.subplots(1, 4)</code> 다음 <code>for j, ax in enumerate(axes): axes.plot(...)</code>이 에러 나는 이유는?</li>
+<li>스타일 비교 루프에서 <code>plt.style.use</code> 대신 <code>plt.style.context</code>를 써야 하는 이유는?</li>
+</ol>
+<details><summary>15 · 16 · 17번 정답</summary><p>15. [14 18 22], shape (3,)<br>16. [ 1 11] (좌표 (0,1), (2,3)) / [[ 1  3] [ 9 11]] (0·2행 × 1·3열 교차 영역)<br>17. 0 (팬시 인덱싱은 복사본) / 99 (슬라이스는 view)</p></details>
+<details><summary>18 · 19 · 20번 정답</summary><p>18. [1 0 3] / (array([0]),) — 조건만 넣으면 위치를 튜플로<br>19. [0. 2. 2.] (짝수 쪽 반올림), −1.0 (0 쪽), −2.0 (−∞ 쪽)<br>20. 삼각함수는 라디안을 받아요. 0.49999999999999994 ≈ 0.5 / 30라디안 → −0.988</p></details>
+<details><summary>21 · 22 · 23번 정답</summary><p>21. f′ = 3x² − 12x + 9 = 3(x−1)(x−3) → x = 1 극대(f = 5, f″ = −6 &lt; 0), x = 3 극소(f = 1, f″ = 6 &gt; 0). f″ = 6x − 12 = 0 → x = 2 변곡점(f = 3)<br>22. 아니요. f″ = 12x² ≥ 0이라 부호가 바뀌지 않아 x = 0은 극소이지 변곡점이 아니에요.<br>23. f″ = 2a가 상수라 부호가 절대 바뀌지 않아요. a &gt; 0이면 항상 ∪, a &lt; 0이면 항상 ∩.</p></details>
+<details><summary>24 · 25 · 26번 정답</summary><p>24. <code>a = [[1, 1], [1, -1]]</code>, <code>b = [10, 2]</code> → [6. 4.]<br>25. 열 [x², x, 1], shape (11, 3)<br>26. 학습 오차는 차수를 올리면 항상 줄어요(노이즈까지 외움 = 과적합). 학습에 안 쓴 데이터로 재는 교차검증, AIC·BIC로 골라요 → 수업 데이터는 3차.</p></details>
+<details><summary>27 · 28 · 29번 정답</summary><p>27. 2.0 (n으로 나눔) / 2.138 (n−1). R <code>sd()</code>는 ddof=1 쪽<br>28. 0.7071, 45°<br>29. (3, 3): 변수(열)끼리의 내적 → 중심화·표준화하면 공분산·상관행렬 / (100, 100): 샘플(행)끼리의 유사도</p></details>
+<details><summary>30 · 31번 정답</summary><p>30. <code>axes</code>는 칸 4개를 담은 ndarray라 plot이 없어요. 꺼낸 <code>ax.plot</code>을 써야 해요.<br>31. <code>style.use</code>는 전역 설정을 바꾸고 함수가 끝나도 남아요. seaborn-v0_8은 font.family까지 덮어써서 이후 한글이 깨져요. <code>with plt.style.context(...)</code>는 블록이 끝나면 되돌려요.</p></details>
+<p class="note">직접 확인하는 코드 (2부):</p>
+<div class="code"><pre><code>arr = np.arange(24).reshape(2, 3, 4); arr[1, :, 2]
+a = np.arange(16).reshape(4, 4); a[[0, 2], [1, 3]], a[[0, 2]][:, [1, 3]]
+b = np.arange(6); c = b[[0, 1, 2]]; c[0] = 99; b[0]
+np.where([True, False, True], [1, 2, 3], 0), np.where(np.array([3, -1, 0]) &gt; 0)
+np.round([0.5, 1.5, 2.5]), np.trunc(-1.7), np.floor(-1.7)
+p = np.poly1d([1, -6, 9, 1]); p.deriv().roots, p(p.deriv().roots), p.deriv(2).roots
+np.linalg.solve([[1, 1], [1, -1]], [10, 2])
+np.std([2, 4, 4, 4, 5, 5, 7, 9]), np.std([2, 4, 4, 4, 5, 5, 7, 9], ddof=1)
+u, v = np.array([1, 0]), np.array([1, 1]); cs = u @ v / np.linalg.norm(u) / np.linalg.norm(v); cs, np.degrees(np.arccos(cs))</code></pre></div>
 </div></section>
 
-<footer class="band"><div class="wrap"><p class="note">대전바이오융합 바이오메디컬 인공지능 과정 · Python 수업 학습노트 · 1부 2026-12-08 · NumPy 2.5 기준으로 결과를 확인했어요. R 노트: <a href="https://jaesoon546.github.io/R/">jaesoon546.github.io/R</a></p></div></footer>
+<footer class="band"><div class="wrap"><p class="note">대전바이오융합 바이오메디컬 인공지능 과정 · Python 수업 학습노트 · 1부 2026-12-08 · 2부 2026-12-09 · NumPy 2.5, Matplotlib 3.11, SciPy 1.18 기준으로 결과를 확인했어요. R 노트: <a href="https://jaesoon546.github.io/R/">jaesoon546.github.io/R</a></p></div></footer>
 
 <script>
 {
@@ -836,6 +1248,92 @@ const shp=s=>'('+s.join(', ')+(s.length===1?',':'')+')';
   const pre=[['4, 3','3'],['4, 3','4'],['4, 3','4, 1'],['5, 1, 3','4, 1'],['2, 2','2, 3'],['6, 1','6'],['100, 3','1, 3'],['2, 3','']];
   pre.forEach(([a,b])=>{const x=document.createElement('button');x.className='btn';x.type='button';x.textContent='('+a+') + ('+(b||'스칼라')+')';x.addEventListener('click',()=>{$('#bcA').value=a;$('#bcB').value=b;run()});$('#bcPre').appendChild(x)});
   ['bcA','bcB'].forEach(id=>$('#'+id).addEventListener('input',run));run();
+}
+
+
+/* ===== 2부: 공통 캔버스 도우미 ===== */
+const cssColor=v=>{const s=document.createElement('span');s.style.color='var('+v+')';s.style.display='none';document.body.appendChild(s);const c=getComputedStyle(s).color;s.remove();return c};
+function setupCanvas(cv,h){const dpr=window.devicePixelRatio||1,w=cv.parentElement.clientWidth;cv.width=w*dpr;cv.height=h*dpr;cv.style.width=w+'px';cv.style.height=h+'px';const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);return {c,w,h}}
+const fmt=(v,d=2)=>{const r=Math.abs(v)<0.5*Math.pow(10,-d)?0:v;return r.toFixed(d)};
+
+/* ===== 극값과 변곡점 탐색 ===== */
+{
+  const S=Math.sqrt;
+  const F=[
+    {name:'2차 3x²+2x+1',f:x=>3*x*x+2*x+1,d:x=>6*x+2,dd:x=>6,xr:[-2,1.4],yr:[-0.5,6],ex:[-1/3],ip:[],x0:0.6},
+    {name:'3차 x³−3x²+2x+1',f:x=>x**3-3*x*x+2*x+1,d:x=>3*x*x-6*x+2,dd:x=>6*x-6,xr:[-0.8,2.8],yr:[-2,4],ex:[1-1/S(3),1+1/S(3)],ip:[1],x0:0.2},
+    {name:'4차 x⁴−4x²+3',f:x=>x**4-4*x*x+3,d:x=>4*x**3-8*x,dd:x=>12*x*x-8,xr:[-2.3,2.3],yr:[-2,6],ex:[-S(2),0,S(2)],ip:[-S(2/3),S(2/3)],x0:-1},
+    {name:'지역해 x⁴−4x²+x+3',f:x=>x**4-4*x*x+x+3,d:x=>4*x**3-8*x+1,dd:x=>12*x*x-8,xr:[-2.3,2.3],yr:[-3.5,6],ex:[-1.4729976,0.1260002,1.3469974],ip:[-S(2/3),S(2/3)],x0:1.7,glob:-1.4729976}
+  ];
+  let k=1;const sx=document.getElementById('exX'),cv=document.getElementById('exCv'),btns=document.getElementById('exBtns');
+  F.forEach((g,i)=>{const b=document.createElement('button');b.className='btn';b.type='button';b.textContent=g.name;b.addEventListener('click',()=>set(i));btns.appendChild(b)});
+  function set(i){k=i;const g=F[i];sx.min=g.xr[0];sx.max=g.xr[1];sx.value=g.x0;[...btns.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));draw()}
+  function draw(){
+    const g=F[k],x0=+sx.value,{c,w,h}=setupCanvas(cv,320);
+    const ink=cssColor('--ink'),mute=cssColor('--mute'),rule=cssColor('--rule'),row=cssColor('--row'),col=cssColor('--col'),bg=cssColor('--bg');
+    const [a,b]=g.xr,[lo,hi]=g.yr,p=30,X=x=>p+(x-a)/(b-a)*(w-2*p),Y=y=>h-p-(y-lo)/(hi-lo)*(h-2*p);
+    c.lineWidth=1;c.strokeStyle=rule;
+    for(let t=Math.ceil(lo);t<=hi;t++){c.beginPath();c.moveTo(p,Y(t));c.lineTo(w-p,Y(t));c.stroke()}
+    c.strokeStyle=mute;c.beginPath();c.moveTo(p,Y(0));c.lineTo(w-p,Y(0));c.stroke();
+    if(a<0&&b>0){c.beginPath();c.moveTo(X(0),p);c.lineTo(X(0),h-p);c.stroke()}
+    c.fillStyle=mute;c.font='12px system-ui,sans-serif';
+    for(let t=Math.ceil(a);t<=b;t++)c.fillText(String(t),X(t)-3,h-p+14);
+    for(let t=Math.ceil(lo);t<=hi;t+=(hi-lo>6?2:1))c.fillText(String(t),4,Y(t)+4);
+    c.save();c.beginPath();c.rect(p,p-6,w-2*p,h-2*p+12);c.clip();
+    for(let i=0;i<500;i++){const x1=a+(b-a)*i/500,x2=a+(b-a)*(i+1)/500;c.strokeStyle=g.dd((x1+x2)/2)>0?col:row;c.lineWidth=2.6;c.beginPath();c.moveTo(X(x1),Y(g.f(x1)));c.lineTo(X(x2),Y(g.f(x2)));c.stroke()}
+    const m=g.d(x0),y0=g.f(x0);c.setLineDash([6,4]);c.strokeStyle='#e07a1f';c.lineWidth=2;c.beginPath();c.moveTo(X(a),Y(y0+m*(a-x0)));c.lineTo(X(b),Y(y0+m*(b-x0)));c.stroke();c.setLineDash([]);
+    c.restore();
+    g.ex.forEach(x=>{c.beginPath();c.arc(X(x),Y(g.f(x)),6.5,0,7);c.fillStyle=g.dd(x)>0?col:row;c.fill();c.lineWidth=2;c.strokeStyle=bg;c.stroke();
+      if(g.glob!==undefined&&g.dd(x)>0){c.fillStyle=ink;c.font='12px system-ui,sans-serif';c.fillText(Math.abs(x-g.glob)<1e-6?'전역 최솟값':'지역 최솟값',X(x)-30,Y(g.f(x))+22)}});
+    g.ip.forEach(x=>{c.fillStyle='#1f9e78';c.fillRect(X(x)-6,Y(g.f(x))-6,12,12);c.lineWidth=2;c.strokeStyle=bg;c.strokeRect(X(x)-6,Y(g.f(x))-6,12,12)});
+    c.beginPath();c.arc(X(x0),Y(y0),7,0,7);c.fillStyle=ink;c.fill();
+    const dd=g.dd(x0);
+    document.getElementById('exF').textContent=fmt(y0);
+    document.getElementById('exD').textContent=fmt(m)+(Math.abs(m)<0.1?' 평평':m>0?' 오르막':' 내리막');
+    document.getElementById('exDD').textContent=fmt(dd)+(Math.abs(dd)<0.2?' 전환':dd>0?' ∪':' ∩');
+    let s;
+    if(Math.abs(m)<0.1)s=dd>0.2?'기울기가 0이고 ∪ 모양 → 극소 근처예요.':dd<-0.2?'기울기가 0이고 ∩ 모양 → 극대 근처예요.':'기울기와 휘는 방향이 모두 0 근처예요.';
+    else if(Math.abs(dd)<0.2)s='휘는 방향이 바뀌는 변곡점 근처예요. 여기서 기울기가 가장 가파르거나 완만해요.';
+    else s=(m>0?'오르막':'내리막')+'이고 '+(dd>0?'∪ (아래로 볼록, f″ > 0)':'∩ (위로 볼록, f″ < 0)')+' 구간이에요.';
+    if(k===0)s+=' 2차 함수는 f″ = 6이 항상 양수라 어디서나 ∪, 변곡점이 없어요.';
+    if(k===3)s+=' 경사하강법은 f′을 따라 내려가서, 오른쪽에서 출발하면 지역 최솟값에 멈춰요.';
+    document.getElementById('exNote').textContent=s;
+  }
+  sx.addEventListener('input',draw);addEventListener('resize',draw);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
+  set(1);
+}
+
+/* ===== 과적합 탐색 (값은 NumPy로 미리 계산) ===== */
+{
+  const D={"x":[-3.0,-2.8462,-2.6923,-2.5385,-2.3846,-2.2308,-2.0769,-1.9231,-1.7692,-1.6154,-1.4615,-1.3077,-1.1538,-1.0,-0.8462,-0.6923,-0.5385,-0.3846,-0.2308,-0.0769,0.0769,0.2308,0.3846,0.5385,0.6923,0.8462,1.0,1.1538,1.3077,1.4615,1.6154,1.7692,1.9231,2.0769,2.2308,2.3846,2.5385,2.6923,2.8462,3.0],"y":[-30.01,-27.99,-22.004,-16.036,-18.24,-15.436,-7.446,-7.573,-9.207,-4.314,-5.685,-4.243,-0.859,-6.24,-4.756,-0.504,-1.235,3.234,-0.067,-1.326,7.462,2.453,3.32,-1.238,1.266,3.05,-0.953,3.386,0.204,0.875,-0.301,6.835,1.042,-2.244,3.296,-2.871,1.456,-4.926,-2.812,2.091],"xp":[-3.0,-2.95,-2.9,-2.85,-2.8,-2.75,-2.7,-2.65,-2.6,-2.55,-2.5,-2.45,-2.4,-2.35,-2.3,-2.25,-2.2,-2.15,-2.1,-2.05,-2.0,-1.95,-1.9,-1.85,-1.8,-1.75,-1.7,-1.65,-1.6,-1.55,-1.5,-1.45,-1.4,-1.35,-1.3,-1.25,-1.2,-1.15,-1.1,-1.05,-1.0,-0.95,-0.9,-0.85,-0.8,-0.75,-0.7,-0.65,-0.6,-0.55,-0.5,-0.45,-0.4,-0.35,-0.3,-0.25,-0.2,-0.15,-0.1,-0.05,0.0,0.05,0.1,0.15,0.2,0.25,0.3,0.35,0.4,0.45,0.5,0.55,0.6,0.65,0.7,0.75,0.8,0.85,0.9,0.95,1.0,1.05,1.1,1.15,1.2,1.25,1.3,1.35,1.4,1.45,1.5,1.55,1.6,1.65,1.7,1.75,1.8,1.85,1.9,1.95,2.0,2.05,2.1,2.15,2.2,2.25,2.3,2.35,2.4,2.45,2.5,2.55,2.6,2.65,2.7,2.75,2.8,2.85,2.9,2.95,3.0],"curves":{"0":[-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964,-3.964],"1":[-14.278,-14.106,-13.934,-13.762,-13.59,-13.418,-13.246,-13.074,-12.903,-12.731,-12.559,-12.387,-12.215,-12.043,-11.871,-11.699,-11.527,-11.355,-11.184,-11.012,-10.84,-10.668,-10.496,-10.324,-10.152,-9.98,-9.808,-9.636,-9.465,-9.293,-9.121,-8.949,-8.777,-8.605,-8.433,-8.261,-8.089,-7.917,-7.745,-7.574,-7.402,-7.23,-7.058,-6.886,-6.714,-6.542,-6.37,-6.198,-6.026,-5.855,-5.683,-5.511,-5.339,-5.167,-4.995,-4.823,-4.651,-4.479,-4.307,-4.136,-3.964,-3.792,-3.62,-3.448,-3.276,-3.104,-2.932,-2.76,-2.588,-2.416,-2.245,-2.073,-1.901,-1.729,-1.557,-1.385,-1.213,-1.041,-0.869,-0.697,-0.526,-0.354,-0.182,-0.01,0.162,0.334,0.506,0.678,0.85,1.022,1.193,1.365,1.537,1.709,1.881,2.053,2.225,2.397,2.569,2.741,2.913,3.084,3.256,3.428,3.6,3.772,3.944,4.116,4.288,4.46,4.632,4.803,4.975,5.147,5.319,5.491,5.663,5.835,6.007,6.179,6.351],"2":[-24.9,-24.187,-23.484,-22.79,-22.105,-21.429,-20.761,-20.104,-19.455,-18.815,-18.184,-17.563,-16.95,-16.347,-15.752,-15.167,-14.591,-14.024,-13.466,-12.917,-12.377,-11.846,-11.325,-10.812,-10.309,-9.814,-9.329,-8.853,-8.386,-7.927,-7.478,-7.039,-6.608,-6.186,-5.773,-5.37,-4.975,-4.59,-4.214,-3.846,-3.488,-3.139,-2.799,-2.468,-2.147,-1.834,-1.53,-1.236,-0.95,-0.674,-0.407,-0.148,0.101,0.341,0.572,0.794,1.006,1.21,1.405,1.59,1.767,1.934,2.092,2.242,2.382,2.513,2.635,2.747,2.851,2.946,3.032,3.108,3.175,3.234,3.283,3.323,3.354,3.376,3.389,3.393,3.388,3.374,3.35,3.318,3.276,3.225,3.166,3.097,3.019,2.932,2.836,2.731,2.616,2.493,2.36,2.219,2.068,1.909,1.74,1.562,1.375,1.179,0.974,0.76,0.536,0.304,0.063,-0.188,-0.447,-0.716,-0.994,-1.281,-1.577,-1.882,-2.196,-2.519,-2.851,-3.193,-3.543,-3.903,-4.272],"3":[-28.587,-27.489,-26.416,-25.369,-24.346,-23.348,-22.375,-21.425,-20.499,-19.597,-18.718,-17.862,-17.028,-16.217,-15.428,-14.661,-13.915,-13.19,-12.487,-11.804,-11.142,-10.5,-9.878,-9.275,-8.692,-8.128,-7.582,-7.055,-6.547,-6.056,-5.583,-5.127,-4.689,-4.267,-3.862,-3.473,-3.1,-2.743,-2.401,-2.075,-1.763,-1.466,-1.183,-0.915,-0.66,-0.419,-0.191,0.024,0.227,0.417,0.595,0.761,0.915,1.058,1.19,1.312,1.422,1.523,1.614,1.695,1.767,1.829,1.883,1.929,1.966,1.995,2.016,2.03,2.037,2.037,2.03,2.017,1.998,1.974,1.943,1.908,1.868,1.823,1.773,1.72,1.663,1.602,1.538,1.47,1.401,1.328,1.254,1.178,1.1,1.02,0.94,0.859,0.777,0.696,0.614,0.532,0.452,0.372,0.293,0.216,0.14,0.066,-0.005,-0.074,-0.14,-0.202,-0.262,-0.318,-0.37,-0.417,-0.461,-0.499,-0.532,-0.56,-0.583,-0.6,-0.61,-0.614,-0.611,-0.602,-0.585],"4":[-29.794,-28.478,-27.203,-25.971,-24.778,-23.625,-22.511,-21.434,-20.394,-19.39,-18.421,-17.486,-16.584,-15.715,-14.878,-14.071,-13.295,-12.548,-11.829,-11.138,-10.474,-9.837,-9.224,-8.637,-8.074,-7.534,-7.017,-6.521,-6.048,-5.595,-5.162,-4.748,-4.353,-3.977,-3.618,-3.276,-2.951,-2.642,-2.348,-2.069,-1.804,-1.553,-1.316,-1.091,-0.879,-0.678,-0.489,-0.311,-0.144,0.013,0.161,0.299,0.428,0.549,0.662,0.766,0.863,0.953,1.036,1.113,1.183,1.247,1.306,1.359,1.407,1.45,1.488,1.521,1.55,1.576,1.597,1.614,1.628,1.638,1.645,1.648,1.649,1.646,1.641,1.632,1.621,1.607,1.591,1.571,1.549,1.525,1.497,1.467,1.435,1.4,1.361,1.32,1.277,1.23,1.18,1.126,1.07,1.01,0.946,0.879,0.808,0.733,0.653,0.569,0.48,0.387,0.288,0.184,0.074,-0.042,-0.164,-0.292,-0.427,-0.569,-0.719,-0.876,-1.042,-1.216,-1.399,-1.591,-1.792],"5":[-31.095,-29.407,-27.807,-26.291,-24.854,-23.492,-22.203,-20.982,-19.827,-18.733,-17.697,-16.717,-15.79,-14.913,-14.083,-13.297,-12.553,-11.849,-11.182,-10.55,-9.951,-9.383,-8.844,-8.332,-7.846,-7.384,-6.944,-6.525,-6.125,-5.744,-5.379,-5.03,-4.696,-4.376,-4.068,-3.773,-3.488,-3.214,-2.949,-2.693,-2.446,-2.207,-1.975,-1.75,-1.532,-1.321,-1.115,-0.916,-0.722,-0.533,-0.35,-0.173,-0.001,0.166,0.328,0.484,0.635,0.781,0.921,1.055,1.183,1.305,1.422,1.531,1.635,1.731,1.821,1.904,1.979,2.048,2.108,2.161,2.205,2.242,2.271,2.291,2.302,2.305,2.3,2.286,2.263,2.232,2.192,2.143,2.086,2.021,1.948,1.867,1.778,1.682,1.579,1.469,1.354,1.233,1.107,0.976,0.842,0.705,0.566,0.425,0.284,0.144,0.006,-0.13,-0.262,-0.388,-0.507,-0.619,-0.72,-0.81,-0.887,-0.949,-0.995,-1.021,-1.027,-1.009,-0.966,-0.896,-0.795,-0.661,-0.492],"6":[-30.878,-29.283,-27.759,-26.303,-24.914,-23.59,-22.327,-21.124,-19.978,-18.887,-17.85,-16.863,-15.925,-15.034,-14.187,-13.384,-12.621,-11.897,-11.21,-10.559,-9.941,-9.355,-8.799,-8.272,-7.771,-7.297,-6.846,-6.418,-6.012,-5.625,-5.258,-4.907,-4.574,-4.256,-3.952,-3.661,-3.383,-3.117,-2.861,-2.616,-2.379,-2.152,-1.932,-1.72,-1.515,-1.316,-1.123,-0.936,-0.755,-0.578,-0.406,-0.239,-0.077,0.081,0.235,0.385,0.53,0.671,0.808,0.94,1.068,1.191,1.309,1.422,1.53,1.632,1.728,1.819,1.903,1.981,2.052,2.116,2.173,2.222,2.263,2.295,2.32,2.336,2.343,2.341,2.33,2.309,2.279,2.24,2.191,2.132,2.064,1.987,1.9,1.805,1.7,1.588,1.467,1.339,1.204,1.063,0.917,0.765,0.611,0.453,0.294,0.135,-0.023,-0.179,-0.33,-0.475,-0.612,-0.74,-0.855,-0.956,-1.04,-1.104,-1.146,-1.163,-1.151,-1.107,-1.027,-0.908,-0.746,-0.537,-0.275],"7":[-31.332,-29.458,-27.723,-26.115,-24.622,-23.234,-21.942,-20.737,-19.611,-18.556,-17.567,-16.637,-15.76,-14.933,-14.15,-13.407,-12.701,-12.029,-11.388,-10.776,-10.19,-9.628,-9.088,-8.57,-8.072,-7.593,-7.131,-6.686,-6.257,-5.844,-5.446,-5.063,-4.694,-4.338,-3.996,-3.668,-3.352,-3.049,-2.759,-2.48,-2.214,-1.96,-1.716,-1.485,-1.264,-1.054,-0.854,-0.664,-0.483,-0.312,-0.15,0.004,0.149,0.287,0.417,0.541,0.658,0.768,0.873,0.973,1.068,1.158,1.243,1.325,1.402,1.476,1.546,1.614,1.677,1.738,1.796,1.85,1.901,1.949,1.993,2.033,2.069,2.101,2.127,2.149,2.164,2.174,2.176,2.172,2.159,2.139,2.109,2.069,2.02,1.96,1.889,1.807,1.713,1.607,1.489,1.359,1.217,1.064,0.9,0.726,0.543,0.352,0.155,-0.046,-0.25,-0.452,-0.65,-0.841,-1.02,-1.182,-1.323,-1.435,-1.513,-1.549,-1.535,-1.462,-1.319,-1.096,-0.781,-0.361,0.179],"8":[-29.86,-29.267,-28.402,-27.331,-26.114,-24.798,-23.426,-22.032,-20.646,-19.289,-17.981,-16.734,-15.56,-14.463,-13.449,-12.519,-11.671,-10.905,-10.215,-9.598,-9.047,-8.557,-8.122,-7.733,-7.386,-7.073,-6.787,-6.524,-6.276,-6.039,-5.808,-5.579,-5.349,-5.114,-4.872,-4.62,-4.359,-4.087,-3.804,-3.51,-3.206,-2.893,-2.572,-2.245,-1.914,-1.582,-1.25,-0.921,-0.598,-0.283,0.022,0.315,0.592,0.852,1.094,1.315,1.514,1.691,1.844,1.972,2.076,2.157,2.213,2.247,2.259,2.25,2.223,2.179,2.12,2.049,1.968,1.88,1.786,1.691,1.596,1.505,1.418,1.34,1.272,1.215,1.172,1.144,1.131,1.134,1.152,1.186,1.233,1.294,1.365,1.443,1.527,1.612,1.694,1.769,1.832,1.879,1.903,1.901,1.867,1.796,1.685,1.53,1.328,1.078,0.78,0.436,0.05,-0.371,-0.819,-1.28,-1.737,-2.168,-2.548,-2.845,-3.019,-3.025,-2.811,-2.313,-1.46,-0.17,1.652],"9":[-30.275,-29.172,-28.007,-26.794,-25.548,-24.285,-23.015,-21.752,-20.507,-19.288,-18.106,-16.966,-15.875,-14.837,-13.857,-12.936,-12.077,-11.278,-10.541,-9.864,-9.245,-8.68,-8.168,-7.703,-7.284,-6.904,-6.56,-6.247,-5.96,-5.696,-5.449,-5.216,-4.993,-4.776,-4.561,-4.346,-4.129,-3.906,-3.677,-3.439,-3.193,-2.937,-2.671,-2.397,-2.114,-1.824,-1.528,-1.227,-0.924,-0.621,-0.32,-0.022,0.268,0.55,0.82,1.076,1.316,1.537,1.739,1.919,2.076,2.209,2.318,2.4,2.458,2.49,2.498,2.482,2.444,2.386,2.31,2.218,2.113,1.997,1.874,1.746,1.618,1.492,1.371,1.259,1.159,1.073,1.003,0.952,0.922,0.912,0.923,0.956,1.009,1.08,1.168,1.269,1.378,1.492,1.604,1.709,1.801,1.871,1.913,1.919,1.883,1.797,1.655,1.452,1.186,0.854,0.458,0.002,-0.504,-1.048,-1.612,-2.169,-2.687,-3.125,-3.43,-3.539,-3.376,-2.85,-1.855,-0.265,2.067],"10":[-30.516,-28.992,-27.622,-26.355,-25.152,-23.987,-22.842,-21.709,-20.583,-19.464,-18.354,-17.26,-16.188,-15.144,-14.136,-13.171,-12.255,-11.392,-10.587,-9.842,-9.158,-8.537,-7.977,-7.476,-7.03,-6.637,-6.292,-5.989,-5.723,-5.489,-5.279,-5.089,-4.913,-4.745,-4.579,-4.412,-4.239,-4.056,-3.861,-3.651,-3.425,-3.181,-2.92,-2.641,-2.347,-2.038,-1.716,-1.384,-1.045,-0.703,-0.36,-0.02,0.313,0.635,0.943,1.233,1.503,1.748,1.968,2.158,2.319,2.448,2.546,2.611,2.645,2.647,2.621,2.567,2.489,2.389,2.27,2.136,1.992,1.84,1.686,1.533,1.385,1.247,1.123,1.015,0.927,0.861,0.819,0.802,0.811,0.846,0.905,0.987,1.089,1.208,1.338,1.476,1.615,1.749,1.872,1.976,2.054,2.099,2.104,2.062,1.969,1.819,1.61,1.339,1.008,0.619,0.179,-0.304,-0.817,-1.343,-1.86,-2.344,-2.764,-3.082,-3.257,-3.241,-2.979,-2.411,-1.471,-0.085,1.826]},"tr":{"0":8.526,"1":5.93,"2":3.041,"3":2.564,"4":2.481,"5":2.403,"6":2.393,"7":2.371,"8":2.236,"9":2.2,"10":2.167},"va":{"0":8.702,"1":6.38,"2":3.433,"3":3.12,"4":3.362,"5":3.443,"6":3.539,"7":3.764,"8":3.204,"9":3.73,"10":4.784},"aic":{"0":173.61,"1":147.02,"2":96.03,"3":85.1,"4":85.51,"5":85.48,"6":87.42,"7":89.06,"8":85.67,"9":87.02,"10":88.68},"bic":{"0":175.3,"1":150.4,"2":101.09,"3":91.85,"4":93.95,"5":95.62,"6":99.24,"7":102.57,"8":100.87,"9":103.91,"10":107.26},"rmse":{"0":8.544,"1":5.976,"2":3.081,"3":2.621,"4":2.57,"5":2.506,"6":2.504,"7":2.492,"8":2.33,"9":2.311,"10":2.301}};
+  const sd=document.getElementById('fitD'),cv=document.getElementById('fitCv'),ev=document.getElementById('errCv');
+  function draw(){
+    const d=+sd.value,ink=cssColor('--ink'),mute=cssColor('--mute'),rule=cssColor('--rule'),row=cssColor('--row'),col=cssColor('--col');
+    {const {c,w,h}=setupCanvas(cv,300),p=32,a=-3.1,b=3.1,lo=-34,hi=12,X=x=>p+(x-a)/(b-a)*(w-2*p),Y=y=>h-p-(y-lo)/(hi-lo)*(h-2*p);
+      c.strokeStyle=rule;c.lineWidth=1;for(let t=-30;t<=10;t+=10){c.beginPath();c.moveTo(p,Y(t));c.lineTo(w-p,Y(t));c.stroke()}
+      c.fillStyle=mute;c.font='12px system-ui,sans-serif';for(let t=-30;t<=10;t+=10)c.fillText(String(t),2,Y(t)+4);for(let t=-3;t<=3;t++)c.fillText(String(t),X(t)-3,h-p+14);
+      c.fillStyle=mute;D.x.forEach((x,i)=>{c.beginPath();c.arc(X(x),Y(D.y[i]),3.2,0,7);c.fill()});
+      c.save();c.beginPath();c.rect(p,p,w-2*p,h-2*p);c.clip();
+      c.strokeStyle=row;c.lineWidth=2.6;c.beginPath();D.xp.forEach((x,i)=>{const yy=D.curves[d][i];i?c.lineTo(X(x),Y(yy)):c.moveTo(X(x),Y(yy))});c.stroke();c.restore();
+      c.fillStyle=ink;c.fillText('degree '+d,p+6,p+12)}
+    {const {c,w,h}=setupCanvas(ev,300),p=34,X=k=>p+k/10*(w-2*p),lo=1.5,hi=9,Y=v=>h-p-(v-lo)/(hi-lo)*(h-2*p);
+      c.strokeStyle=rule;c.lineWidth=1;for(let t=2;t<=8;t+=2){c.beginPath();c.moveTo(p,Y(t));c.lineTo(w-p,Y(t));c.stroke()}
+      c.fillStyle=mute;c.font='12px system-ui,sans-serif';for(let t=2;t<=8;t+=2)c.fillText(String(t),6,Y(t)+4);for(let k=0;k<=10;k+=2)c.fillText(String(k),X(k)-3,h-p+14);
+      c.fillText('차수',w-p-20,h-4);c.fillText('RMSE',4,p-14);
+      const line=(obj,color,dash)=>{c.strokeStyle=color;c.lineWidth=2;c.setLineDash(dash);c.beginPath();for(let k=0;k<=10;k++){k?c.lineTo(X(k),Y(obj[k])):c.moveTo(X(k),Y(obj[k]))}c.stroke();c.setLineDash([]);for(let k=0;k<=10;k++){c.beginPath();c.arc(X(k),Y(obj[k]),3,0,7);c.fillStyle=color;c.fill()}};
+      line(D.tr,col,[]);line(D.va,row,[6,4]);
+      c.strokeStyle=ink;c.lineWidth=1;c.setLineDash([2,3]);c.beginPath();c.moveTo(X(d),p);c.lineTo(X(d),h-p);c.stroke();c.setLineDash([]);
+      c.fillStyle=col;c.fillText('— 학습',w-p-110,p+4);c.fillStyle=row;c.fillText('- - 검증',w-p-55,p+4)}
+    document.getElementById('fitDeg').textContent=d;
+    document.getElementById('fitTr').textContent=D.tr[d].toFixed(2);
+    document.getElementById('fitVa').textContent=D.va[d].toFixed(2);
+    document.getElementById('fitIc').textContent=D.aic[d].toFixed(2)+' / '+D.bic[d].toFixed(2);
+    document.getElementById('fitNote').textContent=d<=1?'과소적합: 곡선이 데이터의 휘는 모양을 따라가지 못해 학습·검증 오차가 모두 커요.':d===2?'2차: 많이 좋아졌지만 왼쪽 끝의 급한 하강을 덜 따라가요.':d===3?'3차: 검증 RMSE·AIC·BIC가 모두 최소예요. 데이터를 만든 진짜 식도 3차예요.':d<=5?'학습 오차는 조금 더 줄지만 검증 오차는 다시 커지기 시작해요.':'과적합: 학습 오차는 계속 줄지만 곡선이 노이즈를 따라 구불구불해지고 검증 오차가 커져요.';
+  }
+  sd.addEventListener('input',draw);addEventListener('resize',draw);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
+  draw();
 }
 
 /* copy buttons */
