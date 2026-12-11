@@ -4,6 +4,7 @@
 ![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white)
 ![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?logo=python&logoColor=white)
 ![pandas](https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
 ![DuckDB](https://img.shields.io/badge/DuckDB-FFF000?logo=duckdb&logoColor=black)
 ![Google Colab](https://img.shields.io/badge/Google%20Colab-F9AB00?logo=googlecolab&logoColor=white)
 ![GitHub Pages](https://img.shields.io/badge/학습노트-GitHub%20Pages-222?logo=github)
@@ -23,13 +24,14 @@ R 수업을 마치고 NumPy부터 다시 시작했어요. 수업 진도에 맞�
 
 **[학습노트 열기 → jaesoon546.github.io/Python_MLDL](https://jaesoon546.github.io/Python_MLDL/)** (원본: [index.html](index.html))
 
-수업 코드를 개념 중심으로 다시 정리한 한 페이지 노트예요. [R 학습노트](https://jaesoon546.github.io/R/)와 같은 디자인과 색 규칙(빨강 = 행·앞 피연산자, 파랑 = 열·뒤 피연산자)을 써요. 값을 직접 바꿔 보는 그림(axis 집계, strides 계산기, 슬라이싱, 브로드캐스팅 판정, 극값·변곡점 탐색, 과적합 비교, loc·iloc 비교, pandas ↔ SQL 탐색), R ↔ Python 대응표, 명령어 모음, 정답이 있는 확인 문제가 들어 있어요.
+수업 코드를 개념 중심으로 다시 정리한 한 페이지 노트예요. [R 학습노트](https://jaesoon546.github.io/R/)와 같은 디자인과 색 규칙(빨강 = 행·앞 피연산자, 파랑 = 열·뒤 피연산자)을 써요. 값을 직접 바꿔 보는 그림(axis 집계, strides 계산기, 슬라이싱, 브로드캐스팅 판정, 극값·변곡점 탐색, 과적합 비교, loc·iloc 비교, pandas ↔ SQL 탐색, merge 방식 비교, 이상치 기준 비교), R ↔ Python 대응표, 명령어 모음, 정답이 있는 확인 문제가 들어 있어요.
 
 | 부 | 내용 |
 |---|---|
 | 1부 NumPy ndarray 기초 (12/08) | 단일 dtype·연속 메모리, 속성(ndim·dtype·shape·strides), 배열 만들기, 난수 Generator, axis 집계, reshape·차원·전치·view와 copy, 인덱싱·슬라이싱, 함수 vs 메서드, 원소별 연산과 행렬곱, 브로드캐스팅, 벡터화·ufunc |
 | 2부 인덱싱·수학·선형대수 + Matplotlib (12/09) | 3차원·팬시·불리언 인덱싱, copy와 이름표, `np.where`·`np.select`·`meshgrid`, 반올림·삼각·지수·로그 함수, 연립방정식·의사 역행렬, 내적·노름·코사인 유사도, 그람·공분산·상관행렬, **★ 극값과 변곡점**(f′·f″, 지역/전역 최솟값), 최소제곱법·`polyfit`·과적합과 차수 선택(교차검증·AIC·BIC·잔차 진단), 기술통계, Matplotlib(Figure·Axes, 상태/무상태, rcParams·한글 폰트·스타일, subplots, imshow, bar) |
 | 3부 pandas + 과제 (12/10) | Series·DataFrame과 인덱스 정렬, **★ loc·iloc·at·iat**(이름 슬라이스는 끝 포함), 불리언·`query`·`isin`, pandas ↔ SQL(WHERE·ORDER BY·GROUP BY·PIVOT), `assign`·메서드 체이닝·이름 붙인 집계, 결측과 파생변수 재계산, `apply`·`np.select`·`pd.cut`·`rank`, `describe`·`value_counts`·상관계수 수식, Timestamp·Timedelta·Period·MultiIndex, pandasql·DuckDB, pandas 2.x ↔ 3.0 차이, **3-1차 프로젝트 심장질환 EDA 요약** |
+| 4부 데이터 정제와 전처리 (12/11) | 전처리 4단계(정제·구조화·특징 공학·최적화), **★ 데이터 누수와 fit/transform**(분할 후 train에서만 기준값), merge·concat·join, 중복·`map`/`apply`·`replace`/`mask`/`clip`, 결측(`dropna`·`fillna`·`bfill`/`ffill`·SimpleImputer·KNNImputer), **★ 이상치 기준**(z점수의 √(n−1) 한계·백분위수 절단·IQR), 스케일링(Standard·MinMax·Robust·Normalizer)과 역변환, log·sqrt·Yeo-Johnson, `cut`/`qcut`·category·`get_dummies`, 고객 데이터 EDA(crosstab·countplot·boxplot), 문자열·정규표현식 |
 
 ## 폴더 구조
 
@@ -39,7 +41,8 @@ Python_MLDL/
 ├── python_begin/                   # 수업 실습 코드 (날짜순)
 │   ├── Python_programing_1.py
 │   ├── Python_programing_2.py
-│   └── Python_programing_3.py
+│   ├── Python_programing_3.py
+│   └── Python_programing_4.py
 └── assignment/                     # 과제
     └── heart_disease/              # 3-1차 프로젝트: UCI Heart Disease (Cleveland)
         ├── README.md
@@ -54,6 +57,7 @@ Python_MLDL/
 | 12/08 | [Python_programing_1.py](python_begin/Python_programing_1.py) | NumPy ndarray 기초 | axis 평균, `default_rng`(시드·normal·uniform), 반복문 vs `np.sum` 속도, `np.sort`/`a.sort()`, `clip` 매개변수 이름, `eye`·`zeros`·`ones`·`empty`·`full`·`linspace`·`logspace`·`diag`, `np.ndarray(order='F')`, `reshape`(-1, 차원 확대·축소), 배열 속성(itemsize·nbytes·astype), 2차원 11~35 만들기 문제, 전치, 2차원 슬라이싱, 리스트 연산자 오버로딩, 원소별 곱과 `@`, 브로드캐스팅 |
 | 12/09 | [Python_programing_2.py](python_begin/Python_programing_2.py) | 인덱싱·수학·선형대수 + Matplotlib | 3차원 인덱싱, `copy`, 팬시·조합 인덱스 문제, `np.strings`, 불리언 인덱싱 문제, `zip`·`np.where`·`np.select`, `meshgrid`, `ravel`/`flatten`, 반올림·삼각·역삼각·직각삼각형 문제, 지수·로그, `linalg.solve`·`pinv`, 2·3·4차 함수 그래프(극값·변곡점), 한글 폰트·rcParams·DPI, 상태/무상태 그리기, `style.context`, 열 중심·그룹별·small multiples, `imshow`, 막대 라벨, `lstsq`·`polyfit`·`poly1d`, 30차 과적합, 차수 선정 문제(교차검증·BIC·잔차 진단), 기술통계·상관계수, 누적합, 내적·노름·코사인, `A.T @ A`·공분산·상관행렬 |
 | 12/10 | [Python_programing_3.py](python_begin/Python_programing_3.py) | pandas | Series(인덱스·dict·apply·슬라이스), 평균·분산 수식 문제, 범위 세 가지 방법, states DataFrame(loc·iloc·at·iat, density 문제), 정렬·`reindex`·`value_counts`, 인덱스 정렬 연산, `.str`, sales 문제 3(조건·파생변수·결측·등급), iris Bunch → DataFrame·pairplot·체이닝, student groupby 문제, 상관계수 수식, frame2 문제, 시계열, 도시 인구 증가율·`pd.cut`·막대그래프, MultiIndex, 성적 입력·등수, pandasql(tips), DuckDB(iris.csv) |
+| 12/11 | [Python_programing_4.py](python_begin/Python_programing_4.py) | 데이터 정제와 전처리 | merge(how·indicator)·concat(axis·join·sort)·join, 중복, `apply`/`map`/`np.ptp`, 문제 1 파생변수, `replace`, `clip`, 결측(`isnull`·`dropna`·`fillna`·`bfill`), SimpleImputer·KNNImputer, z점수·백분위수·IQR 이상치와 문제 2, iris z점수 역정규화, Robust, `preprocessing.scale`·log·sqrt·Yeo-Johnson, mglearn 스케일링 그림, 문제 3 Standard·MinMax 역정규화, `cut`/`qcut`·displot, category·catplot, `get_dummies`, cust_mast.csv 문제 4(시도 구성비·crosstab·countplot·boxplot), `.str`·정규표현식 |
 
 ## 과제 assignment/
 
@@ -70,6 +74,7 @@ pip install numpy matplotlib scipy pandas seaborn scikit-learn pandasql duckdb
 python python_begin/Python_programing_1.py
 python python_begin/Python_programing_2.py
 python python_begin/Python_programing_3.py
+python python_begin/Python_programing_4.py      # data/cust_mast.csv 필요
 cd assignment/heart_disease && python heart_full_analysis.py
 ```
 
@@ -78,6 +83,7 @@ cd assignment/heart_disease && python heart_full_analysis.py
 | 1 | `numpy` (2.1 이상 권장) | Colab 매직 `%%time`은 `.py`에서 실행되지 않아서 주석으로 남기고 `time.perf_counter()`로 시간을 재요. 4번 셀은 1,000만 번 반복이라 1초 안팎 걸려요. `np.empty`, `np.ndarray`, 시드 없는 난수는 실행할 때마다 값이 달라요 |
 | 2 | `numpy`, `matplotlib`, `scipy` | 한글 폰트는 Colab에서 `!apt-get install fonts-nanum*`(주석) 후 등록돼요. 폰트 파일이 없는 환경에서는 그래프의 한글이 □로 나오고 경고만 떠요. 40번 셀은 실행 폴더에 `x.npy`, `y.npy`를 저장해요. 수업 중 에러가 났던 셀은 고친 코드와 원인 주석으로 넣었어요 |
 | 3 | `pandas`, `numpy`, `matplotlib`, `seaborn`, `scikit-learn`, `pandasql`, `duckdb` | `sns.load_dataset('tips')`는 인터넷 연결이 필요해요. 성적 입력 문제는 `input()` 대신 수업 때 입력한 값을 리스트로 넣었어요(원래 코드는 주석). DuckDB 파일 실습은 Drive 경로의 `iris.csv`가 있을 때만 실행되고, 다른 위치라면 `IRIS_CSV=경로` 환경변수로 지정해요. pandas 3.0에서 바뀐 부분(`describe(exclude='number')` 등)은 주석으로 설명했어요 |
+| 4 | `pandas`, `numpy`, `scikit-learn`, `scipy`, `seaborn`, (`mglearn`) | 문제 4는 수업 자료 `cust_mast.csv`를 실행 폴더의 `data/`에 두거나 `CUST_CSV=경로`로 지정해야 해요(수업 자료라 저장소에는 올리지 않았어요). `np.random.seed(0)`을 추가해서 결과가 재현돼요. 정규분포 데이터에 log·sqrt를 적용한 셀은 의도적으로 NaN과 RuntimeWarning이 나요(주석 참고). mglearn이 없으면 그 셀만 건너뛰어요 |
 | 과제 | `pandas`, `numpy`, `matplotlib`, `scipy`, `duckdb` | 실행 폴더의 `data/processed.cleveland.data`를 쓰고, 없으면 UCI에서 내려받아요. 결과로 `heart_cleveland_clean.csv`를 저장해요 |
 
-NumPy 2.5.3 · Matplotlib 3.11 · SciPy 1.18 · pandas 3.0.5 · DuckDB 2.0.1 / Python 3에서 모든 파일이 처음부터 끝까지 오류 없이 실행되는 것을 확인했어요.
+NumPy 2.5.3 · Matplotlib 3.11 · SciPy 1.18 · pandas 3.0.5 · DuckDB 2.0.1 · scikit-learn 1.9.1 / Python 3에서 모든 파일이 처음부터 끝까지 오류 없이 실행되는 것을 확인했어요.
