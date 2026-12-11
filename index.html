@@ -232,15 +232,16 @@ footer.band{padding-block:24px}
 </header>
 
 <nav class="scroll" aria-label="목차">
-<a href="#map">흐름</a><a href="#part1" class="nav-part">1부</a><a href="#why">왜 ndarray</a><a href="#attr">속성·dtype</a><a href="#create">만들기</a><a href="#random">난수</a><a href="#axis">axis</a><a href="#reshape">reshape·차원</a><a href="#index">인덱싱</a><a href="#method">함수 vs 메서드</a><a href="#ops">연산·행렬곱</a><a href="#bcast">브로드캐스팅</a><a href="#vector">벡터화·ufunc</a><a href="#part2" class="nav-part">2부</a><a href="#fancy">팬시·불리언</a><a href="#where">where</a><a href="#math">수학 함수</a><a href="#linalg">선형대수</a><a href="#extrema">★ 극값·변곡점</a><a href="#fit">최소제곱·과적합</a><a href="#stats">기술통계</a><a href="#mpl">Matplotlib</a><a href="#rpy">R ↔ Python</a><a href="#cheat">명령어</a><a href="#quiz">확인 문제</a>
+<a href="#map">흐름</a><a href="#part1" class="nav-part">1부</a><a href="#why">왜 ndarray</a><a href="#attr">속성·dtype</a><a href="#create">만들기</a><a href="#random">난수</a><a href="#axis">axis</a><a href="#reshape">reshape·차원</a><a href="#index">인덱싱</a><a href="#method">함수 vs 메서드</a><a href="#ops">연산·행렬곱</a><a href="#bcast">브로드캐스팅</a><a href="#vector">벡터화·ufunc</a><a href="#part2" class="nav-part">2부</a><a href="#fancy">팬시·불리언</a><a href="#where">where</a><a href="#math">수학 함수</a><a href="#linalg">선형대수</a><a href="#extrema">★ 극값·변곡점</a><a href="#fit">최소제곱·과적합</a><a href="#stats">기술통계</a><a href="#mpl">Matplotlib</a><a href="#part3" class="nav-part">3부</a><a href="#series">Series·DataFrame</a><a href="#pdindex">★ loc·iloc</a><a href="#filter">행 고르기</a><a href="#sqlx">pandas ↔ SQL</a><a href="#derive">파생변수·집계</a><a href="#stats3">요약 통계</a><a href="#time">시계열</a><a href="#sqltools">DuckDB</a><a href="#heart">과제: 심장질환</a><a href="#rpy">R ↔ Python</a><a href="#cheat">명령어</a><a href="#quiz">확인 문제</a>
 </nav>
 
 <section class="band" id="map"><div class="wrap">
 <h2>이 노트의 흐름: NumPy → 데이터 → 머신러닝 → 딥러닝</h2>
-<p>수업이 진행되면 부를 하나씩 추가해요. 지금은 1부(12/08)와 2부(12/09)가 있어요. R 노트에서 손으로 계산한 행렬·통계가 여기서는 배열 연산 한 줄로 바뀌어요.</p>
+<p>수업이 진행되면 부를 하나씩 추가해요. 지금은 1부(12/08), 2부(12/09), 3부(12/10)가 있어요. R 노트에서 손으로 계산한 행렬·통계가 여기서는 배열 연산 한 줄로 바뀌어요.</p>
 <div class="road">
 <div class="part-card"><p class="part-no">1부 · 12/08</p><p class="part-title">NumPy ndarray 기초</p><p><a href="#why">왜 ndarray</a> · <a href="#attr">속성·dtype</a> · <a href="#create">만들기</a> · <a href="#random">난수</a> · <a href="#axis">axis</a> · <a href="#reshape">reshape</a> · <a href="#index">인덱싱</a> · <a href="#method">함수 vs 메서드</a> · <a href="#ops">행렬곱</a> · <a href="#bcast">브로드캐스팅</a> · <a href="#vector">벡터화</a></p></div>
 <div class="part-card"><p class="part-no">2부 · 12/09</p><p class="part-title">인덱싱·수학·선형대수 + Matplotlib</p><p><a href="#fancy">팬시·불리언</a> · <a href="#where">np.where</a> · <a href="#math">수학 함수</a> · <a href="#linalg">선형대수</a> · <b><a href="#extrema">★ 극값·변곡점</a></b> · <a href="#fit">최소제곱·과적합</a> · <a href="#stats">기술통계</a> · <a href="#mpl">Matplotlib</a></p></div>
+<div class="part-card"><p class="part-no">3부 · 12/10</p><p class="part-title">pandas + 과제(심장질환 EDA)</p><p><a href="#series">Series·DataFrame</a> · <b><a href="#pdindex">★ loc·iloc</a></b> · <a href="#filter">query·isin</a> · <a href="#sqlx">pandas ↔ SQL</a> · <a href="#derive">assign·groupby</a> · <a href="#stats3">describe·corr</a> · <a href="#time">시계열·MultiIndex</a> · <a href="#sqltools">pandasql·DuckDB</a> · <b><a href="#heart">과제</a></b></p></div>
 </div>
 <div class="tbl"><table class="stack">
 <thead><tr><th>오늘 나온 곳</th><th>개념</th><th>R 노트에서 / 앞으로 쓰이는 곳</th></tr></thead>
@@ -992,6 +993,307 @@ for j, ax in enumerate(axes):        # axes.plot 아님!
 <div class="warnbox"><p><b>오늘 실제로 만난 에러</b></p><p><code>np.linalg.solve</code>에 (1,2) b → ValueError · <code>[4, 3.4]</code> 마침표 오타 → inhomogeneous shape · <code>(50,4).cumsum()</code> → 'tuple' has no attribute · <code>lable=</code>, <code>eunmerate</code>, <code>xlable</code> 오타 · 반복문에서 <code>axes.plot</code> → 'numpy.ndarray' has no attribute 'plot' · <code>bic[0]</code> → 스칼라 인덱싱 · <code>X</code>·<code>stats</code> 미정의 → NameError · 함수 매개변수 미사용·<code>xlabel</code> 두 번 → 에러 없이 틀린 그래프</p></div>
 </div></section>
 
+<div class="band part-band" id="part3"><div class="wrap"><p class="part-no">3부 · 12/10</p><h2 class="part-h">pandas: Series·DataFrame, 인덱싱, 집계, 시계열, SQL 연동</h2><p>NumPy 배열에 <b>이름표(인덱스)</b>를 붙인 것이 pandas예요. 오늘은 값을 고르고(loc·iloc·query), 새 열을 만들고(assign), 묶어서 요약하고(groupby·agg), 같은 일을 SQL(pandasql·DuckDB)로도 해 봤어요. 마지막에 이 내용을 그대로 쓴 <a href="#heart">3-1차 프로젝트 과제(심장질환 EDA)</a>를 정리했어요.</p></div></div>
+
+<section class="band" id="series"><div class="wrap">
+<h2>Series는 값 + 인덱스, DataFrame은 Series를 열로 묶은 표</h2>
+<p>pandas = ndarray + dict라고 생각하면 쉬워요. 값은 NumPy 배열에 들어 있고, 딕셔너리처럼 이름(인덱스)으로 꺼낼 수 있어요. 딕셔너리와 달리 <b>순서가 있고 인덱스가 중복돼도 돼요</b>.</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>만드는 방법</th><th>코드</th><th>결과</th></tr></thead>
+<tbody>
+<tr><td>리스트</td><td><code>pd.Series(["numpy", "pandas"])</code></td><td>인덱스 0, 1 (RangeIndex)</td></tr>
+<tr><td>리스트 + 인덱스</td><td><code>pd.Series([20, 25], index=["Java", "Spark"])</code></td><td>이름으로 꺼냄: <code>ser["Spark"]</code> → 25</td></tr>
+<tr><td>딕셔너리</td><td><code>pd.Series({'a': 1, 'b': 2, 'c': 3})</code></td><td>키가 인덱스</td></tr>
+<tr><td>딕셔너리 + index</td><td><code>pd.Series(d, index=['a', 'y', 'z'])</code></td><td>a 1.0, y NaN, z NaN (없는 키는 NaN → <b>float64</b>)</td></tr>
+<tr><td>DataFrame</td><td><code>pd.DataFrame({'area': area, 'pop': pop})</code></td><td>Series 두 개가 인덱스(주 이름)로 맞춰져 한 표가 됨</td></tr>
+<tr><td>딕셔너리 키가 행</td><td><code>pd.DataFrame.from_dict(data, orient='index', columns=[…])</code></td><td>도시 인구 문제처럼 {도시: [값…]} 모양일 때</td></tr>
+</tbody></table></div>
+<div class="two">
+<div>
+<h3 style="margin-top:0">연산은 위치가 아니라 이름으로 짝지어요</h3>
+<div class="code"><pre><code>a = pd.Series({'a': 1, 'b': 2})
+b = pd.Series({'b': 10, 'c': 20})
+a + b                     # a NaN, b 12.0, c NaN
+a.add(b, fill_value=0)    # a 1.0, b 12.0, c 20.0</code></pre></div>
+<p class="note">한쪽에만 있는 이름은 NaN이 돼요(index alignment). frame2 문제에서 <code>debt</code>에 Series를 넣었을 때 one·four가 NaN이 된 것도 같은 원리예요. NumPy 배열을 넣으면 이름이 없어서 길이가 맞아야 해요.</p>
+</div>
+<div>
+<h3 style="margin-top:0">속성 한눈에</h3>
+<div class="tbl"><table>
+<thead><tr><th>속성</th><th>courses (값 8개)</th></tr></thead>
+<tbody>
+<tr><td><code>index</code> / <code>keys()</code></td><td>RangeIndex(0, 8)</td></tr>
+<tr><td><code>values</code> / <code>to_numpy()</code></td><td>NumPy 배열</td></tr>
+<tr><td><code>dtype</code></td><td>pandas 2.x <code>object</code> / 3.0 <code>str</code></td></tr>
+<tr><td><code>shape</code> · <code>ndim</code> · <code>size</code></td><td>(8,) · 1 · 8</td></tr>
+<tr><td><code>head()</code> · <code>tail()</code> · <code>describe()</code> · <code>info()</code></td><td>앞 5 · 뒤 5 · 요약 · 열 정보</td></tr>
+</tbody></table></div>
+</div>
+</div>
+<div class="warnbox"><p><b>Colab(pandas 2.x)과 최신 pandas 3.0은 몇 가지가 달라요.</b> 문자열 열 dtype이 <code>object</code> → <code>str</code>, 날짜가 <code>datetime64[ns]</code> → <code>[us]</code>, 정수 인덱스가 아닌 Series에서 <code>ser[1]</code>(위치로 꺼내기)은 경고 → <b>KeyError</b>, <code>applymap</code>은 <code>DataFrame.map</code>으로 바뀌었어요. 위치로 꺼낼 때는 처음부터 <code>iloc</code>을 쓰면 버전과 상관없어요.</p></div>
+</div></section>
+
+<section class="band key-band" id="pdindex"><div class="wrap">
+<p class="key-tag">★ 3부 핵심</p>
+<h2>loc은 이름, iloc은 위치. 이름 슬라이스는 끝을 포함해요</h2>
+<p>NumPy·파이썬 슬라이스는 끝을 빼지만 <code>loc['b':'d']</code>는 d까지 들어가요. 이름에는 "다음 이름"이 없어서 끝을 포함하도록 정했어요. 아래 버튼을 눌러 어떤 칸이 골라지는지 보세요.</p>
+<div class="panel">
+<div class="btns" id="ixBtns" role="group" aria-label="인덱싱 방식 고르기">
+<button class="btn" type="button" data-k="loc" aria-pressed="true">data.loc['b':'d']</button>
+<button class="btn" type="button" data-k="iloc" aria-pressed="false">data.iloc[1:3]</button>
+<button class="btn" type="button" data-k="list" aria-pressed="false">data[['a', 'e']]</button>
+<button class="btn" type="button" data-k="neg" aria-pressed="false">data.iloc[-2:]</button>
+<button class="btn" type="button" data-k="mask" aria-pressed="false">data[data &gt; 0.6]</button>
+<button class="btn" type="button" data-k="at" aria-pressed="false">data.at['c'] / iat[2]</button>
+</div>
+<div class="tbl"><div class="mask" id="ixMask" aria-live="polite"></div></div>
+<p class="note" id="ixNote"></p>
+</div>
+<h3>DataFrame에서는 [행, 열] 두 칸</h3>
+<div class="tbl"><table class="stack">
+<thead><tr><th>쓰는 법</th><th>예 (states: area·pop·density)</th><th>결과 / 주의</th></tr></thead>
+<tbody>
+<tr><td><code>df['열']</code></td><td><code>data['area']</code></td><td>열 하나 → Series. <code>data.pop</code>은 DataFrame.pop 메서드라 열이 아니에요</td></tr>
+<tr><td><code>df[['열1', '열2']]</code></td><td><code>data[['pop', 'density']]</code></td><td>대괄호 두 겹 → DataFrame</td></tr>
+<tr><td><code>loc[행이름, 열이름]</code></td><td><code>data.loc['California':'Florida', 'pop']</code></td><td>끝 이름 포함</td></tr>
+<tr><td><code>loc[조건, 열]</code></td><td><code>data.loc[data['density'] &gt; 100, ['pop', 'density']]</code></td><td>문제 2의 정답. 행 조건과 열 선택을 한 번에</td></tr>
+<tr><td><code>iloc[행번호, 열번호]</code></td><td><code>data.iloc[:3, :2]</code></td><td>끝 번호 제외 (NumPy와 같음)</td></tr>
+<tr><td><code>at</code> · <code>iat</code></td><td><code>data.at['Texas', 'pop']</code>, <code>data.iat[1, 1]</code></td><td>값 <b>하나</b>만, loc·iloc보다 빠름</td></tr>
+<tr><td><code>df[0:2]</code></td><td><code>sales[0:2]</code></td><td>대괄호에 슬라이스를 넣으면 <b>행</b>을 자름(위치 기준). 헷갈리면 iloc으로</td></tr>
+</tbody></table></div>
+<p class="note">R과 비교: R의 <code>df[1:2, c("a","b")]</code>는 1부터 세고 끝을 포함해요. pandas는 iloc이 0부터·끝 제외, loc이 이름·끝 포함이라 두 규칙을 같이 기억해야 해요.</p>
+</div></section>
+
+<section class="band" id="filter"><div class="wrap">
+<h2>행 고르기: 불리언 마스크, query, isin</h2>
+<div class="tbl"><table class="stack">
+<thead><tr><th>조건</th><th>마스크 방식</th><th>query 방식</th></tr></thead>
+<tbody>
+<tr><td>하나</td><td><code>sales[sales['region'] == '서울']</code></td><td><code>sales.query("region == '서울'")</code></td></tr>
+<tr><td>그리고</td><td><code>sales[(sales['region'] == '부산') &amp; (sales['price'] &gt;= 80000)]</code></td><td><code>"region == '부산' and price &gt;= 80000"</code></td></tr>
+<tr><td>또는</td><td><code>(…) | (…)</code></td><td><code>"… or …"</code></td></tr>
+<tr><td>여러 값 중 하나</td><td><code>sales['product'].isin(['노트북', '키보드'])</code></td><td><code>"product in ['노트북', '키보드']"</code></td></tr>
+<tr><td>제외</td><td><code>~sales['product'].isin([…])</code></td><td><code>"product not in […]"</code></td></tr>
+<tr><td>변수 사용</td><td><code>sales[sales['price'] &gt;= limit]</code></td><td><code>"price &gt;= @limit"</code></td></tr>
+<tr><td>문자열 포함</td><td><code>s.str.contains('O')</code>, <code>s.str.startswith('O')</code></td><td>대소문자 구분, 인수는 정규표현식</td></tr>
+</tbody></table></div>
+<div class="warnbox"><p><b>NaN은 어떤 비교에도 False예요.</b> sales의 7번 행은 unit이 NaN이라 <code>unit &gt;= 5</code>에도, <code>unit &lt; 5</code>에도 안 들어가요. 두 결과를 합치면 8행이 아니라 7행이에요. 결측을 따로 보려면 <code>sales['unit'].isna()</code>로 고르세요.</p></div>
+</div></section>
+
+<section class="band" id="sqlx"><div class="wrap">
+<h2>같은 질문, pandas와 SQL로</h2>
+<p>sales 8행에 문제 3에서 한 질문들을 던져요. 왼쪽 표에서 <span class="swatch" style="background:var(--colbg)"></span>칠해진 행이 결과에 들어가고, 줄 그어진 행은 빠져요. 오른쪽 결과는 pandas로 계산하고 DuckDB SQL 결과와 같은지 확인한 값이에요.</p>
+<div class="btns" id="sqBtns" role="group" aria-label="질문 고르기"></div>
+<div class="jgrid">
+<div>
+<h3 style="margin-top:0">sales (원본)</h3>
+<div class="tbl"><table class="jt" id="sqSrc"></table></div>
+</div>
+<div>
+<div class="sqlgrid" style="grid-template-columns:minmax(0,1fr)">
+<div><h4>pandas</h4><div class="codeview" id="sqPd"></div></div>
+<div><h4>SQL (DuckDB)</h4><div class="codeview" id="sqSql"></div></div>
+</div>
+<h3>결과</h3>
+<div class="tbl"><table class="jt" id="sqOut"></table></div>
+<p class="note" id="sqNote" aria-live="polite"></p>
+</div>
+</div>
+<div class="tbl"><table class="stack">
+<thead><tr><th>SQL</th><th>pandas</th><th>R (dplyr)</th></tr></thead>
+<tbody>
+<tr><td><code>SELECT a, b</code></td><td><code>df[['a', 'b']]</code></td><td><code>select(a, b)</code></td></tr>
+<tr><td><code>WHERE</code></td><td><code>df[마스크]</code>, <code>query()</code></td><td><code>filter()</code></td></tr>
+<tr><td><code>새 열 AS</code></td><td><code>assign(새열=lambda x: …)</code></td><td><code>mutate()</code></td></tr>
+<tr><td><code>GROUP BY + 집계</code></td><td><code>groupby().agg(이름=(열, 함수))</code></td><td><code>group_by() %&gt;% summarise()</code></td></tr>
+<tr><td><code>ORDER BY … DESC</code></td><td><code>sort_values(ascending=False)</code></td><td><code>arrange(desc())</code></td></tr>
+<tr><td><code>LIMIT 3</code></td><td><code>head(3)</code>, <code>nlargest(3, 열)</code></td><td><code>slice_head(n = 3)</code></td></tr>
+<tr><td><code>JOIN</code></td><td><code>merge()</code></td><td><code>left_join()</code></td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="derive"><div class="wrap">
+<h2>파생변수: 새 열을 만들고, 결측을 채웠으면 다시 계산해요</h2>
+<div class="two">
+<div>
+<div class="code"><pre><code>sales['gross_amount'] = sales['unit'] * sales['price']
+sales['discount_amount'] = sales['gross_amount'] * sales['discount']
+sales['net_amount'] = sales['gross_amount'] - sales['discount_amount']
+sales['net_amount'].sum()          # 6,914,700  (NaN 2행이 빠짐)
+
+sales['unit'] = sales['unit'].fillna(0)
+sales['discount'] = sales['discount'].fillna(0)
+# ↓ 이 세 줄을 다시 실행해야 반영돼요
+sales['gross_amount'] = sales['unit'] * sales['price']
+…
+sales['net_amount'].sum()          # 7,106,700</code></pre></div>
+</div>
+<div>
+<div class="kpis">
+<div class="kpi"><p class="kpi-l">채우기 전 합계</p><p class="kpi-v">6,914,700</p></div>
+<div class="kpi"><p class="kpi-l">채우고 다시 계산</p><p class="kpi-v">7,106,700</p></div>
+<div class="kpi"><p class="kpi-l">차이 (5번 행: 마우스 8개)</p><p class="kpi-v">192,000</p></div>
+</div>
+<p class="note">엑셀과 달리 파생열은 만든 순간의 값으로 고정돼요. 원본 열을 고친 뒤에는 파생열 계산을 다시 해야 해요. <code>sum()</code>이 NaN을 조용히 건너뛰니 합계 전에 <code>isna().sum()</code>으로 결측 수를 먼저 보세요. unit이 NaN이던 7번 행은 0으로 채워져 순매출 0이 됐어요(판매 기록이 없는 것을 0개 판매로 볼지는 데이터 맥락으로 결정).</p>
+</div>
+</div>
+<h3>조건으로 값을 나누는 세 가지</h3>
+<div class="tbl"><table class="stack">
+<thead><tr><th>방법</th><th>코드</th><th>특징</th></tr></thead>
+<tbody>
+<tr><td>함수 + apply</td><td><code>def grade(v): if v &gt;= 3000000: return 'A' …</code><br><code>sales['net_amount'].apply(grade)</code></td><td>읽기 쉬움, 값마다 파이썬 함수 호출이라 느림</td></tr>
+<tr><td><code>np.select</code></td><td><code>np.select([n &gt;= 3e6, n &gt;= 5e5], ['A', 'B'], default='C')</code></td><td>벡터화, 위에서부터 먼저 맞는 조건 (2부 <code>np.where</code>의 확장)</td></tr>
+<tr><td><code>pd.cut</code></td><td><code>pd.cut(g, bins=[-10, 0, 5, 10], labels=['낮음', '중간', '높음'])</code></td><td>구간 나누기. 기본은 (왼쪽, 오른쪽] → 경계값 0은 '낮음'. 첫 경계값을 넣으려면 <code>include_lowest=True</code> 또는 <code>right=False</code></td></tr>
+</tbody></table></div>
+<h3>메서드 체이닝 (R의 %&gt;%)</h3>
+<div class="code"><pre><code>result = (
+    student.query('age &gt; 20')                                # WHERE
+        .assign(ratio=lambda x: x.score / x.age)              # 파생변수
+        .groupby('city')                                       # GROUP BY
+        .agg(Count=('name', 'count'),                          # 새이름=(열, 함수)
+             Avgscore=('score', 'mean'),
+             Avgratio=('ratio', 'mean'))
+)</code></pre></div>
+<div class="tbl"><table>
+<thead><tr><th>city</th><th>Count</th><th>Avgscore</th><th>Avgratio</th></tr></thead>
+<tbody><tr><td>Busan</td><td>3</td><td>78.33</td><td>3.32</td></tr><tr><td>Daegu</td><td>1</td><td>92.00</td><td>4.00</td></tr><tr><td>Seoul</td><td>2</td><td>90.00</td><td>3.86</td></tr></tbody></table></div>
+<p class="note"><code>assign</code>의 lambda에서 x는 "앞 단계까지 거친 DataFrame"이에요. 그래서 query로 줄어든 표에 바로 열을 붙일 수 있어요. 원본 student는 바뀌지 않아요. 이름 붙인 집계는 <b>groupby 뒤에서만</b> 돼요(그냥 <code>df.agg(이름=…)</code>은 행 이름이 돼서 KeyError).</p>
+<h3>순위: rank의 method</h3>
+<div class="tbl"><table>
+<thead><tr><th>점수</th><th>90</th><th>85</th><th>90</th><th>70</th></tr></thead>
+<tbody>
+<tr><td><code>rank(ascending=False)</code> 기본 average</td><td>1.5</td><td>3</td><td>1.5</td><td>4</td></tr>
+<tr><td><code>method='min'</code> (올림픽식)</td><td>1</td><td>3</td><td>1</td><td>4</td></tr>
+<tr><td><code>method='dense'</code> (건너뛰지 않음)</td><td>1</td><td>2</td><td>1</td><td>3</td></tr>
+</tbody></table></div>
+<p class="note">수업의 입력 문제에서는 합계로 정렬한 순서의 이름에 1, 2, 3을 붙인 Series를 만들어 인덱스로 짝 맞췄어요. 같은 결과를 <code>df['합계'].rank(ascending=False, method='min').astype(int)</code> 한 줄로 낼 수 있고, 동점자도 같은 등수가 돼요.</p>
+</div></section>
+
+<section class="band" id="stats3"><div class="wrap">
+<h2>요약 통계: describe, value_counts, 상관계수</h2>
+<div class="two">
+<div>
+<div class="tbl"><table class="stack">
+<thead><tr><th>함수</th><th>설명</th></tr></thead>
+<tbody>
+<tr><td><code>describe()</code></td><td>숫자 열: count·mean·std·min·25%·50%·75%·max</td></tr>
+<tr><td><code>describe(exclude='number')</code></td><td>문자 열: count·unique·top·freq (수업의 <code>include=['object']</code>는 pandas 3.0에서 경고)</td></tr>
+<tr><td><code>describe(include='all')</code></td><td>모든 열, 해당 없는 칸은 NaN</td></tr>
+<tr><td><code>value_counts(normalize=True)</code></td><td>도수 → 비율. <code>dropna=False</code>면 NaN 개수도</td></tr>
+<tr><td><code>count()</code> vs <code>size</code> vs <code>len()</code></td><td>[1, NaN, 3] → 2 / 3 / 3. count만 결측 제외</td></tr>
+<tr><td><code>var()</code> · <code>std()</code></td><td>pandas는 n−1(ddof=1), NumPy는 n(ddof=0). [1…9] → 7.5 vs 6.667</td></tr>
+<tr><td><code>agg(['min', 'max', 'mean'])</code></td><td>여러 통계를 한 번에. 범위는 <code>agg(lambda x: x.max() - x.min())</code> 또는 <code>np.ptp</code></td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h3 style="margin-top:0">상관계수를 수식으로 (Age vs Rating)</h3>
+<div class="code"><pre><code>dx = x - x.mean();  dy = y - y.mean()
+cov = (dx * dy).sum() / (len(x) - 1)   # 공분산
+r = cov / (x.std() * y.std())          # 0.259
+x.corr(y)                              # 0.259 (같음)</code></pre></div>
+<p class="note">공분산과 표준편차를 <b>같은 기준(n−1)</b>으로 맞춰야 corr()과 같아져요. 한쪽만 n으로 나누면 값이 틀려요. 상관계수 r = 공분산 ÷ (표준편차 × 표준편차)라서 단위가 사라지고 −1~1이 돼요.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="time"><div class="wrap">
+<h2>시계열과 계층 인덱스</h2>
+<div class="tbl"><table class="stack">
+<thead><tr><th>객체</th><th>뜻</th><th>예</th></tr></thead>
+<tbody>
+<tr><td><code>Timestamp</code></td><td>한 시점</td><td><code>pd.Timestamp('2026-12-10') + pd.Timedelta(weeks=1)</code> → 2026-12-17</td></tr>
+<tr><td><code>Timedelta</code></td><td>시간 간격</td><td>날짜 − 날짜 → <code>Timedelta('2 days')</code>, <code>.days</code>로 정수</td></tr>
+<tr><td><code>Period</code></td><td>기간(한 달 전체)</td><td><code>to_period('M')</code> → 2026-12, <code>.start_time</code> → 12-01</td></tr>
+<tr><td><code>DatetimeIndex</code></td><td>날짜로 된 인덱스</td><td><code>df.loc['2000-05']</code> 부분 문자열로 그 달 전체, <code>index.year</code>·<code>.month</code></td></tr>
+<tr><td><code>asfreq('ME')</code></td><td>일정 간격으로 다시 맞춤</td><td>매월 말일(Month End), 빈 달은 NaN</td></tr>
+<tr><td><code>diff()</code></td><td>이전 값과의 차이</td><td><code>index.to_series().diff().dt.days</code> → [NaN, 61, 92]</td></tr>
+<tr><td><code>reset_index(drop=True)</code></td><td>인덱스를 0, 1, 2…로</td><td>drop=False면 원래 인덱스가 열로 내려옴</td></tr>
+</tbody></table></div>
+<div class="two">
+<div>
+<h3 style="margin-top:0">MultiIndex</h3>
+<div class="code"><pre><code>mi = pd.MultiIndex.from_tuples(index)  # (주, 연도)
+pop = pop.reindex(mi)
+pop[:, 2010]      # 모든 주의 2010년
+pop['Texas']      # Texas의 모든 연도
+pop.unstack()     # 연도를 열로 → 주 × 연도 표</code></pre></div>
+</div>
+<div>
+<p class="note">튜플을 그냥 인덱스로 쓰면 2010년만 고를 때 리스트 컴프리헨션이 필요했어요. MultiIndex로 바꾸면 <code>[:, 2010]</code>처럼 단계별로 고를 수 있어요. groupby를 두 열로 하면 결과가 MultiIndex가 되고, <code>unstack()</code>으로 펼치면 피벗 표가 돼요.</p>
+<p class="note">증가율은 <b>(비교년도 − 기준년도) ÷ 기준년도</b>. 2015→2017이면 기준이 2015라서 서울 −2.26%, 부산 −7.17%, 인천 6.72%, 대구 −1.71%예요.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="sqltools"><div class="wrap">
+<h2>DataFrame에 SQL 쓰기: pandasql과 DuckDB</h2>
+<div class="tbl"><table class="stack">
+<thead><tr><th></th><th>pandasql</th><th>DuckDB</th></tr></thead>
+<tbody>
+<tr><td>설치</td><td><code>pip install pandasql</code></td><td><code>pip install duckdb</code></td></tr>
+<tr><td>실행</td><td><code>sqldf(query, globals())</code></td><td><code>duckdb.sql(query).df()</code></td></tr>
+<tr><td>방식</td><td>DataFrame을 SQLite에 복사한 뒤 실행</td><td>DataFrame·CSV·Parquet을 복사 없이 바로 읽음 (열 단위 분석용 DB)</td></tr>
+<tr><td>파일 직접 조회</td><td>안 됨</td><td><code>SELECT * FROM 'iris.csv'</code>, <code>read_csv('…', auto_detect=true)</code></td></tr>
+<tr><td>결과 dtype</td><td>category 열이 문자열로 돌아옴</td><td>dtype 유지 (tips의 day는 category)</td></tr>
+<tr><td>테이블 만들기</td><td>-</td><td><code>conn.sql("CREATE OR REPLACE TABLE iris_table AS SELECT * FROM read_csv(…)")</code></td></tr>
+</tbody></table></div>
+<div class="warnbox"><p><b>iris.csv는 헤더가 없어요.</b> DuckDB가 첫 줄을 데이터로 보고 열 이름을 <code>column0</code>~<code>column4</code>로 붙여요. 그래서 수업 쿼리 <code>ORDER BY column0 DESC</code>가 동작했어요. 헤더가 있는 CSV였다면 BinderException이 나요. pandas로 읽을 때도 <code>header=None, names=[…]</code>를 줘야 첫 행이 사라지지 않아요.</p></div>
+<p class="note">.df()를 붙이면 pandas DataFrame, 안 붙이면 DuckDB 박스 표(DuckDBPyRelation)로 출력돼요. 같은 테이블 이름으로 다시 만들면 "already exists" 에러라서 <code>CREATE OR REPLACE</code>를 써요.</p>
+</div></section>
+
+<section class="band key-band" id="heart"><div class="wrap">
+<p class="key-tag">과제 · 3-1차 프로젝트</p>
+<h2>UCI Heart Disease (Cleveland) 탐색적 분석</h2>
+<p>오늘 배운 pandas·DuckDB로 환자 303명 × 14개 변수를 팀이 나눠 탐색하고 합쳤어요. 코드는 <a href="https://github.com/Jaesoon546/Python_MLDL/tree/main/assignment/heart_disease">assignment/heart_disease</a>에 있고, 아래 숫자는 모두 그 코드를 다시 실행해서 확인한 값이에요.</p>
+<div class="kpis">
+<div class="kpi"><p class="kpi-l">환자 · 변수</p><p class="kpi-v">303 · 14</p></div>
+<div class="kpi"><p class="kpi-l">질환(num ≥ 1) 비율</p><p class="kpi-v">45.9%</p></div>
+<div class="kpi"><p class="kpi-l">결측 '?'</p><p class="kpi-v">ca 4 · thal 2</p></div>
+<div class="kpi"><p class="kpi-l">중복 행</p><p class="kpi-v">0</p></div>
+</div>
+<div class="two">
+<div>
+<h3 style="margin-top:0">1. 로딩: '?'를 결측으로 읽어야 숫자가 돼요</h3>
+<div class="code"><pre><code>COLUMNS = ['age', 'sex', 'cp', 'trestbps', 'chol', 'fbs', 'restecg',
+           'thalach', 'exang', 'oldpeak', 'slope', 'ca', 'thal', 'num']
+df_raw = pd.read_csv(DATA_PATH, header=None, names=COLUMNS)
+df = pd.read_csv(DATA_PATH, header=None, names=COLUMNS, na_values='?')
+df['target'] = (df['num'] &gt; 0).astype(int)   # 0 정상, 1~4 → 1 질환</code></pre></div>
+<p class="note"><code>df_raw.info()</code>는 non-null이 모두 303이라 결측이 없어 보이지만 착시예요. ca·thal에 섞인 <code>?</code> 때문에 두 열이 문자열(str/object)이 되고, 정수 값도 <code>63.0</code>처럼 저장돼 float64예요. <code>na_values='?'</code>로 읽으면 ca·thal이 NaN을 가진 float64, 나머지는 int64로 정리돼요.</p>
+</div>
+<div>
+<h3 style="margin-top:0">2. 질환 여부로 나눠 비교 (Mann-Whitney U)</h3>
+<div class="tbl"><table>
+<thead><tr><th>변수</th><th>정상 평균</th><th>질환 평균</th><th>차이</th></tr></thead>
+<tbody>
+<tr><td>age (세)</td><td>52.6</td><td>56.6</td><td>+4.0</td></tr>
+<tr><td>trestbps (mmHg)</td><td>129.3</td><td>134.6</td><td>+5.3</td></tr>
+<tr><td>chol (mg/dl)</td><td>242.6</td><td>251.5</td><td>+8.8</td></tr>
+<tr><td>thalach (bpm)</td><td>158.4</td><td>139.3</td><td class="bad">−19.1</td></tr>
+<tr><td>oldpeak (mm)</td><td>0.59</td><td>1.57</td><td class="bad">+0.99</td></tr>
+</tbody></table></div>
+<p class="note">다섯 변수 모두 p &lt; 0.05. 차이가 가장 뚜렷한 것은 운동부하 검사의 최대 심박(thalach)과 ST 하강(oldpeak)이에요. <code>df.groupby('target')[cols].agg(['mean', 'median'])</code>으로 만든 표예요.</p>
+</div>
+</div>
+<h3>3. 범주 코드별 질환율 (전체 45.9%)</h3>
+<p class="note">숫자로 저장됐지만 코드인 변수를 <code>groupby(코드)['target'].mean()</code>으로 보면 질환율이 크게 갈려요. 카이제곱 검정에서 fbs(공복혈당)만 p = 0.78로 차이가 없었어요.</p>
+<div class="bars" id="hBars"></div>
+<div class="two">
+<div>
+<h3 style="margin-top:0">4. num과의 Spearman 상관</h3>
+<div class="tbl"><table>
+<thead><tr><th>변수</th><th>ρ</th></tr></thead>
+<tbody><tr><td>ca (형광 투시 혈관 수)</td><td>0.53</td></tr><tr><td>oldpeak (ST 하강)</td><td>0.46</td></tr><tr><td>thalach (최대 심박)</td><td>−0.44</td></tr><tr><td>slope (ST 기울기)</td><td>0.40</td></tr><tr><td>age</td><td>0.24</td></tr><tr><td>trestbps</td><td>0.14</td></tr><tr><td>chol</td><td>0.11</td></tr></tbody></table></div>
+</div>
+<div>
+<h3 style="margin-top:0">5. 숫자인데 범주형인 변수</h3>
+<p>sex, cp, fbs, restecg, exang, slope, ca, thal, num — 9개가 int/float로 저장됐지만 코드예요. cp의 1~4는 크기 순서가 없는 흉통 유형이라 평균을 내면 의미가 없어요. 정리 단계에서 cp·restecg·slope·thal은 <code>category</code>, 결측이 있는 ca는 nullable 정수 <code>Int64</code>로 권장했어요.</p>
+<p class="note">그 밖에 IQR로 이상치 후보를 찾았어요: chol 564, thalach 71, oldpeak 6.2 등. 측정 범위 안의 실제 값이라 지우지 않고 표시만 했어요. 정제 결과는 <code>heart_cleveland_clean.csv</code>(303 × 15)로 저장해요.</p>
+</div>
+</div>
+<div class="warnbox"><p><b>3부(12/10) 수업과 과제에서 실제로 만난 에러</b></p><p><code>courses.keys</code> 괄호 없음 → 메서드 객체 출력 · <code>np.c_(…)</code> → 'CClass' object is not callable (<code>np.c_[…]</code>) · iris Bunch를 DataFrame으로 덮어써서 → AttributeError · <code>x.PatalLength</code> 오타 · groupby 없이 이름 붙인 agg → KeyError 'AvgSepalLength' · <code>Count=('age', 'score', 'ratio')</code> → TypeError (튜플은 (열, 함수) 두 개) · <code>np.array(…, index=)</code> → TypeError · 증가율 기준·비교 연도를 뒤바꿔 부호가 반대 · <code>df.plot(x="지역")</code> → x축이 권역으로 · 입력 루프에서 <code>student</code>를 리스트와 문자열에 같이 써서 'str' has no attribute 'append' · fillna 후 파생열 미갱신 · DuckDB <code>read_csv("…".AUTO_DETECT=TRUE):</code> 오타 → ParserException, 다시 실행 → already exists · 과제 노트북에서 공통 세팅(2·3절)을 실행하지 않은 런타임 → <code>sql</code>·<code>explore</code> NameError (위에서부터 <b>모두 실행</b>)</p></div>
+</div></section>
+
 <section class="band" id="rpy"><div class="wrap">
 <h2>R에서 넘어올 때 바뀌는 것</h2>
 <div class="tbl"><table class="stack">
@@ -1019,11 +1321,18 @@ for j, ax in enumerate(axes):        # axes.plot 아님!
 <tr><td>표준편차·분산</td><td><code>sd()</code>, <code>var()</code> (n−1)</td><td><code>np.std(x, ddof=1)</code> (기본 ddof=0은 n)</td></tr>
 <tr><td>빈도표 / 상관</td><td><code>table(x)</code> / <code>cor()</code>, <code>cor.test()</code></td><td><code>np.unique(x, return_counts=True)</code> / <code>np.corrcoef</code>, <code>scipy.stats.pearsonr</code></td></tr>
 <tr><td>그룹별 색</td><td>ggplot2 <code>aes(color = g)</code></td><td>그룹마다 반복문으로 그리기 (seaborn은 <code>hue=</code>)</td></tr>
+<tr><td>3부 데이터프레임</td><td><code>data.frame()</code>, <code>str(df)</code>, <code>summary(df)</code></td><td><code>pd.DataFrame()</code>, <code>df.info()</code>, <code>df.describe()</code></td></tr>
+<tr><td>3부 행·열 고르기</td><td><code>df[df$a &gt; 1, c("a", "b")]</code></td><td><code>df.loc[df['a'] &gt; 1, ['a', 'b']]</code> (이름) · <code>iloc</code> (위치, 0부터)</td></tr>
+<tr><td>3부 결측</td><td><code>NA</code>, <code>is.na()</code>, <code>na.rm = TRUE</code></td><td><code>NaN</code>, <code>isna()</code>, 집계는 기본으로 NaN 건너뜀</td></tr>
+<tr><td>3부 dplyr</td><td><code>filter %&gt;% mutate %&gt;% group_by %&gt;% summarise</code></td><td><code>query().assign().groupby().agg(이름=(열, 함수))</code></td></tr>
+<tr><td>3부 구간·순위</td><td><code>cut()</code>, <code>rank(ties.method = "min")</code></td><td><code>pd.cut()</code>, <code>rank(method='min')</code></td></tr>
+<tr><td>3부 날짜</td><td><code>as.Date()</code>, <code>difftime()</code></td><td><code>pd.to_datetime()</code>, <code>Timedelta</code>, <code>to_period('M')</code></td></tr>
+<tr><td>3부 SQL</td><td><code>sqldf</code> 패키지</td><td><code>pandasql.sqldf</code>, <code>duckdb.sql(…).df()</code></td></tr>
 </tbody></table></div>
 </div></section>
 
 <section class="band" id="cheat"><div class="wrap">
-<h2>NumPy 명령어 모음 (1부)</h2>
+<h2>명령어 모음 (1~3부)</h2>
 <div class="tbl"><table class="stack">
 <thead><tr><th>분류</th><th>명령</th><th>한 줄 설명</th></tr></thead>
 <tbody>
@@ -1049,6 +1358,14 @@ for j, ax in enumerate(axes):        # axes.plot 아님!
 <tr><td>2부 통계</td><td><code>median argmin argmax ptp quantile percentile unique corrcoef cov cumsum cumprod</code></td><td>std·var는 ddof 주의</td></tr>
 <tr><td>2부 Matplotlib</td><td><code>plt.subplots(r, c, sharey=)  ax.plot/scatter/bar/imshow  ax.set_title/xlabel  legend  plt.text  savefig(dpi=)</code></td><td>무상태(객체지향) 방식</td></tr>
 <tr><td>2부 설정</td><td><code>plt.rcParams[…]  plt.rc_context({…})  plt.style.context(…)  fm.FontEntry</code></td><td>with로 범위를 한정</td></tr>
+<tr><td>3부 생성</td><td><code>pd.Series(값, index=)  pd.DataFrame(dict)  DataFrame.from_dict(d, orient='index')</code></td><td>딕셔너리 키 → 인덱스·열</td></tr>
+<tr><td>3부 확인</td><td><code>head tail info describe(include=) dtypes shape value_counts(normalize=) isna().sum()</code></td><td>먼저 보는 것들</td></tr>
+<tr><td>3부 고르기</td><td><code>df['a']  df[['a','b']]  loc[이름]  iloc[위치]  at  iat  query("…")  isin  str.contains</code></td><td>loc 슬라이스는 끝 포함</td></tr>
+<tr><td>3부 만들기</td><td><code>df['새'] = …  assign(새=lambda x: …)  apply(f)  np.select  pd.cut  rank(method=)</code></td><td>원본 수정 / 새 DataFrame</td></tr>
+<tr><td>3부 정리</td><td><code>sort_values([…], ascending=[…])  nlargest  sort_index  reindex  reset_index(drop=)  fillna  to_numeric(errors='coerce')</code></td><td>결측을 채우면 파생열 재계산</td></tr>
+<tr><td>3부 집계</td><td><code>groupby(열).agg(이름=(열, 함수))  pivot_table  unstack  corr  cov</code></td><td>이름 붙인 집계는 groupby 뒤에서</td></tr>
+<tr><td>3부 시계열</td><td><code>pd.to_datetime  Timestamp  Timedelta  to_period('M')  asfreq('ME')  diff</code></td><td>날짜 인덱스는 문자열로 부분 선택</td></tr>
+<tr><td>3부 SQL</td><td><code>sqldf(q, globals())  duckdb.sql(q).df()  read_csv('…', auto_detect=true)  CREATE OR REPLACE TABLE</code></td><td>pandasql / DuckDB</td></tr>
 </tbody></table></div>
 </div></section>
 
@@ -1128,9 +1445,33 @@ p = np.poly1d([1, -6, 9, 1]); p.deriv().roots, p(p.deriv().roots), p.deriv(2).ro
 np.linalg.solve([[1, 1], [1, -1]], [10, 2])
 np.std([2, 4, 4, 4, 5, 5, 7, 9]), np.std([2, 4, 4, 4, 5, 5, 7, 9], ddof=1)
 u, v = np.array([1, 0]), np.array([1, 1]); cs = u @ v / np.linalg.norm(u) / np.linalg.norm(v); cs, np.degrees(np.arccos(cs))</code></pre></div>
+<h3>3부 확인 문제</h3>
+<ol class="quiz" start="32">
+<li><code>s = pd.Series([10, 20, 30, 40], index=list('abcd'))</code>에서 <code>s.loc['a':'c']</code>와 <code>s.iloc[0:2]</code>는?</li>
+<li><code>pd.Series({'a': 1, 'b': 2}) + pd.Series({'b': 10, 'c': 20})</code>의 결과는? <code>add(…, fill_value=0)</code>이면?</li>
+<li><code>pd.Series([1, np.nan, 3])</code>의 <code>count()</code>, <code>size</code>, <code>mean()</code>은?</li>
+<li>점수 [90, 85, 90, 70]을 <code>rank(ascending=False, method='min')</code>과 <code>method='dense'</code>로 매기면?</li>
+<li><code>pd.cut([0, 5, 10], bins=[0, 5, 10])</code>에서 0은 어느 구간에 들어가나요? 왜인가요?</li>
+<li>student에서 <code>groupby('city').agg(n=('score', 'count'), avg=('score', 'mean'))</code>의 Busan 행은? (점수 70, 88, 77)</li>
+<li>sales에서 unit·discount의 NaN을 <code>fillna(0)</code>으로 채웠는데 <code>net_amount</code> 합계가 그대로인 이유는?</li>
+<li><code>pd.Timestamp('2026-12-10') - pd.Timestamp('2026-12-08')</code>과 <code>pd.Timestamp('2026-12-10') + pd.Timedelta(weeks=1)</code>은?</li>
+<li>헤더가 없는 iris.csv를 DuckDB로 <code>SELECT *</code> 하면 열 이름은? pandas로 읽을 때 주의할 점은?</li>
+<li>심장질환 데이터를 <code>na_values</code> 없이 읽으면 ca·thal의 dtype은? <code>info()</code>의 non-null 수는?</li>
+</ol>
+<details><summary>32 · 33 · 34번 정답</summary><p>32. [10, 20, 30] (이름 슬라이스는 c 포함) / [10, 20] (위치 슬라이스는 2 제외)<br>33. a NaN, b 12.0, c NaN (이름으로 짝지음) / a 1.0, b 12.0, c 20.0<br>34. 2 / 3 / 2.0 (NaN을 빼고 (1 + 3) ÷ 2)</p></details>
+<details><summary>35 · 36 · 37번 정답</summary><p>35. [1, 3, 1, 4] / [1, 2, 1, 3]<br>36. NaN. 구간이 (0, 5], (5, 10]처럼 왼쪽이 열려 있어서 0이 빠져요. <code>include_lowest=True</code>나 <code>right=False</code>로 해결<br>37. n 3, avg 78.33</p></details>
+<details><summary>38 · 39번 정답</summary><p>38. 파생열(gross·discount·net)은 만든 순간의 값으로 고정돼요. fillna 뒤에 세 줄을 다시 계산해야 6,914,700 → 7,106,700<br>39. <code>Timedelta('2 days')</code> / 2026-12-17</p></details>
+<details><summary>40 · 41번 정답</summary><p>40. column0 ~ column4 (자동 이름). pandas는 <code>header=None, names=[…]</code>를 줘야 첫 행이 열 이름으로 사라지지 않아요<br>41. '?' 문자가 섞여 문자열(pandas 3.0 str, 2.x object). '?'도 값이라 non-null은 303 그대로 → <code>na_values='?'</code>로 읽으면 ca 299, thal 301</p></details>
+<p class="note">직접 확인하는 코드 (3부):</p>
+<div class="code"><pre><code>s = pd.Series([10, 20, 30, 40], index=list('abcd')); s.loc['a':'c'], s.iloc[0:2]
+a, b = pd.Series({'a': 1, 'b': 2}), pd.Series({'b': 10, 'c': 20}); a + b, a.add(b, fill_value=0)
+x = pd.Series([1, np.nan, 3]); x.count(), x.size, x.mean()
+r = pd.Series([90, 85, 90, 70]); r.rank(ascending=False, method='min'), r.rank(ascending=False, method='dense')
+pd.cut([0, 5, 10], bins=[0, 5, 10]), pd.cut([0, 5, 10], bins=[0, 5, 10], include_lowest=True)
+pd.Timestamp('2026-12-10') - pd.Timestamp('2026-12-08'), pd.Timestamp('2026-12-10') + pd.Timedelta(weeks=1)</code></pre></div>
 </div></section>
 
-<footer class="band"><div class="wrap"><p class="note">대전바이오융합 바이오메디컬 인공지능 과정 · Python 수업 학습노트 · 1부 2026-12-08 · 2부 2026-12-09 · NumPy 2.5, Matplotlib 3.11, SciPy 1.18 기준으로 결과를 확인했어요. R 노트: <a href="https://jaesoon546.github.io/R/">jaesoon546.github.io/R</a></p></div></footer>
+<footer class="band"><div class="wrap"><p class="note">대전바이오융합 바이오메디컬 인공지능 과정 · Python 수업 학습노트 · 1부 2026-12-08 · 2부 2026-12-09 · 3부 2026-12-10 · NumPy 2.5, Matplotlib 3.11, SciPy 1.18, pandas 3.0, DuckDB 2.0 기준으로 결과를 확인했어요. R 노트: <a href="https://jaesoon546.github.io/R/">jaesoon546.github.io/R</a></p></div></footer>
 
 <script>
 {
@@ -1334,6 +1675,59 @@ const fmt=(v,d=2)=>{const r=Math.abs(v)<0.5*Math.pow(10,-d)?0:v;return r.toFixed
   sd.addEventListener('input',draw);addEventListener('resize',draw);
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
   draw();
+}
+
+/* ===== 3부: loc / iloc 탐색 ===== */
+{
+  const L=['a','b','c','d','e'],V=[0.25,0.5,0.75,1.0,1.25];
+  const C={loc:{on:[1,2,3],n:"이름 슬라이스: 끝 이름 'd'까지 포함 → b, c, d (3개)"},
+    iloc:{on:[1,2],n:'위치 슬라이스: 1번부터 3번 앞까지 → b, c (2개). NumPy와 같은 규칙'},
+    list:{on:[0,4],n:"리스트로 여러 이름 → Series(a, e). 대괄호 두 겹"},
+    neg:{on:[3,4],n:'음수 위치: 뒤에서 두 개 → d, e. loc에는 음수가 없어요'},
+    mask:{on:[2,3,4],n:'불리언 마스크: 조건이 True인 위치만 → c, d, e (인덱스는 그대로 유지)'},
+    at:{on:[2],n:"값 하나만: at은 이름, iat은 위치 → 0.75 (Series가 아니라 숫자)"}};
+  const box=document.getElementById('ixMask'),note=document.getElementById('ixNote');
+  function show(k){
+    const on=C[k].on;let h='<div class="hd">인덱스</div>'+L.map((l,i)=>'<div class="'+(on.includes(i)?'on':'off')+'">'+l+'</div>').join('');
+    h+='<div class="hd">위치</div>'+L.map((l,i)=>'<div class="'+(on.includes(i)?'on':'off')+'">'+i+'</div>').join('');
+    h+='<div class="hd">값</div>'+V.map((v,i)=>'<div class="'+(on.includes(i)?'on':'off')+'">'+v.toFixed(2)+'</div>').join('');
+    box.innerHTML=h;note.textContent=C[k].n;
+    document.querySelectorAll('#ixBtns .btn').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+  }
+  document.querySelectorAll('#ixBtns .btn').forEach(b=>b.addEventListener('click',()=>show(b.dataset.k)));
+  show('loc');
+}
+
+/* ===== 3부: pandas ↔ SQL 탐색 (pandas로 계산, DuckDB 결과와 일치 확인) ===== */
+{
+  const S={"tasks":[{"key":"where","title":"WHERE 서울","pd":"sales.loc[sales['region'] == '서울', ['region', 'product', 'unit']]","sql":"SELECT region, product, unit\nFROM sales\nWHERE region = '서울'","cols":["region","product","unit"],"data":[["서울","노트북",3.0],["서울","마우스",10.0],["서울","키보드",6.0]],"rows":[0,1,6],"order":null,"note":"불리언 마스크로 행을 고르고, 열 목록으로 SELECT해요. 원래 인덱스(0, 1, 6)가 그대로 남아요."},{"key":"nan","title":"unit ≥ 5","pd":"sales.loc[sales['unit'] >= 5, ['region', 'product', 'unit']]","sql":"SELECT region, product, unit\nFROM sales\nWHERE unit >= 5","cols":["region","product","unit"],"data":[["서울","마우스",10.0],["부산","키보드",5.0],["대구","마우스",8.0],["서울","키보드",6.0]],"rows":[1,3,4,6],"order":null,"note":"7번 행(unit NaN)은 비교 결과가 False라 빠져요. \"5 미만\"으로 골라도 빠지니, 두 결과를 합쳐도 8행이 아니라 7행이에요."},{"key":"and","title":"AND","pd":"sales.loc[(sales['region'] == '부산') & (sales['price'] >= 80000),\n          ['region', 'product', 'price']]","sql":"SELECT region, product, price\nFROM sales\nWHERE region = '부산' AND price >= 80000","cols":["region","product","price"],"data":[["부산","노트북",1150000],["부산","키보드",80000]],"rows":[2,3],"order":null,"note":"조건마다 괄호, and 대신 &. query로 쓰면 \"region == '부산' and price >= 80000\"."},{"key":"in","title":"IN","pd":"sales.loc[sales['product'].isin(['노트북', '키보드']), ['region', 'product']]","sql":"SELECT region, product\nFROM sales\nWHERE product IN ('노트북', '키보드')","cols":["region","product"],"data":[["서울","노트북"],["부산","노트북"],["부산","키보드"],["대구","키보드"],["서울","키보드"]],"rows":[0,2,3,5,6],"order":null,"note":"같은 열의 여러 값은 isin. 제외(NOT IN)는 ~sales['product'].isin(...)."},{"key":"order","title":"ORDER BY","pd":"sales.sort_values(['region', 'net_amount'], ascending=[True, False])","sql":"SELECT region, product, net_amount\nFROM sales\nORDER BY region ASC, net_amount DESC","cols":["region","product","net_amount"],"data":[["대구","키보드",300000.0],["대구","마우스",192000.0],["부산","노트북",2070000.0],["부산","키보드",380000.0],["부산","마우스",0.0],["서울","노트북",3420000.0],["서울","키보드",494700.0],["서울","마우스",250000.0]],"rows":[5,4,2,3,7,0,6,1],"order":[5,4,2,3,7,0,6,1],"note":"결측을 0으로 채우고 순매출을 다시 계산한 뒤예요. 한글은 가나다순(대구 → 부산 → 서울), 같은 지역 안에서는 순매출 큰 순."},{"key":"group","title":"GROUP BY","pd":"(sales.groupby('region')\n      .agg(n=('product', 'count'), total=('net_amount', 'sum'))\n      .reset_index()\n      .sort_values('total', ascending=False))","sql":"SELECT region, COUNT(product) AS n,\n       SUM(net_amount) AS total\nFROM sales\nGROUP BY region\nORDER BY total DESC","cols":["region","n","total"],"data":[["서울",3,4164700.0],["부산",3,2450000.0],["대구",2,492000.0]],"rows":[0,1,2,3,4,5,6,7],"order":null,"note":"이름 붙인 집계: 새이름=(열, 함수). reset_index()로 region을 열로 내리면 SQL 결과와 같은 모양이에요."},{"key":"pivot","title":"PIVOT","pd":"pd.pivot_table(sales, index='region', columns='product',\n               values='unit', aggfunc='sum', fill_value=0)","sql":"-- DuckDB는 PIVOT 문법이 있어요\nPIVOT sales ON product\nUSING SUM(unit)\nGROUP BY region","cols":["region","노트북","마우스","키보드"],"data":[["대구",0.0,8.0,4.0],["부산",2.0,0.0,5.0],["서울",3.0,10.0,6.0]],"rows":[0,1,2,3,4,5,6,7],"order":null,"note":"엑셀 피벗처럼 행 × 열 교차 집계. 대구는 노트북 판매가 없어 0(fill_value)이에요."}],"table":[[0,"서울","노트북",3.0,1200000,0.05],[1,"서울","마우스",10.0,25000,0.0],[2,"부산","노트북",2.0,1150000,0.1],[3,"부산","키보드",5.0,80000,0.05],[4,"대구","마우스",8.0,24000,null],[5,"대구","키보드",4.0,75000,0.0],[6,"서울","키보드",6.0,85000,0.03],[7,"부산","마우스",null,26000,0.02]]};
+  const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const fnum=v=>v===null?'<td class="na">NaN</td>':'<td>'+(Math.abs(v)>=1000?v.toLocaleString('ko-KR'):String(v))+'</td>';
+  const btns=document.getElementById('sqBtns');
+  S.tasks.forEach((t,i)=>{const b=document.createElement('button');b.className='btn';b.type='button';b.textContent=t.title;b.dataset.i=i;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>show(i));btns.appendChild(b)});
+  const cv=(el,code)=>{el.innerHTML=code.split('\n').map((l,i)=>'<div><b>'+(i+1)+'</b>'+esc(l)+'</div>').join('')};
+  function show(i){
+    const t=S.tasks[i],hit=new Set(t.rows);
+    const ord=t.order?t.order.concat(S.table.map(r=>r[0]).filter(k=>!t.order.includes(k))):S.table.map(r=>r[0]);
+    const byId={};S.table.forEach(r=>byId[r[0]]=r);
+    let h='<thead><tr><th>#</th><th>region</th><th>product</th><th>unit</th><th>price</th><th>discount</th></tr></thead><tbody>';
+    ord.forEach(k=>{const r=byId[k];h+='<tr class="'+(hit.has(k)?'hit':'out')+'"><td class="key">'+r[0]+'</td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td>'+fnum(r[3])+fnum(r[4])+fnum(r[5])+'</tr>'});
+    document.getElementById('sqSrc').innerHTML=h+'</tbody>';
+    cv(document.getElementById('sqPd'),t.pd);cv(document.getElementById('sqSql'),t.sql);
+    let o='<thead><tr>'+t.cols.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>';
+    t.data.forEach(r=>{o+='<tr>'+r.map(v=>typeof v==='number'||v===null?fnum(v):'<td>'+esc(v)+'</td>').join('')+'</tr>'});
+    document.getElementById('sqOut').innerHTML=o+'</tbody>';
+    document.getElementById('sqNote').textContent=t.note+' (결과 '+t.data.length+'행)';
+    btns.querySelectorAll('.btn').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));
+  }
+  show(0);
+}
+
+/* ===== 3부 과제: 코드별 질환율 막대 ===== */
+{
+  const B=[["sex", "0 여", 25.8], ["sex", "1 남", 55.3], ["cp", "1 전형 협심증", 30.4], ["cp", "2 비전형", 18.0], ["cp", "3 비협심 통증", 20.9], ["cp", "4 무증상", 72.9], ["exang", "0 없음", 30.9], ["exang", "1 운동 유발 협심증", 76.8], ["ca", "0", 26.1], ["ca", "1", 67.7], ["ca", "2", 81.6], ["ca", "3", 85.0], ["thal", "3 정상", 22.3], ["thal", "6 고정 결손", 66.7], ["thal", "7 가역 결손", 76.1], ["fbs", "0", 45.3], ["fbs", "1", 48.9]],box=document.getElementById('hBars');let h='';
+  B.forEach(([v,c,p])=>{h+='<span><code>'+v+'</code> '+c+'</span><div><div class="bar" style="width:'+p+'%;'+(p<45.9?'background:var(--col)':'')+'"></div></div><span class="v">'+p.toFixed(1)+'%</span>'});
+  box.innerHTML=h;box.setAttribute('role','img');box.setAttribute('aria-label','범주 코드별 질환율 막대그래프. 빨강은 전체 45.9%보다 높음, 파랑은 낮음');
 }
 
 /* copy buttons */
