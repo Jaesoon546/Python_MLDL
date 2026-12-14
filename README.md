@@ -2,6 +2,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white)
+![SciPy](https://img.shields.io/badge/SciPy-8CAAE6?logo=scipy&logoColor=white)
 ![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?logo=python&logoColor=white)
 ![pandas](https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
@@ -24,7 +25,7 @@ R 수업을 마치고 NumPy부터 다시 시작했어요. 수업 진도에 맞�
 
 **[학습노트 열기 → jaesoon546.github.io/Python_MLDL](https://jaesoon546.github.io/Python_MLDL/)** (원본: [index.html](index.html))
 
-수업 코드를 개념 중심으로 다시 정리한 한 페이지 노트예요. [R 학습노트](https://jaesoon546.github.io/R/)와 같은 디자인과 색 규칙(빨강 = 행·앞 피연산자, 파랑 = 열·뒤 피연산자)을 써요. 값을 직접 바꿔 보는 그림(axis 집계, strides 계산기, 슬라이싱, 브로드캐스팅 판정, 극값·변곡점 탐색, 과적합 비교, loc·iloc 비교, pandas ↔ SQL 탐색, merge 방식 비교, 이상치 기준 비교), R ↔ Python 대응표, 명령어 모음, 정답이 있는 확인 문제가 들어 있어요.
+수업 코드를 개념 중심으로 다시 정리한 한 페이지 노트예요. [R 학습노트](https://jaesoon546.github.io/R/)와 같은 디자인과 색 규칙(빨강 = 행·앞 피연산자, 파랑 = 열·뒤 피연산자)을 써요. 값을 직접 바꿔 보는 그림(axis 집계, strides 계산기, 슬라이싱, 브로드캐스팅 판정, 극값·변곡점 탐색, 과적합 비교, loc·iloc 비교, pandas ↔ SQL 탐색, merge 방식 비교, 이상치 기준 비교, 카이제곱 계산기), R ↔ Python 대응표, 명령어 모음, 정답이 있는 확인 문제가 들어 있어요.
 
 | 부 | 내용 |
 |---|---|
@@ -32,6 +33,7 @@ R 수업을 마치고 NumPy부터 다시 시작했어요. 수업 진도에 맞�
 | 2부 인덱싱·수학·선형대수 + Matplotlib (12/09) | 3차원·팬시·불리언 인덱싱, copy와 이름표, `np.where`·`np.select`·`meshgrid`, 반올림·삼각·지수·로그 함수, 연립방정식·의사 역행렬, 내적·노름·코사인 유사도, 그람·공분산·상관행렬, **★ 극값과 변곡점**(f′·f″, 지역/전역 최솟값), 최소제곱법·`polyfit`·과적합과 차수 선택(교차검증·AIC·BIC·잔차 진단), 기술통계, Matplotlib(Figure·Axes, 상태/무상태, rcParams·한글 폰트·스타일, subplots, imshow, bar) |
 | 3부 pandas + 과제 (12/10) | Series·DataFrame과 인덱스 정렬, **★ loc·iloc·at·iat**(이름 슬라이스는 끝 포함), 불리언·`query`·`isin`, pandas ↔ SQL(WHERE·ORDER BY·GROUP BY·PIVOT), `assign`·메서드 체이닝·이름 붙인 집계, 결측과 파생변수 재계산, `apply`·`np.select`·`pd.cut`·`rank`, `describe`·`value_counts`·상관계수 수식, Timestamp·Timedelta·Period·MultiIndex, pandasql·DuckDB, pandas 2.x ↔ 3.0 차이, **3-1차 프로젝트 심장질환 EDA 요약** |
 | 4부 데이터 정제와 전처리 (12/11) | 전처리 4단계(정제·구조화·특징 공학·최적화), **★ 데이터 누수와 fit/transform**(분할 후 train에서만 기준값), merge·concat·join, 중복·`map`/`apply`·`replace`/`mask`/`clip`, 결측(`dropna`·`fillna`·`bfill`/`ffill`·SimpleImputer·KNNImputer), **★ 이상치 기준**(z점수의 √(n−1) 한계·백분위수 절단·IQR), 스케일링(Standard·MinMax·Robust·Normalizer)과 역변환, log·sqrt·Yeo-Johnson, `cut`/`qcut`·category·`get_dummies`, 고객 데이터 EDA(crosstab·countplot·boxplot), 문자열·정규표현식 |
+| 5부 데이터 요약과 탐색 + 과제 (12/14) | accessor(`.cat`·`.dt`)·시간대, `cut`/`qcut` 경계(`right`)·히스토그램 bins·KDE, MultiIndex(`xs`·`swaplevel`·`droplevel`·`stack`), **groupby agg·transform·filter**, 이동평균(고주파 → 저주파), Wide↔Long(`melt`·`stack`/`unstack`), **★ 교차표·기대도수·카이제곱 검정**(Yates·Fisher), pivot·pivot_table·crosstab 비교와 에러, tips 정리 문제, scipy.stats(pdf·cdf·ppf·rvs, 신뢰구간, 상관, ANOVA, 회귀), 웹 표 수집(BeautifulSoup), **개인과제 311 민원 분석 요약** |
 
 ## 폴더 구조
 
@@ -42,12 +44,17 @@ Python_MLDL/
 │   ├── Python_programing_1.py
 │   ├── Python_programing_2.py
 │   ├── Python_programing_3.py
-│   └── Python_programing_4.py
+│   ├── Python_programing_4.py
+│   └── Python_programing_5.py
 └── assignment/                     # 과제
-    └── heart_disease/              # 3-1차 프로젝트: UCI Heart Disease (Cleveland)
+    ├── heart_disease/              # 3-1차 프로젝트: UCI Heart Disease (Cleveland)
+    │   ├── README.md
+    │   ├── heart_setup_common.py
+    │   └── heart_full_analysis.py
+    └── services_311/               # 개인과제: NYC 311 민원 (불평 종류 × 자치구)
         ├── README.md
-        ├── heart_setup_common.py
-        └── heart_full_analysis.py
+        ├── 20261214_박재순_311services.ipynb
+        └── services_311_analysis.py
 ```
 
 ## 수업 실습 python_begin/
@@ -58,11 +65,13 @@ Python_MLDL/
 | 12/09 | [Python_programing_2.py](python_begin/Python_programing_2.py) | 인덱싱·수학·선형대수 + Matplotlib | 3차원 인덱싱, `copy`, 팬시·조합 인덱스 문제, `np.strings`, 불리언 인덱싱 문제, `zip`·`np.where`·`np.select`, `meshgrid`, `ravel`/`flatten`, 반올림·삼각·역삼각·직각삼각형 문제, 지수·로그, `linalg.solve`·`pinv`, 2·3·4차 함수 그래프(극값·변곡점), 한글 폰트·rcParams·DPI, 상태/무상태 그리기, `style.context`, 열 중심·그룹별·small multiples, `imshow`, 막대 라벨, `lstsq`·`polyfit`·`poly1d`, 30차 과적합, 차수 선정 문제(교차검증·BIC·잔차 진단), 기술통계·상관계수, 누적합, 내적·노름·코사인, `A.T @ A`·공분산·상관행렬 |
 | 12/10 | [Python_programing_3.py](python_begin/Python_programing_3.py) | pandas | Series(인덱스·dict·apply·슬라이스), 평균·분산 수식 문제, 범위 세 가지 방법, states DataFrame(loc·iloc·at·iat, density 문제), 정렬·`reindex`·`value_counts`, 인덱스 정렬 연산, `.str`, sales 문제 3(조건·파생변수·결측·등급), iris Bunch → DataFrame·pairplot·체이닝, student groupby 문제, 상관계수 수식, frame2 문제, 시계열, 도시 인구 증가율·`pd.cut`·막대그래프, MultiIndex, 성적 입력·등수, pandasql(tips), DuckDB(iris.csv) |
 | 12/11 | [Python_programing_4.py](python_begin/Python_programing_4.py) | 데이터 정제와 전처리 | merge(how·indicator)·concat(axis·join·sort)·join, 중복, `apply`/`map`/`np.ptp`, 문제 1 파생변수, `replace`, `clip`, 결측(`isnull`·`dropna`·`fillna`·`bfill`), SimpleImputer·KNNImputer, z점수·백분위수·IQR 이상치와 문제 2, iris z점수 역정규화, Robust, `preprocessing.scale`·log·sqrt·Yeo-Johnson, mglearn 스케일링 그림, 문제 3 Standard·MinMax 역정규화, `cut`/`qcut`·displot, category·catplot, `get_dummies`, cust_mast.csv 문제 4(시도 구성비·crosstab·countplot·boxplot), `.str`·정규표현식 |
+| 12/14 | [Python_programing_5.py](python_begin/Python_programing_5.py) | 데이터 요약과 탐색 | accessor·`date_range(freq='ME')`·`tz_localize`/`tz_convert`, 나이·소득·성적·BMI 구간화, hist·KDE(`cut=0`·rug), MultiIndex `xs`·`stack`·`swaplevel`, 학교·반 groupby(level)·catplot, 시계열 rolling·연도별 transform, groupby filter·agg·이름 붙인 집계, melt·stack/unstack, flights·planets 그래프, crosstab(normalize·margins·values), 성적 crosstab 문제, 성별·만족도 카이제곱(수식·Yates·Fisher), 도시 인구 pivot/pivot_table, sales-funnel pivot_table·heatmap·barplot, tips 카이제곱·정리 문제 1~6, iris scipy.stats, KBO 순위표 수집, 311 민원 문제 |
 
 ## 과제 assignment/
 
 | 날짜 | 폴더 | 내용 |
 |---|---|---|
+| 12/14 | [services_311/](assignment/services_311/) | 개인과제: NYC 311 민원 111,069건에서 불평 종류 × 자치구 분석(문제 1~8). 2열만 읽기·category 변환, 문제별 함수와 예외 처리, 상위 10 막대그래프, 교차표, 건수 KDE(log10), 자치구별 소음 건수·비율 |
 | 12/10 | [heart_disease/](assignment/heart_disease/) | 3-1차 프로젝트: UCI Heart Disease(Cleveland) 303명 탐색적 분석. 공통 세팅(`?` 결측 로딩·DuckDB·공통 탐색 함수)과 전체 분석 합본(dtype 해석, 범위·코드 점검, IQR 이상치, 질환 여부별 비교, 코드별 질환율·카이제곱, Spearman 상관, 권장 dtype, 정제 CSV 저장) |
 
 ## 실행 방법
@@ -70,12 +79,14 @@ Python_MLDL/
 수업은 **Google Colab**에서 진행해요. 파일은 `# %%` 줄로 셀이 나뉘어 있어서 Colab에 셀 단위로 붙여 넣거나, VS Code·PyCharm에서 셀 단위로 실행할 수 있어요.
 
 ```bash
-pip install numpy matplotlib scipy pandas seaborn scikit-learn pandasql duckdb
+pip install numpy matplotlib scipy pandas seaborn scikit-learn pandasql duckdb openpyxl requests beautifulsoup4
 python python_begin/Python_programing_1.py
 python python_begin/Python_programing_2.py
 python python_begin/Python_programing_3.py
 python python_begin/Python_programing_4.py      # data/cust_mast.csv 필요
-cd assignment/heart_disease && python heart_full_analysis.py
+python python_begin/Python_programing_5.py      # data/sales-funnel.xlsx, data/services.csv 필요
+cd assignment/heart_disease && python heart_full_analysis.py && cd ../..
+python assignment/services_311/services_311_analysis.py data/services.csv
 ```
 
 | 파일 | 필요한 패키지 | 주의 |
@@ -84,6 +95,7 @@ cd assignment/heart_disease && python heart_full_analysis.py
 | 2 | `numpy`, `matplotlib`, `scipy` | 한글 폰트는 Colab에서 `!apt-get install fonts-nanum*`(주석) 후 등록돼요. 폰트 파일이 없는 환경에서는 그래프의 한글이 □로 나오고 경고만 떠요. 40번 셀은 실행 폴더에 `x.npy`, `y.npy`를 저장해요. 수업 중 에러가 났던 셀은 고친 코드와 원인 주석으로 넣었어요 |
 | 3 | `pandas`, `numpy`, `matplotlib`, `seaborn`, `scikit-learn`, `pandasql`, `duckdb` | `sns.load_dataset('tips')`는 인터넷 연결이 필요해요. 성적 입력 문제는 `input()` 대신 수업 때 입력한 값을 리스트로 넣었어요(원래 코드는 주석). DuckDB 파일 실습은 Drive 경로의 `iris.csv`가 있을 때만 실행되고, 다른 위치라면 `IRIS_CSV=경로` 환경변수로 지정해요. pandas 3.0에서 바뀐 부분(`describe(exclude='number')` 등)은 주석으로 설명했어요 |
 | 4 | `pandas`, `numpy`, `scikit-learn`, `scipy`, `seaborn`, (`mglearn`) | 문제 4는 수업 자료 `cust_mast.csv`를 실행 폴더의 `data/`에 두거나 `CUST_CSV=경로`로 지정해야 해요(수업 자료라 저장소에는 올리지 않았어요). `np.random.seed(0)`을 추가해서 결과가 재현돼요. 정규분포 데이터에 log·sqrt를 적용한 셀은 의도적으로 NaN과 RuntimeWarning이 나요(주석 참고). mglearn이 없으면 그 셀만 건너뛰어요 |
-| 과제 | `pandas`, `numpy`, `matplotlib`, `scipy`, `duckdb` | 실행 폴더의 `data/processed.cleveland.data`를 쓰고, 없으면 UCI에서 내려받아요. 결과로 `heart_cleveland_clean.csv`를 저장해요 |
+| 5 | `pandas`, `numpy`, `matplotlib`, `seaborn`, `scipy`, `scikit-learn`, `openpyxl`, `requests`, `beautifulsoup4` | Drive 경로가 없으면 실행 폴더의 `data/`(또는 `DATA_DIR=경로`)에서 `sales-funnel.xlsx`·`services.csv`를 읽고 `jumsu.csv`를 저장해요(수업 자료라 저장소에는 올리지 않았어요). `sns.load_dataset`(flights·planets·tips)은 인터넷이 필요해요. KBO 순위표 수집은 네트워크가 막히면 건너뛰어요. 수업 노트북에서 지워진 `pie_data` 셀은 다시 추가했어요. 그림 창 없이(Agg) 실행할 때 그래프가 겹치지 않도록 `show()` 뒤에 그림을 닫아요 |
+| 과제 | `pandas`, `numpy`, `matplotlib`, `scipy`, `duckdb` | 실행 폴더의 `data/processed.cleveland.data`를 쓰고, 없으면 UCI에서 내려받아요. 결과로 `heart_cleveland_clean.csv`를 저장해요. 311 과제는 `services.csv` 경로를 인자로 주고, `figures/`에 그래프 2개를 저장해요 |
 
-NumPy 2.5.3 · Matplotlib 3.11 · SciPy 1.18 · pandas 3.0.5 · DuckDB 2.0.1 · scikit-learn 1.9.1 / Python 3에서 모든 파일이 처음부터 끝까지 오류 없이 실행되는 것을 확인했어요.
+NumPy 2.5.3 · Matplotlib 3.11 · SciPy 1.18 · pandas 3.0.5 · DuckDB 2.0.1 · scikit-learn 1.9.1 · seaborn 0.13.2 / Python 3에서 모든 파일이 처음부터 끝까지 오류 없이 실행되는 것을 확인했어요.

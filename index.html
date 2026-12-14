@@ -152,6 +152,8 @@ input[type=number]{font:16px Literata,serif;width:4.2em;min-height:44px;padding:
 .jt tr.out td{color:var(--mute);text-decoration:line-through}
 .jt td.na{color:var(--row);font-style:italic}
 .jt td.key{font-weight:600}
+.jt td.miss{background:var(--rowbg)}
+.jt input[type=number]{width:4.6em;min-height:40px;padding:4px 6px}
 .legend i.swatch{width:14px;height:14px}
 .swatch{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;border:1px solid var(--rule)}
 .warnbox{border-left:4px solid var(--row);background:var(--rowbg);padding:12px 16px;border-radius:0 8px 8px 0;margin:0 0 1.2em}
@@ -232,17 +234,18 @@ footer.band{padding-block:24px}
 </header>
 
 <nav class="scroll" aria-label="목차">
-<a href="#map">흐름</a><a href="#part1" class="nav-part">1부</a><a href="#why">왜 ndarray</a><a href="#attr">속성·dtype</a><a href="#create">만들기</a><a href="#random">난수</a><a href="#axis">axis</a><a href="#reshape">reshape·차원</a><a href="#index">인덱싱</a><a href="#method">함수 vs 메서드</a><a href="#ops">연산·행렬곱</a><a href="#bcast">브로드캐스팅</a><a href="#vector">벡터화·ufunc</a><a href="#part2" class="nav-part">2부</a><a href="#fancy">팬시·불리언</a><a href="#where">where</a><a href="#math">수학 함수</a><a href="#linalg">선형대수</a><a href="#extrema">★ 극값·변곡점</a><a href="#fit">최소제곱·과적합</a><a href="#stats">기술통계</a><a href="#mpl">Matplotlib</a><a href="#part3" class="nav-part">3부</a><a href="#series">Series·DataFrame</a><a href="#pdindex">★ loc·iloc</a><a href="#filter">행 고르기</a><a href="#sqlx">pandas ↔ SQL</a><a href="#derive">파생변수·집계</a><a href="#stats3">요약 통계</a><a href="#time">시계열</a><a href="#sqltools">DuckDB</a><a href="#heart">과제: 심장질환</a><a href="#part4" class="nav-part">4부</a><a href="#prep">★ 누수·fit/transform</a><a href="#combine">merge·concat</a><a href="#clean4">중복·replace</a><a href="#missing">결측</a><a href="#outlier">★ 이상치</a><a href="#scaling">스케일링</a><a href="#category4">범주화·one-hot</a><a href="#custeda">고객 데이터</a><a href="#regex4">정규표현식</a><a href="#rpy">R ↔ Python</a><a href="#cheat">명령어</a><a href="#quiz">확인 문제</a>
+<a href="#map">흐름</a><a href="#part1" class="nav-part">1부</a><a href="#why">왜 ndarray</a><a href="#attr">속성·dtype</a><a href="#create">만들기</a><a href="#random">난수</a><a href="#axis">axis</a><a href="#reshape">reshape·차원</a><a href="#index">인덱싱</a><a href="#method">함수 vs 메서드</a><a href="#ops">연산·행렬곱</a><a href="#bcast">브로드캐스팅</a><a href="#vector">벡터화·ufunc</a><a href="#part2" class="nav-part">2부</a><a href="#fancy">팬시·불리언</a><a href="#where">where</a><a href="#math">수학 함수</a><a href="#linalg">선형대수</a><a href="#extrema">★ 극값·변곡점</a><a href="#fit">최소제곱·과적합</a><a href="#stats">기술통계</a><a href="#mpl">Matplotlib</a><a href="#part3" class="nav-part">3부</a><a href="#series">Series·DataFrame</a><a href="#pdindex">★ loc·iloc</a><a href="#filter">행 고르기</a><a href="#sqlx">pandas ↔ SQL</a><a href="#derive">파생변수·집계</a><a href="#stats3">요약 통계</a><a href="#time">시계열</a><a href="#sqltools">DuckDB</a><a href="#heart">과제: 심장질환</a><a href="#part4" class="nav-part">4부</a><a href="#prep">★ 누수·fit/transform</a><a href="#combine">merge·concat</a><a href="#clean4">중복·replace</a><a href="#missing">결측</a><a href="#outlier">★ 이상치</a><a href="#scaling">스케일링</a><a href="#category4">범주화·one-hot</a><a href="#custeda">고객 데이터</a><a href="#regex4">정규표현식</a><a href="#part5" class="nav-part">5부</a><a href="#acc5">accessor·날짜</a><a href="#bin5">cut·KDE</a><a href="#multi5">MultiIndex</a><a href="#gtf5">agg·transform·filter</a><a href="#long5">melt·stack</a><a href="#chi5">★ 카이제곱</a><a href="#pivot5">pivot_table</a><a href="#scipy5">scipy.stats</a><a href="#scrape5">웹 표</a><a href="#nyc311">과제: 311</a><a href="#rpy">R ↔ Python</a><a href="#cheat">명령어</a><a href="#quiz">확인 문제</a>
 </nav>
 
 <section class="band" id="map"><div class="wrap">
 <h2>이 노트의 흐름: NumPy → 데이터 → 머신러닝 → 딥러닝</h2>
-<p>수업이 진행되면 부를 하나씩 추가해요. 지금은 1부(12/08)부터 4부(12/11)까지 있어요. R 노트에서 손으로 계산한 행렬·통계가 여기서는 배열 연산 한 줄로 바뀌어요.</p>
+<p>수업이 진행되면 부를 하나씩 추가해요. 지금은 1부(12/08)부터 5부(12/14)까지 있어요. R 노트에서 손으로 계산한 행렬·통계가 여기서는 배열 연산 한 줄로 바뀌어요.</p>
 <div class="road">
 <div class="part-card"><p class="part-no">1부 · 12/08</p><p class="part-title">NumPy ndarray 기초</p><p><a href="#why">왜 ndarray</a> · <a href="#attr">속성·dtype</a> · <a href="#create">만들기</a> · <a href="#random">난수</a> · <a href="#axis">axis</a> · <a href="#reshape">reshape</a> · <a href="#index">인덱싱</a> · <a href="#method">함수 vs 메서드</a> · <a href="#ops">행렬곱</a> · <a href="#bcast">브로드캐스팅</a> · <a href="#vector">벡터화</a></p></div>
 <div class="part-card"><p class="part-no">2부 · 12/09</p><p class="part-title">인덱싱·수학·선형대수 + Matplotlib</p><p><a href="#fancy">팬시·불리언</a> · <a href="#where">np.where</a> · <a href="#math">수학 함수</a> · <a href="#linalg">선형대수</a> · <b><a href="#extrema">★ 극값·변곡점</a></b> · <a href="#fit">최소제곱·과적합</a> · <a href="#stats">기술통계</a> · <a href="#mpl">Matplotlib</a></p></div>
 <div class="part-card"><p class="part-no">3부 · 12/10</p><p class="part-title">pandas + 과제(심장질환 EDA)</p><p><a href="#series">Series·DataFrame</a> · <b><a href="#pdindex">★ loc·iloc</a></b> · <a href="#filter">query·isin</a> · <a href="#sqlx">pandas ↔ SQL</a> · <a href="#derive">assign·groupby</a> · <a href="#stats3">describe·corr</a> · <a href="#time">시계열·MultiIndex</a> · <a href="#sqltools">pandasql·DuckDB</a> · <b><a href="#heart">과제</a></b></p></div>
 <div class="part-card"><p class="part-no">4부 · 12/11</p><p class="part-title">데이터 정제와 전처리</p><p><b><a href="#prep">★ 누수·fit/transform</a></b> · <a href="#combine">merge·concat·join</a> · <a href="#clean4">중복·apply·replace</a> · <a href="#missing">결측·Imputer</a> · <b><a href="#outlier">★ 이상치 기준</a></b> · <a href="#scaling">스케일링·역변환</a> · <a href="#category4">cut·category·one-hot</a> · <a href="#custeda">고객 EDA</a> · <a href="#regex4">정규표현식</a></p></div>
+<div class="part-card"><p class="part-no">5부 · 12/14</p><p class="part-title">데이터 요약과 탐색 + 과제(311 민원)</p><p><a href="#acc5">accessor·날짜</a> · <a href="#bin5">cut·qcut·KDE</a> · <a href="#multi5">MultiIndex</a> · <a href="#gtf5">agg·transform·filter</a> · <a href="#long5">melt·stack</a> · <b><a href="#chi5">★ 교차표·카이제곱</a></b> · <a href="#pivot5">pivot_table</a> · <a href="#scipy5">scipy.stats</a> · <a href="#scrape5">웹 표 수집</a> · <b><a href="#nyc311">과제</a></b></p></div>
 </div>
 <div class="tbl"><table class="stack">
 <thead><tr><th>오늘 나온 곳</th><th>개념</th><th>R 노트에서 / 앞으로 쓰이는 곳</th></tr></thead>
@@ -1556,6 +1559,221 @@ X_back = X_mm * mm.data_range_ + mm.data_min_   # 공식으로도 같음</code><
 <div class="warnbox"><p><b>4부(12/11) 수업에서 만난 에러·경고</b></p><p><code>left_on</code>만 → MergeError (right_on 필요) · <code>applymap</code> → FutureWarning/AttributeError (<code>DataFrame.map</code>) · <code>map(np.ptp)</code> → 모두 0 · DataFrame <code>clip</code>에 Series 경계 → Must specify axis=0 or 1 · <code>print(data.info())</code> → None 출력 · <code>fillna(method='bfill')</code> → 3.0 TypeError (<code>bfill()</code>) · z와 3·std 비교 · <code>~</code> 괄호 · <code>scaler</code> 이름이 StandardScaler를 가리켜 <code>data_range_</code> AttributeError · <code>scale(df)</code> 재실행 → (200, 2) ValueError · log·sqrt NaN(RuntimeWarning) · qcut 경계 중복 ValueError, qcut에 값 범위 라벨 · <code>bins=10</code>으로 막대 어긋남 · <code>pd.value_counts</code> → 3.0 제거 · category groupby의 observed FutureWarning · <code>hue='age'</code> 막대 122개 · 한글 x축 라벨 겹침</p></div>
 </div></section>
 
+<div class="band part-band" id="part5"><div class="wrap"><p class="part-no">5부 · 12/14</p><h2 class="part-h">데이터 요약과 탐색 (Summarization &amp; EDA)</h2><p>4부에서 정리한 데이터를 이제 <b>요약</b>해요. 값을 구간으로 묶고(cut), 여러 단계의 인덱스로 나누고(MultiIndex), 그룹별로 집계·변환·선별하고(groupby), 표의 모양을 바꾸고(melt·pivot), 두 범주의 관계를 표로 세어 검정해요(crosstab·카이제곱). 마지막으로 scipy.stats로 분포·신뢰구간·상관·분산분석을 하고, 웹 표를 가져와 311 민원 과제를 풀었어요. 오늘의 핵심은 <a href="#chi5">교차표에서 기대도수 → 카이제곱</a>이에요.</p></div></div>
+
+<section class="band" id="acc5"><div class="wrap">
+<h2>accessor는 Series 안의 값 종류에 맞는 기능을 꺼내요</h2>
+<div class="tbl"><table class="stack">
+<thead><tr><th>accessor</th><th>대상</th><th>예</th></tr></thead>
+<tbody>
+<tr><td><code>.cat</code></td><td>category</td><td><code>s.cat.codes</code>(범주 번호), <code>s.cat.categories</code>, <code>s.array</code>(Categorical, 범주 정보 유지)</td></tr>
+<tr><td><code>.dt</code></td><td>datetime</td><td><code>s.dt.year</code>, <code>.dayofweek</code>(월=0), <code>.day_name()</code>, <code>.is_month_start</code>, <code>.tz_localize</code></td></tr>
+<tr><td><code>.str</code></td><td>문자열</td><td><code>s.str.strip()</code>, <code>.contains</code>, <code>.extract</code> (4부 정규표현식)</td></tr>
+</tbody></table></div>
+<p><code>pd.date_range()</code>가 만드는 <b>DatetimeIndex</b>는 Series가 아니라서 <code>.dt</code> 없이 <code>idx.month</code>처럼 바로 써요. <code>to_numpy()</code>는 인덱스와 범주 정보가 없는 ndarray, <code>.array</code>는 pandas 확장 배열(Categorical 등)이에요.</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>코드</th><th>결과</th><th>뜻</th></tr></thead>
+<tbody>
+<tr><td><code>date_range("2026-01-10", periods=3, freq="ME")</code></td><td>1/31, 2/28, 3/31</td><td>월말 (옛 <code>'M'</code>)</td></tr>
+<tr><td><code>freq="MS"</code></td><td>2/1, 3/1, 4/1</td><td>월초 (시작일 이후 첫 월초부터)</td></tr>
+<tr><td><code>tz_localize("Asia/Seoul")</code></td><td>14:47:05<b>+09:00</b></td><td>시각은 그대로, "이건 서울 시각"이라는 표시만 붙임</td></tr>
+<tr><td><code>.tz_convert("UTC")</code></td><td>05:47:05+00:00</td><td>같은 순간을 다른 시간대로 (9시간 빼기)</td></tr>
+</tbody></table></div>
+<p class="note">시간대 정보가 없는 값에 바로 <code>tz_convert</code>를 쓰면 에러예요. 먼저 localize(어느 시간대의 시각인지 지정) → convert(다른 시간대로 바꾸기) 순서예요.</p>
+</div></section>
+
+<section class="band" id="bin5"><div class="wrap">
+<h2>구간화: cut은 경계를 내가, qcut은 개수가 같게</h2>
+<div class="tbl"><table class="stack">
+<thead><tr><th>함수</th><th>나누는 기준</th><th>수업 예</th><th>주의</th></tr></thead>
+<tbody>
+<tr><td><code>pd.cut(x, bins=[…], labels=[…])</code></td><td>값의 경계 (의미 있는 기준)</td><td>나이대, 성적 등급, BMI</td><td>기본 <code>right=True</code>: (a, b] 오른쪽 닫힘</td></tr>
+<tr><td><code>pd.qcut(x, q=4, labels=[…])</code></td><td>개수(분위수)가 같게</td><td>소득 4분위</td><td>같은 값이 많으면 Bin edges must be unique</td></tr>
+</tbody></table></div>
+<p>경계값이 어느 쪽에 들어가는지가 중요해요. BMI 경계 [0, 18.5, 24.9, 29.9, 100]에서 <b>18.5</b>는 <code>right=True</code>면 (0, 18.5]에 들어가 <b>저체중</b>, <code>right=False</code>면 [18.5, 24.9)에 들어가 <b>정상</b>이에요. 의학 기준(18.5 이상 정상)에 맞추려면 <code>right=False</code>예요.</p>
+<div class="two">
+<div><h3 style="margin-top:0">히스토그램</h3><p><code>bins=20</code>은 데이터 범위를 20등분해서 경계가 42.3, 45.2…처럼 어색해요. <code>bins=range(40, 101, 10)</code>처럼 <b>경계 목록</b>을 주면 등급 구간과 맞아요. bins의 숫자 목록은 칸의 개수가 아니라 경계예요.</p></div>
+<div><h3 style="margin-top:0">KDE</h3><p>점마다 작은 정규곡선을 올려 더한 매끄러운 분포예요. 기본값은 곡선이 데이터 범위 밖(100점 초과)까지 나가요. <code>cut=0</code>으로 범위에서 자르고, <code>rugplot</code>으로 실제 점 위치를 같이 보여주면 15개뿐인 데이터를 과장하지 않아요. 매끄러운 정도는 <code>bw_adjust</code>.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="multi5"><div class="wrap">
+<h2>MultiIndex: 여러 단계로 고르고, 바꾸고, 묶기</h2>
+<p>level0(A, B) → level1(X, Y, Z) → level2(a, b, c)의 3단계 인덱스 예제예요.</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>코드</th><th>하는 일</th><th>남는 인덱스</th></tr></thead>
+<tbody>
+<tr><td><code>df.set_index(['level0', 'level1', 'level2'])</code></td><td>열 세 개를 계층 인덱스로</td><td>3단계</td></tr>
+<tr><td><code>df.loc['A']</code> / <code>df.loc[('A', 'X')]</code></td><td>바깥 단계부터 차례로</td><td>2단계 / 1단계</td></tr>
+<tr><td><code>df.xs('a', level='level2')</code></td><td>안쪽 단계만으로 고르기 (loc로는 어려움)</td><td>level0, level1</td></tr>
+<tr><td><code>df.xs(('A', 'X'), drop_level=False)</code></td><td>고른 단계도 남기기</td><td>3단계 그대로</td></tr>
+<tr><td><code>swaplevel(0, 2)</code> / <code>reorder_levels([…])</code></td><td>단계 순서 바꾸기 (정렬은 <code>sort_index()</code>)</td><td>순서만 바뀜</td></tr>
+<tr><td><code>droplevel(0)</code></td><td>한 단계 지우기</td><td>2단계</td></tr>
+<tr><td><code>stack()</code> / <code>unstack()</code></td><td>열 → 인덱스 / 인덱스 → 열</td><td>한 단계 늘어남 / 줄어듦</td></tr>
+<tr><td><code>groupby(level='first').sum()</code></td><td>인덱스 단계로 묶어 집계</td><td>그 단계</td></tr>
+</tbody></table></div>
+<p class="note">학교·반 예제에서 (학교1, 1반)이 두 번 나와요. <code>groupby(level=[0, 1]).sum()</code>은 중복을 합쳐서 8행 → 6행이 돼요. <code>catplot(kind='bar')</code>의 막대는 기본이 <b>평균</b>(검은 선은 신뢰구간)이라 합계를 보려면 <code>estimator='sum', errorbar=None</code>이에요. 인덱스 단계 이름도 x·hue에 바로 쓸 수 있어요.</p>
+</div></section>
+
+<section class="band" id="gtf5"><div class="wrap">
+<h2>groupby 뒤의 세 동사: agg는 줄이고, transform은 유지하고, filter는 고른다</h2>
+<p>1반·2반·3반 학생 6명(수학: 1반 99·92, 2반 93·94, 3반 95·97)으로 비교해요.</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>코드</th><th>결과 행 수</th><th>값</th><th>쓰는 곳</th></tr></thead>
+<tbody>
+<tr><td><code>g['수학'].agg('mean')</code></td><td>3 (그룹 수)</td><td>95.5, 93.5, 96.0</td><td>요약 표</td></tr>
+<tr><td><code>g['수학'].transform('mean')</code></td><td>6 (원래 행 수)</td><td>95.5, 93.5, 96.0, 95.5, 93.5, 96.0</td><td>그룹 평균과의 차이, 그룹 내 z점수</td></tr>
+<tr><td><code>g.filter(lambda x: x['수학'].std() &gt; 1)</code></td><td>4 (조건 맞는 그룹의 행만)</td><td>1반(4.95)·3반(1.41) 행, 2반(0.71) 제외</td><td>조건을 만족하는 그룹 통째로</td></tr>
+</tbody></table></div>
+<p class="note">filter는 <b>그룹 전체</b>를 남기거나 버려요. <code>sf.groupby(sf).filter(lambda x: x.sum() &gt; 2)</code>는 1(합 2)·2(합 2)를 버리고 3, 3, 3만 남겨요. 행 하나하나를 고르려면 transform으로 그룹 값을 행에 펼친 뒤 불리언 인덱싱해요. 이름 붙인 집계: <code>agg(국어최저=('국어', 'min'), 수학최고=('수학', 'max'))</code>.</p>
+<h3>이동평균은 고주파를 걸러내는 필터예요</h3>
+<p>평균 0.5·표준편차 2인 잡음 1,100일에 <code>rolling(window).mean()</code>을 쓰면 window가 클수록 매끄러워져요. 평균의 표준편차는 대략 σ/√window라서 window=20이면 약 0.45, 100이면 약 0.2로 줄어요. <code>min_periods=100</code>이면 앞의 99개는 NaN이라 <code>dropna()</code> 후 1,001개가 남아요. 그 뒤 <code>groupby(연도).transform(z점수)</code>는 연도마다 평균 0·표준편차 1로 맞춰요.</p>
+<p class="note">rolling은 과거 값만 써요(오늘까지의 평균). <code>center=True</code>는 미래 값을 섞으므로 예측용 특징에는 쓰지 않아요(4부 누수).</p>
+</div></section>
+
+<section class="band" id="long5"><div class="wrap">
+<h2>Wide ↔ Long: melt·stack은 녹이고, pivot·unstack은 펼쳐요</h2>
+<div class="tbl"><table class="stack">
+<thead><tr><th>방향</th><th>코드</th><th>결과</th></tr></thead>
+<tbody>
+<tr><td>Wide → Long</td><td><code>df.melt(id_vars=['dept', 'stage'], var_name='metric', value_name='val')</code></td><td>4행 × 측정값 2개(sbp, hr) → 8행. 식별 열은 남고 측정값 열 이름이 metric 값으로</td></tr>
+<tr><td>Wide → Long</td><td><code>df.set_index(['dept', 'stage']).stack()</code></td><td>같은 내용을 MultiIndex Series로. 숫자만 남아 float64 유지</td></tr>
+<tr><td>Long → Wide</td><td><code>s.unstack()</code>, <code>df.pivot(index, columns, values)</code></td><td>원래 표 모양으로</td></tr>
+</tbody></table></div>
+<p class="note">식별 열을 인덱스로 보내지 않고 <code>df.stack()</code>하면 문자(dept)와 숫자(sbp)가 한 열에 섞여 <b>object</b>가 돼요. 계산하려면 식별 열은 <code>id_vars</code>나 인덱스로 빼고 측정값만 녹이세요. Long 형식은 seaborn의 <code>hue</code>·<code>col</code>에 바로 넣기 좋아요.</p>
+</div></section>
+
+<section class="band key-band" id="chi5"><div class="wrap">
+<p class="key-tag">★ 5부 핵심</p>
+<h2>교차표 → 기대도수 → 카이제곱: "두 범주가 독립이라면 몇 개였을까"</h2>
+<p>두 범주형 변수가 관련 있는지 보려면 먼저 <code>pd.crosstab(행, 열)</code>로 세어요. 귀무가설은 "<b>독립이다</b>(관련 없다)"예요. 독립이라면 칸마다 기대되는 개수는</p>
+<div class="code"><pre><code>기대도수 E = 행 합계 × 열 합계 / 전체 N
+χ² = Σ (관측 O − 기대 E)² / E
+자유도 = (행 수 − 1) × (열 수 − 1)</code></pre></div>
+<p>아래 표는 tips의 점심·저녁(time)과 팁 비율 수준(12% 미만·12~18%·18% 이상)이에요. 숫자를 바꿔 보세요. 기대도수와 χ², p-값이 바로 계산돼요(<code>stats.chi2_contingency</code>와 같은 값, 2×2일 때는 보정 없는 값).</p>
+<div class="jgrid">
+<div>
+<h3 style="margin-top:0">관측도수 O</h3>
+<div class="tbl"><table class="jt" id="chiO"></table></div>
+</div>
+<div>
+<h3 style="margin-top:0">기대도수 E</h3>
+<div class="tbl"><table class="jt" id="chiE"></table></div>
+</div>
+</div>
+<div class="kpis">
+<div class="kpi"><p class="kpi-l">χ² 통계량</p><p class="kpi-v" id="chiX">–</p></div>
+<div class="kpi"><p class="kpi-l">자유도</p><p class="kpi-v" id="chiD">–</p></div>
+<div class="kpi"><p class="kpi-l">p-값</p><p class="kpi-v" id="chiP">–</p></div>
+<div class="kpi"><p class="kpi-l">기대도수 5 미만 칸</p><p class="kpi-v" id="chiS">–</p></div>
+</div>
+<p class="note" id="chiNote" aria-live="polite"></p>
+<div class="btns" id="chiBtns" role="group" aria-label="예제 선택">
+<button class="btn" type="button" data-k="time" aria-pressed="true">time × 팁 수준</button>
+<button class="btn" type="button" data-k="sex" aria-pressed="false">성별 × 만족도 (5명)</button>
+</div>
+<div class="tbl"><table class="stack">
+<thead><tr><th>tips 변수</th><th>χ²</th><th>자유도</th><th>p-값</th><th>판단 (α = 0.05)</th></tr></thead>
+<tbody>
+<tr><td>time (점심·저녁)</td><td>6.64</td><td>2</td><td>0.036</td><td>독립 기각: 점심에 팁 비율 낮음이 적음</td></tr>
+<tr><td>day (요일)</td><td>9.50</td><td>6</td><td>0.147</td><td>기각 못함 (기대도수 5 미만 1칸)</td></tr>
+<tr><td>size (1~2명 · 3명 · 4명+)</td><td>5.04</td><td>4</td><td>0.284</td><td>기각 못함</td></tr>
+</tbody></table></div>
+<p class="note">팁 비율(연속값)은 그대로 넣을 수 없어서 <code>pd.cut</code>으로 범주를 만들었고, 인원수도 1·5·6명이 몇 건뿐이라 묶었어요. 기대도수 5 미만 칸이 많으면 카이제곱 근사가 부정확해서 범주를 합치거나 Fisher 정확검정(<code>stats.fisher_exact</code>, 2×2)을 써요. 성별·만족도 5명 예제는 2×2라 Yates 보정이 들어가 χ² = 0, p = 1.0이 나왔어요(<code>correction=False</code>면 0.139, p = 0.709). "기각 못함"은 "차이가 없다"가 아니라 "차이가 있다고 할 근거가 부족하다"예요.</p>
+</div></section>
+
+<section class="band" id="pivot5"><div class="wrap">
+<h2>pivot · pivot_table · crosstab · groupby: 같은 표를 만드는 네 길</h2>
+<div class="tbl"><table class="stack">
+<thead><tr><th>도구</th><th>중복 (index, columns) 조합</th><th>기본 집계</th><th>쓰는 곳</th></tr></thead>
+<tbody>
+<tr><td><code>df.pivot(index, columns, values)</code></td><td>에러 (집계 안 함)</td><td>없음</td><td>모양만 바꾸기 (도시 × 연도 인구)</td></tr>
+<tr><td><code>pd.pivot_table(df, index, columns, values, aggfunc)</code></td><td>집계</td><td>mean</td><td>여러 값·여러 집계, <code>margins=True</code> 합계</td></tr>
+<tr><td><code>pd.crosstab(행, 열)</code></td><td>집계</td><td>개수</td><td>범주 × 범주 빈도, <code>normalize='index'</code> 비율</td></tr>
+<tr><td><code>df.groupby([a, b])[v].agg(f).unstack()</code></td><td>집계</td><td>직접 지정</td><td>가장 일반적, 다른 셋의 바탕</td></tr>
+</tbody></table></div>
+<p>sales-funnel(거래 17건)에서 팀장별 제안 금액 합계는 Debra Henley 235,000, Fred Anderson 287,000이에요. 고객사 이름(Name)으로 나오던 표는 index를 사원(Rep)으로 바꿔야 "사원별"이 돼요.</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>수업 중 만난 문제</th><th>원인</th><th>고친 코드</th></tr></thead>
+<tbody>
+<tr><td><code>aggfunc=['mean', 'len']</code> 에러</td><td><code>'len'</code>은 pandas 집계 이름이 아님</td><td>함수 <code>len</code> 또는 <code>'count'</code>·<code>'size'</code></td></tr>
+<tr><td><code>aggfunc={'Quantity': len, 'Price': ['sum', 'mean']}, margins=True</code> → The name None occurs multiple times</td><td>dict 안 리스트 + margins 조합 (pandas 2.2·3.0)</td><td>margins를 빼거나 표를 따로 만들어 합치기</td></tr>
+<tr><td>범주(category) 열의 빈 칸</td><td>모든 범주 조합을 만듦 (<code>observed=False</code>)</td><td><code>observed=True</code>, 0으로는 <code>fill_value=0</code>(건수만)</td></tr>
+<tr><td><code>table.query("Status == ['won']")</code> 에러</td><td>Status를 <code>columns</code>로 보내 pivot해서 행 쪽에 Status가 없음</td><td>Status를 <code>index</code>에 두면 인덱스 단계 이름으로 query 가능. 열로 보낼 거면 pivot 전에 <code>df.query</code></td></tr>
+</tbody></table></div>
+<p class="note">평균 표의 빈 칸은 "거래 없음"이라 NaN이 맞고 0으로 채우면 평균이 왜곡돼요. 건수 표만 0으로 채우세요. MultiIndex 열은 <code>table[('Price', 'sum', 'CPU')]</code>처럼 튜플로 골라요(CPU 제안 금액: Debra 205,000 · Fred 260,000).</p>
+<h3>tips 정리 문제 결과</h3>
+<div class="tbl"><table class="stack">
+<thead><tr><th>문제</th><th>코드</th><th>결과</th></tr></thead>
+<tbody>
+<tr><td>흡연자 비율</td><td><code>value_counts(normalize=True)</code></td><td>No 61.9% · Yes 38.1%</td></tr>
+<tr><td>요일별 평균 팁</td><td><code>groupby('day', observed=True)['tip'].mean()</code></td><td>Sun 3.26 · Sat 2.99 · Thur 2.77 · Fri 2.73</td></tr>
+<tr><td>점심 vs 저녁 매출</td><td><code>agg(['sum', 'mean', 'count'])</code></td><td>Dinner 3,660.30 (176건) · Lunch 1,167.47 (68건)</td></tr>
+<tr><td>매출 대비 팁 비율</td><td>합계 비율 / 건별 평균</td><td>15.15% / 16.08% (뜻이 다름)</td></tr>
+<tr><td>매출 1위 요일</td><td><code>sum().sort_values(ascending=False)</code></td><td>Sat 1,778.40</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="scipy5"><div class="wrap">
+<h2>scipy.stats: R의 d·p·q·r이 pdf·cdf·ppf·rvs예요</h2>
+<p>iris sepal_length(150개)를 정규분포로 맞췄어요. <code>stats.norm.fit(x)</code> → 평균 5.843, 표준편차 0.825(최대우도라 n으로 나눔, <code>x.std()</code>는 0.828).</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>R</th><th>scipy.stats</th><th>넣는 것 → 나오는 것</th><th>x = 6.0일 때</th></tr></thead>
+<tbody>
+<tr><td><code>dnorm</code></td><td><code>norm.pdf(x, loc, scale)</code></td><td>값 → 그 점의 밀도 높이 (확률 아님)</td><td>0.475</td></tr>
+<tr><td><code>pnorm</code></td><td><code>norm.cdf</code> / <code>norm.sf</code></td><td>값 → P(X ≤ x) / P(X &gt; x)</td><td>0.575 / 0.425</td></tr>
+<tr><td><code>qnorm</code></td><td><code>norm.ppf(p)</code></td><td><b>확률</b> → 값 (cdf의 역함수)</td><td><code>ppf(0.95)</code> = 7.20</td></tr>
+<tr><td><code>rnorm</code></td><td><code>norm.rvs(size, random_state)</code></td><td>난수</td><td>–</td></tr>
+</tbody></table></div>
+<p class="note"><code>ppf(6.0)</code>은 확률 자리에 6을 넣어서 nan이에요. 정규성 검정 <code>stats.shapiro(x)</code>는 p = 0.010이라 sepal_length는 엄밀히 정규분포가 아니에요(맞춘 곡선은 근사).</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>분석</th><th>코드</th><th>iris 결과</th><th>읽는 법</th></tr></thead>
+<tbody>
+<tr><td>평균의 95% 신뢰구간</td><td><code>stats.t.interval(0.95, df=n-1, loc=x.mean(), scale=stats.sem(x))</code></td><td>5.710 ~ 5.977</td><td>표본을 다시 뽑아 구간을 만들면 95%가 참 평균을 포함</td></tr>
+<tr><td>피어슨 상관</td><td><code>stats.pearsonr(petal_length, petal_width)</code></td><td>r = 0.963, p ≈ 4.7e−86</td><td>매우 강한 양의 직선 관계. <code>.confidence_interval()</code> 0.949~0.973</td></tr>
+<tr><td>일원분산분석</td><td><code>stats.f_oneway(setosa, versicolor, virginica)</code></td><td>F = 1180.2, p ≈ 2.9e−91</td><td>세 품종 중 적어도 하나의 평균이 다름 (어느 쌍인지는 <code>tukey_hsd</code>)</td></tr>
+<tr><td>단순회귀</td><td><code>stats.linregress(x, y)</code></td><td>기울기 0.416, 절편 −0.363, R² = 0.927</td><td>꽃잎 길이 1cm 늘면 너비 약 0.42cm</td></tr>
+</tbody></table></div>
+<p class="note">sepal_length와 sepal_width는 전체로 보면 r = −0.12인데 품종별로는 0.74·0.53·0.46으로 모두 양수예요(심슨의 역설). 그래서 <code>hue='species'</code> 산점도를 먼저 봐요. 왜도·첨도는 <code>stats.skew</code>(편향 있음, 0.312)와 pandas <code>skew()</code>(보정, 0.315)가 살짝 달라요. ANOVA 전에는 등분산(<code>levene</code>)도 확인하고, 깨지면 <code>kruskal</code>.</p>
+</div></section>
+
+<section class="band" id="scrape5"><div class="wrap">
+<h2>웹 표 가져오기: 요청 → 파싱 → 표 → 정리</h2>
+<div class="tbl"><table class="stack">
+<thead><tr><th>단계</th><th>코드</th><th>주의</th></tr></thead>
+<tbody>
+<tr><td>요청</td><td><code>requests.get(url, headers={'User-Agent': …}, timeout=10)</code></td><td><code>raise_for_status()</code>, <code>response.encoding = response.apparent_encoding</code>(한글 깨짐)</td></tr>
+<tr><td>파싱</td><td><code>BeautifulSoup(text, 'html.parser').find_all('table')</code></td><td>표 이름: <code>table.get('summary') or table.get('id')</code></td></tr>
+<tr><td>표 → DataFrame</td><td><code>th</code>는 열 이름, <code>td</code>는 값 / 간단히 <code>pd.read_html(url)</code></td><td>표 하나가 실패해도 나머지는 계속(try/except)</td></tr>
+<tr><td>정리</td><td><code>str.replace(',', '').astype(float)</code>, 정수 열 <code>astype(int)</code></td><td>표시만 바꾸려면 <code>df.style.format({'승률': '{:.3f}'})</code></td></tr>
+</tbody></table></div>
+<p class="note"><code>table('id')</code>는 BeautifulSoup에서 <code>find_all('id')</code>(id라는 태그 찾기)라서 []가 나와요. 속성은 <code>table.get('id')</code>나 <code>table['id']</code>예요. 수집 전에 사이트의 robots.txt와 이용약관을 확인하고, 요청 간격을 두세요. KBO 순위표는 승+패+무 = 144, 홈+원정 = 전체가 모두 맞았지만, 표시 순위가 승률 순서와 다른 곳이 있어 승률을 다시 계산해 확인했어요.</p>
+</div></section>
+
+<section class="band" id="nyc311"><div class="wrap">
+<h2>과제: 뉴욕시 311 민원 — 불평 종류 × 자치구</h2>
+<p>services.csv(111,069건, 52열) 중 과제에 필요한 <b>Complaint Type·Borough 2열만</b> 읽고 category로 바꿔 메모리를 줄였어요. 코드는 문제마다 함수로 나누고 예외 처리를 넣었어요. 코드: <a href="https://github.com/Jaesoon546/Python_MLDL/tree/main/assignment/services_311">assignment/services_311/</a></p>
+<div class="kpis">
+<div class="kpi"><p class="kpi-l">불평 종류</p><p class="kpi-v">165</p></div>
+<div class="kpi"><p class="kpi-l">1위 HEATING</p><p class="kpi-v">14,200</p></div>
+<div class="kpi"><p class="kpi-l">상위 10개 비중</p><p class="kpi-v">54.5%</p></div>
+<div class="kpi"><p class="kpi-l">Noise - Street/Sidewalk</p><p class="kpi-v">1.74%</p></div>
+</div>
+<div class="tbl"><table class="stack">
+<thead><tr><th>문제</th><th>방법</th><th>결과와 해석</th></tr></thead>
+<tbody>
+<tr><td>1·2. 종류와 상위 10</td><td><code>value_counts</code> O(n), <code>sort_values().head(10)</code> O(k log k)</td><td>난방·건물 수리 관련이 상위. 'PLUMBING'·'Plumbing'처럼 표기만 다른 종류가 섞여 있음</td></tr>
+<tr><td>3. 막대그래프</td><td><code>barh</code> + <code>bar_label</code></td><td>1위만 2위의 약 2배</td></tr>
+<tr><td>4. 자치구별</td><td><code>value_counts</code></td><td>BROOKLYN 32,890 → STATEN ISLAND 4,817. Unspecified 7,107건(대부분 DOF 자료 요청)</td></tr>
+<tr><td>5. 교차표</td><td><code>pd.crosstab</code> O(n), 165 × 6</td><td>Blocked Driveway는 QUEENS·BROOKLYN에 많고 MANHATTAN은 157건</td></tr>
+<tr><td>6. 건수 KDE</td><td>원래 척도 + log10 척도</td><td>중앙값 86, 최대 14,200, 왜도 4.66 → 로그로 봐야 모양이 보임</td></tr>
+<tr><td>7. 소음 많은 지역</td><td>건수 + 자치구 전체 대비 비율</td><td>MANHATTAN 917건 · 3.78% (다른 구 0.75~1.48%)</td></tr>
+<tr><td>8. 소음 비율</td><td>불리언 평균</td><td>해당 유형만 1.74%, 'Noise'가 들어간 모든 유형 8.05% → 기준을 밝혀야 함</td></tr>
+</tbody></table></div>
+<p class="note">노트북 셀을 고친 뒤에는 <b>런타임 다시 시작 후 모두 실행</b>으로 확인해요. 이전 실행에서 메모리에 남은 함수(<code>_save_and_show</code>)나 import(<code>fm</code>) 때문에 지금은 되지만 처음부터 돌리면 NameError가 나는 경우를 이렇게 잡았어요. Colab에서 <code>sys.argv[1]</code>은 커널이 넘긴 <code>-f</code>라서 경로로 쓰면 안 돼요.</p>
+<div class="warnbox"><p><b>5부(12/14) 수업에서 만난 에러·경고</b></p><p><code>dt_tz_localize</code> 오타 · <code>.tolist().s_dt</code>(쉼표 자리에 마침표) · <code>type(date_range(…))</code>를 index로 · BMI 18.5가 저체중(<code>right=True</code>) · non-MultiIndex에 <code>groupby(level=0)</code> · <code>df['data1', 'data2']</code>(튜플 열 → KeyError, 대괄호 두 겹) · crosstab 열 인자 누락 · 점수를 열 범주로 넣은 crosstab(평균 대신 개수) · <code>'Reap'</code> 오타 · aggfunc <code>'len'</code> · dict aggfunc + margins · pivot 뒤 Status query · <code>ppf(6.0)</code> → nan · <code>table('id')</code> → [] · 파이 차트에 plotly식 인자 · heatmap 제목과 내용 불일치 · Styler 1.000000 표시(<code>format(precision=0)</code>) · <code>id</code>·<code>format</code>·<code>pivot_table</code> 이름 덮어쓰기</p></div>
+</div></section>
+
 <section class="band" id="rpy"><div class="wrap">
 <h2>R에서 넘어올 때 바뀌는 것</h2>
 <div class="tbl"><table class="stack">
@@ -1595,11 +1813,18 @@ X_back = X_mm * mm.data_range_ + mm.data_min_   # 공식으로도 같음</code><
 <tr><td>4부 스케일링</td><td><code>scale(x)</code> (n−1)</td><td><code>StandardScaler</code> (n), <code>MinMaxScaler</code>, <code>RobustScaler</code></td></tr>
 <tr><td>4부 범주</td><td><code>factor()</code>, <code>model.matrix(~ x)</code>, <code>table(a, b)</code></td><td><code>astype('category')</code>, <code>get_dummies</code>, <code>pd.crosstab</code></td></tr>
 <tr><td>4부 정규표현식</td><td><code>grepl</code>, <code>regmatches</code>, <code>str_extract</code></td><td><code>re.search</code>·<code>re.findall</code>, <code>str.contains</code>·<code>str.extract</code></td></tr>
+<tr><td>5부 구간</td><td><code>cut(x, breaks, right = TRUE)</code></td><td><code>pd.cut(x, bins, right=True)</code>, 분위수는 <code>pd.qcut</code></td></tr>
+<tr><td>5부 그룹 연산</td><td><code>aggregate</code>, <code>ave(x, g, FUN = mean)</code>, <code>dplyr::filter</code> + <code>group_by</code></td><td><code>groupby().agg</code>, <code>groupby().transform</code>, <code>groupby().filter</code></td></tr>
+<tr><td>5부 모양 바꾸기</td><td><code>tidyr::pivot_longer</code> / <code>pivot_wider</code>, <code>reshape2::melt</code></td><td><code>melt</code>·<code>stack</code> / <code>pivot</code>·<code>unstack</code></td></tr>
+<tr><td>5부 교차표</td><td><code>table(a, b)</code>, <code>prop.table(t, 1)</code>, <code>addmargins</code>, <code>xtabs</code></td><td><code>pd.crosstab(a, b, normalize='index', margins=True)</code>, <code>pivot_table</code></td></tr>
+<tr><td>5부 검정</td><td><code>chisq.test</code>, <code>fisher.test</code>, <code>t.test</code>, <code>aov</code>, <code>cor.test</code></td><td><code>stats.chi2_contingency</code>, <code>fisher_exact</code>, <code>ttest_ind</code>, <code>f_oneway</code>, <code>pearsonr</code></td></tr>
+<tr><td>5부 분포</td><td><code>dnorm pnorm qnorm rnorm</code></td><td><code>stats.norm.pdf cdf ppf rvs</code> (+ <code>sf</code> = 1 − cdf)</td></tr>
+<tr><td>5부 웹 표</td><td><code>rvest::read_html</code> + <code>html_table</code></td><td><code>requests</code> + <code>BeautifulSoup</code>, <code>pd.read_html</code></td></tr>
 </tbody></table></div>
 </div></section>
 
 <section class="band" id="cheat"><div class="wrap">
-<h2>명령어 모음 (1~4부)</h2>
+<h2>명령어 모음 (1~5부)</h2>
 <div class="tbl"><table class="stack">
 <thead><tr><th>분류</th><th>명령</th><th>한 줄 설명</th></tr></thead>
 <tbody>
@@ -1640,6 +1865,15 @@ X_back = X_mm * mm.data_range_ + mm.data_min_   # 공식으로도 같음</code><
 <tr><td>4부 스케일링</td><td><code>StandardScaler MinMaxScaler RobustScaler Normalizer PowerTransformer  fit transform inverse_transform</code></td><td>train에서 fit</td></tr>
 <tr><td>4부 범주</td><td><code>pd.cut pd.qcut astype('category') CategoricalDtype(ordered=) get_dummies(prefix=, dtype=int, drop_first=) crosstab</code></td><td>구간·범주·one-hot</td></tr>
 <tr><td>4부 문자열</td><td><code>str.split(expand=) str.extract str.startswith(na=False)  re.compile search findall finditer  "-".join</code></td><td>정규표현식</td></tr>
+<tr><td>5부 accessor·날짜</td><td><code>.cat.codes .dt.year .dt.day_name() .dt.tz_localize .dt.tz_convert  date_range(freq='ME'/'MS')</code></td><td>DatetimeIndex는 .dt 없이</td></tr>
+<tr><td>5부 분포 그림</td><td><code>plt.hist(bins=경계목록)  sns.kdeplot(cut=0, bw_adjust=)  sns.rugplot  sns.catplot(kind='bar', estimator=)</code></td><td>bins 목록은 경계</td></tr>
+<tr><td>5부 MultiIndex</td><td><code>set_index([…]) xs(key, level=, drop_level=) swaplevel reorder_levels droplevel sort_index stack unstack</code></td><td>안쪽 단계는 xs</td></tr>
+<tr><td>5부 그룹</td><td><code>groupby(level=) agg transform filter  rolling(window, min_periods).mean()</code></td><td>줄이기 / 유지 / 고르기</td></tr>
+<tr><td>5부 모양</td><td><code>melt(id_vars=, var_name=, value_name=)  pivot(index, columns, values)</code></td><td>Wide ↔ Long</td></tr>
+<tr><td>5부 요약 표</td><td><code>pd.crosstab(a, b, values=, aggfunc=, normalize=, margins=)  pivot_table(aggfunc=, fill_value=, margins=, observed=)  query</code></td><td>빈도 / 집계</td></tr>
+<tr><td>5부 검정</td><td><code>stats.chi2_contingency(ct, correction=)  contingency.expected_freq  fisher_exact  f_oneway  levene  kruskal  tukey_hsd</code></td><td>독립성 / 평균 비교</td></tr>
+<tr><td>5부 분포·추정</td><td><code>norm.fit pdf cdf sf ppf rvs  t.interval  sem  skew kurtosis variation  shapiro  pearsonr linregress</code></td><td>R의 d·p·q·r</td></tr>
+<tr><td>5부 수집·표시</td><td><code>requests.get BeautifulSoup find_all table.get('id')  pd.read_html  df.style.format().hide(axis='index')</code></td><td>표시만 바꾸기는 Styler</td></tr>
 </tbody></table></div>
 </div></section>
 
@@ -1768,9 +2002,36 @@ d = pd.DataFrame([[1, np.nan], [2, 3]]); d[2] = np.nan; d.dropna().shape, d.drop
 MinMaxScaler().fit([[0.], [1.], [2.]]).transform([[-1.]])
 pd.cut([18, 25, 26], [18, 25, 35])
 re.compile("에* 1033").search("에러 1033").group()</code></pre></div>
+<h3>5부 확인 문제</h3>
+<ol class="quiz" start="52">
+<li>BMI 경계 [0, 18.5, 24.9, 29.9, 100]에서 18.5와 24.9는 기본(<code>right=True</code>)일 때와 <code>right=False</code>일 때 각각 어느 구간인가요?</li>
+<li>그룹 a(1, 3)·b(2, 4, 6)인 5행에서 <code>groupby('g')['v']</code>의 <code>agg('mean')</code>, <code>transform('mean')</code>의 결과와, 평균이 3보다 큰 그룹만 남기는 filter의 결과 행은?</li>
+<li><code>pd.date_range('2026-01-10', periods=3, freq='ME')</code>와 <code>freq='MS'</code>의 결과는? DatetimeIndex에 <code>.dt.month</code>를 쓰면?</li>
+<li>교차표 [[10, 20], [30, 40]]의 기대도수는? 자유도는?</li>
+<li>카이제곱 p = 0.147이 나왔어요. "요일과 팁 비율은 관계가 없다"고 결론 내려도 되나요?</li>
+<li><code>id(1, 2), a(3, 4), b(5, 6)</code>인 2행 표를 <code>melt(id_vars='id')</code>하면 shape은? 열 이름은?</li>
+<li>같은 (index, columns) 조합이 두 번 있는 표에 <code>pivot</code>을 쓰면? 대신 무엇을 쓰나요?</li>
+<li><code>stats.norm.ppf(0.975)</code>와 <code>stats.norm.cdf(1.96)</code>의 값은? <code>ppf(6.0)</code>은?</li>
+<li>평균 표(pivot_table aggfunc='mean')의 NaN을 <code>fill_value=0</code>으로 채우면 안 되는 이유는?</li>
+<li>BeautifulSoup에서 <code>table('id')</code>가 []를 돌려준 이유와 고친 코드는?</li>
+</ol>
+<details><summary>52 · 53번 정답</summary><p>52. right=True: 18.5 → 저체중 (0, 18.5], 24.9 → 정상 (18.5, 24.9] / right=False: 18.5 → 정상 [18.5, 24.9), 24.9 → 과체중 [24.9, 29.9)<br>53. agg: a 2.0, b 4.0 (2행) / transform: [2, 2, 4, 4, 4] (5행 그대로) / filter: b 그룹 3행(인덱스 2, 3, 4)</p></details>
+<details><summary>54 · 55번 정답</summary><p>54. ME: 2026-01-31, 02-28, 03-31 / MS: 02-01, 03-01, 04-01 (1/10 이후 첫 월초부터). DatetimeIndex는 Series가 아니라서 <code>.dt</code>가 없어 AttributeError → <code>idx.month</code><br>55. 행 합 30·70, 열 합 40·60, N = 100 → [[12, 18], [28, 42]]. 자유도 (2−1)×(2−1) = 1</p></details>
+<details><summary>56 · 57번 정답</summary><p>56. 안 돼요. 귀무가설을 기각하지 못했을 뿐, 독립이 증명된 것이 아니에요. "관계가 있다고 할 근거가 부족하다"가 맞고, 표본 수·기대도수 5 미만 칸도 함께 봐야 해요<br>57. (4, 3), 열은 id·variable·value (variable에 a, b, value에 3~6)</p></details>
+<details><summary>58 · 59번 정답</summary><p>58. ValueError: Index contains duplicate entries, cannot reshape. 집계가 필요하니 <code>pivot_table(aggfunc=…)</code> 또는 <code>groupby().agg().unstack()</code><br>59. 1.96 / 0.975 (서로 역함수) / nan — ppf에는 0~1 확률을 넣어요</p></details>
+<details><summary>60 · 61번 정답</summary><p>60. NaN은 "거래 없음"이라 평균이 정의되지 않은 칸이에요. 0으로 채우면 평균 0원짜리 거래가 있는 것처럼 보이고, 이 표를 다시 평균 내면 값이 낮아져요. 0 채우기는 건수 표에만<br>61. Tag를 함수처럼 부르면 <code>find_all</code>이라서 &lt;id&gt; 태그를 찾아요. 속성은 <code>table.get('id')</code> 또는 <code>table['id']</code></p></details>
+<p class="note">직접 확인하는 코드 (5부):</p>
+<div class="code"><pre><code>bins = [0, 18.5, 24.9, 29.9, 100]; lab = ['저체중', '정상', '과체중', '비만']
+pd.cut([18.5, 24.9], bins, labels=lab), pd.cut([18.5, 24.9], bins, labels=lab, right=False)
+d = pd.DataFrame({'g': list('aabbb'), 'v': [1, 3, 2, 4, 6]}); g = d.groupby('g')['v']
+g.agg('mean'), g.transform('mean'), d.groupby('g').filter(lambda x: x['v'].mean() &gt; 3)
+pd.date_range('2026-01-10', periods=3, freq='ME'), pd.date_range('2026-01-10', periods=3, freq='MS')
+stats.contingency.expected_freq([[10, 20], [30, 40]])
+pd.DataFrame({'id': [1, 2], 'a': [3, 4], 'b': [5, 6]}).melt(id_vars='id')
+stats.norm.ppf(0.975), stats.norm.cdf(1.96), stats.norm.ppf(6.0)</code></pre></div>
 </div></section>
 
-<footer class="band"><div class="wrap"><p class="note">대전바이오융합 바이오메디컬 인공지능 과정 · Python 수업 학습노트 · 1부 2026-12-08 · 2부 2026-12-09 · 3부 2026-12-10 · 4부 2026-12-11 · NumPy 2.5, Matplotlib 3.11, SciPy 1.18, pandas 3.0, DuckDB 2.0, scikit-learn 1.9 기준으로 결과를 확인했어요. R 노트: <a href="https://jaesoon546.github.io/R/">jaesoon546.github.io/R</a></p></div></footer>
+<footer class="band"><div class="wrap"><p class="note">대전바이오융합 바이오메디컬 인공지능 과정 · Python 수업 학습노트 · 1부 2026-12-08 · 2부 2026-12-09 · 3부 2026-12-10 · 4부 2026-12-11 · 5부 2026-12-14 · NumPy 2.5, Matplotlib 3.11, SciPy 1.18, pandas 3.0, DuckDB 2.0, scikit-learn 1.9 기준으로 결과를 확인했어요. R 노트: <a href="https://jaesoon546.github.io/R/">jaesoon546.github.io/R</a></p></div></footer>
 
 <script>
 {
@@ -2079,6 +2340,55 @@ const fmt=(v,d=2)=>{const r=Math.abs(v)<0.5*Math.pow(10,-d)?0:v;return r.toFixed
   const B=[["인천", 22.1], ["대전", 19.34], ["서울", 18.54], ["부산", 14.38], ["대구", 10.44], ["울산", 7.64], ["광주", 7.56]];let h='';
   B.forEach(([k,p])=>{h+='<span>'+k+'</span><div><div class="bar" style="width:'+(p/22.1*100)+'%"></div></div><span class="v">'+p.toFixed(1)+'%</span>'});
   const box=document.getElementById('cuBars');box.innerHTML=h;box.setAttribute('role','img');box.setAttribute('aria-label','시도별 고객 구성비: 인천 22.1%부터 광주 7.6%까지');
+}
+
+/* ===== 5부: 카이제곱 계산기 (scipy chi2_contingency correction=False와 같은 식) ===== */
+{
+  const EX={
+    time:{r:['Lunch','Dinner'],c:['낮음(<12%)','보통(12~18%)','높음(18%+)'],o:[[6,38,24],[41,81,54]]},
+    sex:{r:['남성','여성'],c:['만족','불만족'],o:[[2,1],[1,1]]}
+  };
+  let cur='time',O=EX.time.o.map(r=>[...r]);
+  const lnG=z=>{const g=[676.5203681218851,-1259.1392167224028,771.3234287776531,-176.6150291621406,12.507343278686905,-0.13857109526572012,9.984369578019572e-6,1.5056327351493116e-7];
+    if(z<0.5)return Math.log(Math.PI/Math.sin(Math.PI*z))-lnG(1-z);z-=1;let a=0.9999999999998099;g.forEach((v,i)=>a+=v/(z+i+1));const t=z+7.5;return 0.5*Math.log(2*Math.PI)+(z+0.5)*Math.log(t)-t+Math.log(a)};
+  function gammq(a,x){ /* 정규화된 위쪽 불완전 감마 Q(a, x) */
+    if(x<=0)return 1;
+    if(x<a+1){let s=1/a,t=s,n=a;for(let i=0;i<500;i++){n++;t*=x/n;s+=t;if(Math.abs(t)<Math.abs(s)*1e-15)break}return 1-s*Math.exp(-x+a*Math.log(x)-lnG(a))}
+    let b=x+1-a,c=1e300,d=1/b,h=d;for(let i=1;i<500;i++){const an=-i*(i-a);b+=2;d=an*d+b;if(Math.abs(d)<1e-300)d=1e-300;c=b+an/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;const de=d*c;h*=de;if(Math.abs(de-1)<1e-15)break}
+    return Math.exp(-x+a*Math.log(x)-lnG(a))*h}
+  const fmt=(v,d)=>Number.isFinite(v)?v.toFixed(d):'–';
+  function build(){
+    const e=EX[cur];
+    document.getElementById('chiO').innerHTML='<thead><tr><th></th>'+e.c.map(c=>'<th>'+c+'</th>').join('')+'<th>합계</th></tr></thead><tbody>'+
+      e.r.map((r,i)=>'<tr><td class="key">'+r+'</td>'+e.c.map((c,j)=>'<td><input type="number" min="0" step="1" value="'+O[i][j]+'" data-i="'+i+'" data-j="'+j+'" aria-label="'+r+' '+c+' 관측도수"></td>').join('')+'<td id="chiR'+i+'"></td></tr>').join('')+
+      '<tr><td class="key">합계</td>'+e.c.map((c,j)=>'<td id="chiC'+j+'"></td>').join('')+'<td id="chiN"></td></tr></tbody>';
+    document.querySelectorAll('#chiO input').forEach(inp=>inp.addEventListener('input',()=>{const v=Math.max(0,Math.round(+inp.value||0));O[+inp.dataset.i][+inp.dataset.j]=v;calc()}));
+    document.querySelectorAll('#chiBtns .btn').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===cur));
+    calc();
+  }
+  function calc(){
+    const e=EX[cur],R=O.map(r=>r.reduce((a,b)=>a+b,0)),C=e.c.map((_,j)=>O.reduce((a,r)=>a+r[j],0)),N=R.reduce((a,b)=>a+b,0);
+    R.forEach((v,i)=>document.getElementById('chiR'+i).textContent=v);C.forEach((v,j)=>document.getElementById('chiC'+j).textContent=v);document.getElementById('chiN').textContent=N;
+    const E=O.map((r,i)=>r.map((_,j)=>N?R[i]*C[j]/N:NaN));
+    let x2=0,small=0,bad=false;
+    O.forEach((r,i)=>r.forEach((o,j)=>{const ex=E[i][j];if(!(ex>0)){bad=true;return}x2+=(o-ex)**2/ex;if(ex<5)small++}));
+    const df=(e.r.length-1)*(e.c.length-1);
+    document.getElementById('chiE').innerHTML='<thead><tr><th></th>'+e.c.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+
+      e.r.map((r,i)=>'<tr><td class="key">'+r+'</td>'+E[i].map((v,j)=>'<td class="'+(v<5?'miss':'')+'">'+fmt(v,2)+'</td>').join('')+'</tr>').join('')+'</tbody>';
+    const p=bad?NaN:gammq(df/2,x2/2);
+    document.getElementById('chiX').textContent=bad?'–':fmt(x2,3);
+    document.getElementById('chiD').textContent=df;
+    document.getElementById('chiP').textContent=bad?'–':(p<0.0001?p.toExponential(1):fmt(p,4));
+    document.getElementById('chiS').textContent=bad?'–':small+'칸';
+    let note;
+    if(bad)note='행이나 열의 합계가 0이면 기대도수를 계산할 수 없어요.';
+    else note=(p<0.05?'p < 0.05 → 독립이라는 귀무가설을 기각해요. 두 변수는 관련이 있다고 봐요.':'p ≥ 0.05 → 귀무가설을 기각하지 못해요. 관련이 있다고 할 근거가 부족해요.')+
+      (small?' 기대도수 5 미만 칸이 '+small+'개라 근사가 부정확할 수 있어요'+(df===1?' (2×2는 stats.fisher_exact).':' (범주를 합쳐 보세요).'):'')+
+      (df===1?' 2×2에서 scipy 기본값(Yates 보정)은 이 값보다 χ²가 작게 나와요.':'');
+    document.getElementById('chiNote').textContent=note;
+  }
+  document.querySelectorAll('#chiBtns .btn').forEach(b=>b.addEventListener('click',()=>{cur=b.dataset.k;O=EX[cur].o.map(r=>[...r]);build()}));
+  build();
 }
 
 /* copy buttons */
