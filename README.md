@@ -5,6 +5,7 @@
 ![SciPy](https://img.shields.io/badge/SciPy-8CAAE6?logo=scipy&logoColor=white)
 ![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?logo=python&logoColor=white)
 ![pandas](https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white)
+![statsmodels](https://img.shields.io/badge/statsmodels-4051B5?logo=python&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
 ![DuckDB](https://img.shields.io/badge/DuckDB-FFF000?logo=duckdb&logoColor=black)
 ![Google Colab](https://img.shields.io/badge/Google%20Colab-F9AB00?logo=googlecolab&logoColor=white)
@@ -25,7 +26,7 @@ R 수업을 마치고 NumPy부터 다시 시작했어요. 수업 진도에 맞�
 
 **[학습노트 열기 → jaesoon546.github.io/Python_MLDL](https://jaesoon546.github.io/Python_MLDL/)** (원본: [index.html](index.html))
 
-수업 코드를 개념 중심으로 다시 정리한 한 페이지 노트예요. [R 학습노트](https://jaesoon546.github.io/R/)와 같은 디자인과 색 규칙(빨강 = 행·앞 피연산자, 파랑 = 열·뒤 피연산자)을 써요. 값을 직접 바꿔 보는 그림(axis 집계, strides 계산기, 슬라이싱, 브로드캐스팅 판정, 극값·변곡점 탐색, 과적합 비교, loc·iloc 비교, pandas ↔ SQL 탐색, merge 방식 비교, 이상치 기준 비교, 카이제곱 계산기), R ↔ Python 대응표, 명령어 모음, 정답이 있는 확인 문제가 들어 있어요.
+수업 코드를 개념 중심으로 다시 정리한 한 페이지 노트예요. [R 학습노트](https://jaesoon546.github.io/R/)와 같은 디자인과 색 규칙(빨강 = 행·앞 피연산자, 파랑 = 열·뒤 피연산자)을 써요. 값을 직접 바꿔 보는 그림(axis 집계, strides 계산기, 슬라이싱, 브로드캐스팅 판정, 극값·변곡점 탐색, 과적합 비교, loc·iloc 비교, pandas ↔ SQL 탐색, merge 방식 비교, 이상치 기준 비교, 카이제곱 계산기)와 6부부터의 시계열 정리(정상성 판정표, 맥주 생산량 모델 비교, VAR·VECM 결과 해석), R ↔ Python 대응표, 명령어 모음, 정답이 있는 확인 문제가 들어 있어요.
 
 | 부 | 내용 |
 |---|---|
@@ -34,6 +35,9 @@ R 수업을 마치고 NumPy부터 다시 시작했어요. 수업 진도에 맞�
 | 3부 pandas + 과제 (12/10) | Series·DataFrame과 인덱스 정렬, **★ loc·iloc·at·iat**(이름 슬라이스는 끝 포함), 불리언·`query`·`isin`, pandas ↔ SQL(WHERE·ORDER BY·GROUP BY·PIVOT), `assign`·메서드 체이닝·이름 붙인 집계, 결측과 파생변수 재계산, `apply`·`np.select`·`pd.cut`·`rank`, `describe`·`value_counts`·상관계수 수식, Timestamp·Timedelta·Period·MultiIndex, pandasql·DuckDB, pandas 2.x ↔ 3.0 차이, **3-1차 프로젝트 심장질환 EDA 요약** |
 | 4부 데이터 정제와 전처리 (12/11) | 전처리 4단계(정제·구조화·특징 공학·최적화), **★ 데이터 누수와 fit/transform**(분할 후 train에서만 기준값), merge·concat·join, 중복·`map`/`apply`·`replace`/`mask`/`clip`, 결측(`dropna`·`fillna`·`bfill`/`ffill`·SimpleImputer·KNNImputer), **★ 이상치 기준**(z점수의 √(n−1) 한계·백분위수 절단·IQR), 스케일링(Standard·MinMax·Robust·Normalizer)과 역변환, log·sqrt·Yeo-Johnson, `cut`/`qcut`·category·`get_dummies`, 고객 데이터 EDA(crosstab·countplot·boxplot), 문자열·정규표현식 |
 | 5부 데이터 요약과 탐색 + 과제 (12/14) | accessor(`.cat`·`.dt`)·시간대, `cut`/`qcut` 경계(`right`)·히스토그램 bins·KDE, MultiIndex(`xs`·`swaplevel`·`droplevel`·`stack`), **groupby agg·transform·filter**, 이동평균(고주파 → 저주파), Wide↔Long(`melt`·`stack`/`unstack`), **★ 교차표·기대도수·카이제곱 검정**(Yates·Fisher), pivot·pivot_table·crosstab 비교와 에러, tips 정리 문제, scipy.stats(pdf·cdf·ppf·rvs, 신뢰구간, 상관, ANOVA, 회귀), 웹 표 수집(BeautifulSoup), **개인과제 311 민원 분석 요약** |
+| 6부 시계열 데이터 전처리 (12/15) | 시간 다루기(time·pytz·zoneinfo·`np.datetime64`), `date_range` freq 코드(`'ME'`·`'h'`·`'min'`, pandas 3.0 변경)·BDay, resample·ohlc·보간·ffill, shift·diff·rolling·EWM·볼린저 밴드, **★ 정상성 ADF vs KPSS**(귀무가설 반대, 추세 정상 vs 차분 정상), 주가 데이터(yfinance·FinanceDataReader·mplfinance)와 DB 저장, 분해(덧셈·곱셈)·Durbin-Watson, 맥주 생산량 SES·Holt |
+| 7부 시계열 모델 (12/16) | 우도·AIC/BIC/HQIC, ACF·PACF로 차수 후보, 외생변수 ARIMA(macrodata)·잔차 진단(Ljung-Box·Shapiro·H), RMSE·MAPE, **★ 맥주 생산량 Box-Jenkins**(SARIMA(2,1,1)(0,1,1)12 선택, 검증 RMSE 12.87), auto_arima 결과 진단, 푸리에 외생변수 SARIMAX(계절 차분과 충돌, K 선택), 볼린저 밴드 매매 신호 |
+| 8부 VAR와 공적분 & VECM (12/17) | VAR 연립방정식·시차 선택·그레인저 인과·예측과 손계산·역변환, Johansen 공적분 rank, **★ VECM**(β 장기균형·α 조정 속도, 독일 금리·인플레이션의 피셔 관계), 직교화 IRF·FEVD와 변수 순서, 가격 퍼즐, 시계열 모델 선택 흐름 |
 
 ## 폴더 구조
 
@@ -45,7 +49,14 @@ Python_MLDL/
 │   ├── Python_programing_2.py
 │   ├── Python_programing_3.py
 │   ├── Python_programing_4.py
-│   └── Python_programing_5.py
+│   ├── Python_programing_5.py
+│   ├── Python_programing_6.py      # 시계열 전처리
+│   ├── Python_programing_7.py      # ARIMA·SARIMA·SARIMAX
+│   ├── Python_programing_8.py      # VAR·VECM
+│   └── timeseries_extra/           # 수업 내용을 정리해 다시 만든 노트북
+│       ├── beer_sarima.ipynb       # 맥주 생산량 Box-Jenkins 전체 흐름
+│       ├── fourier_sarimax.py      # 푸리에 외생변수 K 선택 + 계절 AR
+│       └── var_stock.ipynb         # 주가 4종 VAR (정상성 → 공적분 → IRF·FEVD → 예측)
 └── assignment/                     # 과제
     ├── heart_disease/              # 3-1차 프로젝트: UCI Heart Disease (Cleveland)
     │   ├── README.md
@@ -66,6 +77,10 @@ Python_MLDL/
 | 12/10 | [Python_programing_3.py](python_begin/Python_programing_3.py) | pandas | Series(인덱스·dict·apply·슬라이스), 평균·분산 수식 문제, 범위 세 가지 방법, states DataFrame(loc·iloc·at·iat, density 문제), 정렬·`reindex`·`value_counts`, 인덱스 정렬 연산, `.str`, sales 문제 3(조건·파생변수·결측·등급), iris Bunch → DataFrame·pairplot·체이닝, student groupby 문제, 상관계수 수식, frame2 문제, 시계열, 도시 인구 증가율·`pd.cut`·막대그래프, MultiIndex, 성적 입력·등수, pandasql(tips), DuckDB(iris.csv) |
 | 12/11 | [Python_programing_4.py](python_begin/Python_programing_4.py) | 데이터 정제와 전처리 | merge(how·indicator)·concat(axis·join·sort)·join, 중복, `apply`/`map`/`np.ptp`, 문제 1 파생변수, `replace`, `clip`, 결측(`isnull`·`dropna`·`fillna`·`bfill`), SimpleImputer·KNNImputer, z점수·백분위수·IQR 이상치와 문제 2, iris z점수 역정규화, Robust, `preprocessing.scale`·log·sqrt·Yeo-Johnson, mglearn 스케일링 그림, 문제 3 Standard·MinMax 역정규화, `cut`/`qcut`·displot, category·catplot, `get_dummies`, cust_mast.csv 문제 4(시도 구성비·crosstab·countplot·boxplot), `.str`·정규표현식 |
 | 12/14 | [Python_programing_5.py](python_begin/Python_programing_5.py) | 데이터 요약과 탐색 | accessor·`date_range(freq='ME')`·`tz_localize`/`tz_convert`, 나이·소득·성적·BMI 구간화, hist·KDE(`cut=0`·rug), MultiIndex `xs`·`stack`·`swaplevel`, 학교·반 groupby(level)·catplot, 시계열 rolling·연도별 transform, groupby filter·agg·이름 붙인 집계, melt·stack/unstack, flights·planets 그래프, crosstab(normalize·margins·values), 성적 crosstab 문제, 성별·만족도 카이제곱(수식·Yates·Fisher), 도시 인구 pivot/pivot_table, sales-funnel pivot_table·heatmap·barplot, tips 카이제곱·정리 문제 1~6, iris scipy.stats, KBO 순위표 수집, 311 민원 문제 |
+| 12/15 | [Python_programing_6.py](python_begin/Python_programing_6.py) | 시계열 데이터 전처리 | time·datetime·pytz, Timestamp·Period·Timedelta, `date_range`·BDay, 시간별 데이터 resample·보간·ffill, ohlc, 월·요일별 groupby, shift·증감·rolling(center), 정상/비정상 시계열 만들기와 ADF·KPSS 함수, 차분 그래프, 주가(GS·AAPL·USD/KRW·SK하이닉스) MA·EMA·볼린저·캔들, MySQL 저장(접속 정보는 자리표시자), Durbin-Watson, AirPassengers 분해, z점수, 맥주 생산량 SES·Holt·MSE |
+| 12/16 | [Python_programing_7.py](python_begin/Python_programing_7.py) | 시계열 모델 | 우도, shift·차분·계절 사인 데이터, ACF/PACF, macrodata 성장률 + 외생변수 ARIMA·진단·예측 그림, 오차 지표·상관·정상성·ARIMA 차수·잔차 연습문제, 맥주 ADF·그리드 탐색·후보 비교·예측, auto_arima, 푸리에 exog SARIMAX, stock_px 볼린저 밴드 신호 |
+| 12/17 | [Python_programing_8.py](python_begin/Python_programing_8.py) | VAR·VECM | FRED CSV 다운로드(실패 시 macrodata 대체), 원시·로그·차분 ADF, VAR 시차·적합·그레인저·예측·역변환, interest_inflation 단위근, VECM 시차·Johansen rank·모델 자동 선택, β·α, 그레인저·IRF |
+| 12/16~17 | [timeseries_extra/](python_begin/timeseries_extra/) | 정리 노트북 | 수업 질문을 바탕으로 다시 만든 실행 완료 노트북: 맥주 SARIMA 전체 흐름(검정 → 탐색 → 진단 → 미래 24개월), 푸리에 K 비교, 주가 VAR 11단계 |
 
 ## 과제 assignment/
 
@@ -79,12 +94,13 @@ Python_MLDL/
 수업은 **Google Colab**에서 진행해요. 파일은 `# %%` 줄로 셀이 나뉘어 있어서 Colab에 셀 단위로 붙여 넣거나, VS Code·PyCharm에서 셀 단위로 실행할 수 있어요.
 
 ```bash
-pip install numpy matplotlib scipy pandas seaborn scikit-learn pandasql duckdb openpyxl requests beautifulsoup4
+pip install numpy matplotlib scipy pandas seaborn scikit-learn pandasql duckdb openpyxl requests beautifulsoup4 statsmodels pmdarima
 python python_begin/Python_programing_1.py
 python python_begin/Python_programing_2.py
 python python_begin/Python_programing_3.py
 python python_begin/Python_programing_4.py      # data/cust_mast.csv 필요
 python python_begin/Python_programing_5.py      # data/sales-funnel.xlsx, data/services.csv 필요
+# 6~8은 statsmodels·pmdarima·mplfinance·FinanceDataReader 등이 필요하고 Drive 데이터를 써요 (아래 표 참고)
 cd assignment/heart_disease && python heart_full_analysis.py && cd ../..
 python assignment/services_311/services_311_analysis.py data/services.csv
 ```
@@ -96,6 +112,7 @@ python assignment/services_311/services_311_analysis.py data/services.csv
 | 3 | `pandas`, `numpy`, `matplotlib`, `seaborn`, `scikit-learn`, `pandasql`, `duckdb` | `sns.load_dataset('tips')`는 인터넷 연결이 필요해요. 성적 입력 문제는 `input()` 대신 수업 때 입력한 값을 리스트로 넣었어요(원래 코드는 주석). DuckDB 파일 실습은 Drive 경로의 `iris.csv`가 있을 때만 실행되고, 다른 위치라면 `IRIS_CSV=경로` 환경변수로 지정해요. pandas 3.0에서 바뀐 부분(`describe(exclude='number')` 등)은 주석으로 설명했어요 |
 | 4 | `pandas`, `numpy`, `scikit-learn`, `scipy`, `seaborn`, (`mglearn`) | 문제 4는 수업 자료 `cust_mast.csv`를 실행 폴더의 `data/`에 두거나 `CUST_CSV=경로`로 지정해야 해요(수업 자료라 저장소에는 올리지 않았어요). `np.random.seed(0)`을 추가해서 결과가 재현돼요. 정규분포 데이터에 log·sqrt를 적용한 셀은 의도적으로 NaN과 RuntimeWarning이 나요(주석 참고). mglearn이 없으면 그 셀만 건너뛰어요 |
 | 5 | `pandas`, `numpy`, `matplotlib`, `seaborn`, `scipy`, `scikit-learn`, `openpyxl`, `requests`, `beautifulsoup4` | Drive 경로가 없으면 실행 폴더의 `data/`(또는 `DATA_DIR=경로`)에서 `sales-funnel.xlsx`·`services.csv`를 읽고 `jumsu.csv`를 저장해요(수업 자료라 저장소에는 올리지 않았어요). `sns.load_dataset`(flights·planets·tips)은 인터넷이 필요해요. KBO 순위표 수집은 네트워크가 막히면 건너뛰어요. 수업 노트북에서 지워진 `pie_data` 셀은 다시 추가했어요. 그림 창 없이(Agg) 실행할 때 그래프가 겹치지 않도록 `show()` 뒤에 그림을 닫아요 |
+| 6~8 | `statsmodels`, `pandas`, `numpy`, `matplotlib`, (`pmdarima`, `mplfinance`, `FinanceDataReader`, `yfinance`, `sqlalchemy`·`pymysql`) | Colab 노트북을 셀 그대로 옮긴 파일이에요(Colab 명령은 주석). Drive의 `austr.csv`·`AirPassengers.csv`·`stock_px.csv`와 인터넷(주가·FRED)이 필요하고, 6일차 DB 저장 셀은 접속 정보를 자리표시자로 바꿔서 그대로는 실행되지 않아요. 7일차 `auto_arima` 셀은 오래 걸려요. 세 파일은 문법 검사만 했고, 수업 노트북 실행 결과와 대표 셀들은 수업 중에 하나씩 확인했어요. `timeseries_extra/`의 노트북은 처음부터 끝까지 실행한 결과가 들어 있어요 |
 | 과제 | `pandas`, `numpy`, `matplotlib`, `scipy`, `duckdb` | 실행 폴더의 `data/processed.cleveland.data`를 쓰고, 없으면 UCI에서 내려받아요. 결과로 `heart_cleveland_clean.csv`를 저장해요. 311 과제는 `services.csv` 경로를 인자로 주고, `figures/`에 그래프 2개를 저장해요 |
 
-NumPy 2.5.3 · Matplotlib 3.11 · SciPy 1.18 · pandas 3.0.5 · DuckDB 2.0.1 · scikit-learn 1.9.1 · seaborn 0.13.2 / Python 3에서 모든 파일이 처음부터 끝까지 오류 없이 실행되는 것을 확인했어요.
+NumPy 2.5.3 · Matplotlib 3.11 · SciPy 1.18 · pandas 3.0.5 · DuckDB 2.0.1 · scikit-learn 1.9.1 · seaborn 0.13.2 / Python 3에서 1~5일차 파일과 과제, `timeseries_extra/`가 처음부터 끝까지 오류 없이 실행되는 것을 확인했어요(statsmodels 0.15).

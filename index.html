@@ -234,18 +234,21 @@ footer.band{padding-block:24px}
 </header>
 
 <nav class="scroll" aria-label="목차">
-<a href="#map">흐름</a><a href="#part1" class="nav-part">1부</a><a href="#why">왜 ndarray</a><a href="#attr">속성·dtype</a><a href="#create">만들기</a><a href="#random">난수</a><a href="#axis">axis</a><a href="#reshape">reshape·차원</a><a href="#index">인덱싱</a><a href="#method">함수 vs 메서드</a><a href="#ops">연산·행렬곱</a><a href="#bcast">브로드캐스팅</a><a href="#vector">벡터화·ufunc</a><a href="#part2" class="nav-part">2부</a><a href="#fancy">팬시·불리언</a><a href="#where">where</a><a href="#math">수학 함수</a><a href="#linalg">선형대수</a><a href="#extrema">★ 극값·변곡점</a><a href="#fit">최소제곱·과적합</a><a href="#stats">기술통계</a><a href="#mpl">Matplotlib</a><a href="#part3" class="nav-part">3부</a><a href="#series">Series·DataFrame</a><a href="#pdindex">★ loc·iloc</a><a href="#filter">행 고르기</a><a href="#sqlx">pandas ↔ SQL</a><a href="#derive">파생변수·집계</a><a href="#stats3">요약 통계</a><a href="#time">시계열</a><a href="#sqltools">DuckDB</a><a href="#heart">과제: 심장질환</a><a href="#part4" class="nav-part">4부</a><a href="#prep">★ 누수·fit/transform</a><a href="#combine">merge·concat</a><a href="#clean4">중복·replace</a><a href="#missing">결측</a><a href="#outlier">★ 이상치</a><a href="#scaling">스케일링</a><a href="#category4">범주화·one-hot</a><a href="#custeda">고객 데이터</a><a href="#regex4">정규표현식</a><a href="#part5" class="nav-part">5부</a><a href="#acc5">accessor·날짜</a><a href="#bin5">cut·KDE</a><a href="#multi5">MultiIndex</a><a href="#gtf5">agg·transform·filter</a><a href="#long5">melt·stack</a><a href="#chi5">★ 카이제곱</a><a href="#pivot5">pivot_table</a><a href="#scipy5">scipy.stats</a><a href="#scrape5">웹 표</a><a href="#nyc311">과제: 311</a><a href="#rpy">R ↔ Python</a><a href="#cheat">명령어</a><a href="#quiz">확인 문제</a>
+<a href="#map">흐름</a><a href="#part1" class="nav-part">1부</a><a href="#why">왜 ndarray</a><a href="#attr">속성·dtype</a><a href="#create">만들기</a><a href="#random">난수</a><a href="#axis">axis</a><a href="#reshape">reshape·차원</a><a href="#index">인덱싱</a><a href="#method">함수 vs 메서드</a><a href="#ops">연산·행렬곱</a><a href="#bcast">브로드캐스팅</a><a href="#vector">벡터화·ufunc</a><a href="#part2" class="nav-part">2부</a><a href="#fancy">팬시·불리언</a><a href="#where">where</a><a href="#math">수학 함수</a><a href="#linalg">선형대수</a><a href="#extrema">★ 극값·변곡점</a><a href="#fit">최소제곱·과적합</a><a href="#stats">기술통계</a><a href="#mpl">Matplotlib</a><a href="#part3" class="nav-part">3부</a><a href="#series">Series·DataFrame</a><a href="#pdindex">★ loc·iloc</a><a href="#filter">행 고르기</a><a href="#sqlx">pandas ↔ SQL</a><a href="#derive">파생변수·집계</a><a href="#stats3">요약 통계</a><a href="#time">시계열</a><a href="#sqltools">DuckDB</a><a href="#heart">과제: 심장질환</a><a href="#part4" class="nav-part">4부</a><a href="#prep">★ 누수·fit/transform</a><a href="#combine">merge·concat</a><a href="#clean4">중복·replace</a><a href="#missing">결측</a><a href="#outlier">★ 이상치</a><a href="#scaling">스케일링</a><a href="#category4">범주화·one-hot</a><a href="#custeda">고객 데이터</a><a href="#regex4">정규표현식</a><a href="#part5" class="nav-part">5부</a><a href="#acc5">accessor·날짜</a><a href="#bin5">cut·KDE</a><a href="#multi5">MultiIndex</a><a href="#gtf5">agg·transform·filter</a><a href="#long5">melt·stack</a><a href="#chi5">★ 카이제곱</a><a href="#pivot5">pivot_table</a><a href="#scipy5">scipy.stats</a><a href="#scrape5">웹 표</a><a href="#nyc311">과제: 311</a><a href="#part6" class="nav-part">6부</a><a href="#time6">시간 인덱스</a><a href="#resample6">resample</a><a href="#roll6">shift·rolling</a><a href="#stat6">★ 정상성</a><a href="#decomp6">분해·평활</a><a href="#part7" class="nav-part">7부</a><a href="#aic7">AIC·ACF</a><a href="#diag7">잔차 진단</a><a href="#box7">★ Box-Jenkins</a><a href="#part8" class="nav-part">8부</a><a href="#var8">VAR</a><a href="#vecm8">★ VECM</a><a href="#irf8">IRF·퍼즐</a><a href="#rpy">R ↔ Python</a><a href="#cheat">명령어</a><a href="#quiz">확인 문제</a>
 </nav>
 
 <section class="band" id="map"><div class="wrap">
 <h2>이 노트의 흐름: NumPy → 데이터 → 머신러닝 → 딥러닝</h2>
-<p>수업이 진행되면 부를 하나씩 추가해요. 지금은 1부(12/08)부터 5부(12/14)까지 있어요. R 노트에서 손으로 계산한 행렬·통계가 여기서는 배열 연산 한 줄로 바뀌어요.</p>
+<p>수업이 진행되면 부를 하나씩 추가해요. 지금은 1부(12/08)부터 8부(12/17)까지 있어요. 6부부터는 시계열(전처리 → ARIMA·SARIMA → VAR·VECM)이에요. R 노트에서 손으로 계산한 행렬·통계가 여기서는 배열 연산 한 줄로 바뀌어요.</p>
 <div class="road">
 <div class="part-card"><p class="part-no">1부 · 12/08</p><p class="part-title">NumPy ndarray 기초</p><p><a href="#why">왜 ndarray</a> · <a href="#attr">속성·dtype</a> · <a href="#create">만들기</a> · <a href="#random">난수</a> · <a href="#axis">axis</a> · <a href="#reshape">reshape</a> · <a href="#index">인덱싱</a> · <a href="#method">함수 vs 메서드</a> · <a href="#ops">행렬곱</a> · <a href="#bcast">브로드캐스팅</a> · <a href="#vector">벡터화</a></p></div>
 <div class="part-card"><p class="part-no">2부 · 12/09</p><p class="part-title">인덱싱·수학·선형대수 + Matplotlib</p><p><a href="#fancy">팬시·불리언</a> · <a href="#where">np.where</a> · <a href="#math">수학 함수</a> · <a href="#linalg">선형대수</a> · <b><a href="#extrema">★ 극값·변곡점</a></b> · <a href="#fit">최소제곱·과적합</a> · <a href="#stats">기술통계</a> · <a href="#mpl">Matplotlib</a></p></div>
 <div class="part-card"><p class="part-no">3부 · 12/10</p><p class="part-title">pandas + 과제(심장질환 EDA)</p><p><a href="#series">Series·DataFrame</a> · <b><a href="#pdindex">★ loc·iloc</a></b> · <a href="#filter">query·isin</a> · <a href="#sqlx">pandas ↔ SQL</a> · <a href="#derive">assign·groupby</a> · <a href="#stats3">describe·corr</a> · <a href="#time">시계열·MultiIndex</a> · <a href="#sqltools">pandasql·DuckDB</a> · <b><a href="#heart">과제</a></b></p></div>
 <div class="part-card"><p class="part-no">4부 · 12/11</p><p class="part-title">데이터 정제와 전처리</p><p><b><a href="#prep">★ 누수·fit/transform</a></b> · <a href="#combine">merge·concat·join</a> · <a href="#clean4">중복·apply·replace</a> · <a href="#missing">결측·Imputer</a> · <b><a href="#outlier">★ 이상치 기준</a></b> · <a href="#scaling">스케일링·역변환</a> · <a href="#category4">cut·category·one-hot</a> · <a href="#custeda">고객 EDA</a> · <a href="#regex4">정규표현식</a></p></div>
 <div class="part-card"><p class="part-no">5부 · 12/14</p><p class="part-title">데이터 요약과 탐색 + 과제(311 민원)</p><p><a href="#acc5">accessor·날짜</a> · <a href="#bin5">cut·qcut·KDE</a> · <a href="#multi5">MultiIndex</a> · <a href="#gtf5">agg·transform·filter</a> · <a href="#long5">melt·stack</a> · <b><a href="#chi5">★ 교차표·카이제곱</a></b> · <a href="#pivot5">pivot_table</a> · <a href="#scipy5">scipy.stats</a> · <a href="#scrape5">웹 표 수집</a> · <b><a href="#nyc311">과제</a></b></p></div>
+<div class="part-card"><p class="part-no">6부 · 12/15</p><p class="part-title">시계열 데이터 전처리</p><p><a href="#time6">시간 인덱스·freq</a> · <a href="#resample6">resample·보간</a> · <a href="#roll6">shift·rolling·볼린저</a> · <b><a href="#stat6">★ 정상성 ADF·KPSS</a></b> · <a href="#decomp6">분해·지수평활</a></p></div>
+<div class="part-card"><p class="part-no">7부 · 12/16</p><p class="part-title">시계열 모델: ARIMA·SARIMA·SARIMAX</p><p><a href="#aic7">우도·AIC·ACF/PACF</a> · <a href="#diag7">잔차 진단·평가</a> · <b><a href="#box7">★ 맥주 Box-Jenkins</a></b> · auto_arima · 푸리에 외생변수</p></div>
+<div class="part-card"><p class="part-no">8부 · 12/17</p><p class="part-title">VAR와 공적분 &amp; VECM</p><p><a href="#var8">VAR·그레인저·역변환</a> · <b><a href="#vecm8">★ Johansen·VECM</a></b> · <a href="#irf8">IRF·FEVD·가격 퍼즐</a></p></div>
 </div>
 <div class="tbl"><table class="stack">
 <thead><tr><th>오늘 나온 곳</th><th>개념</th><th>R 노트에서 / 앞으로 쓰이는 곳</th></tr></thead>
@@ -1772,6 +1775,212 @@ X_back = X_mm * mm.data_range_ + mm.data_min_   # 공식으로도 같음</code><
 </tbody></table></div>
 <p class="note">노트북 셀을 고친 뒤에는 <b>런타임 다시 시작 후 모두 실행</b>으로 확인해요. 이전 실행에서 메모리에 남은 함수(<code>_save_and_show</code>)나 import(<code>fm</code>) 때문에 지금은 되지만 처음부터 돌리면 NameError가 나는 경우를 이렇게 잡았어요. Colab에서 <code>sys.argv[1]</code>은 커널이 넘긴 <code>-f</code>라서 경로로 쓰면 안 돼요.</p>
 <div class="warnbox"><p><b>5부(12/14) 수업에서 만난 에러·경고</b></p><p><code>dt_tz_localize</code> 오타 · <code>.tolist().s_dt</code>(쉼표 자리에 마침표) · <code>type(date_range(…))</code>를 index로 · BMI 18.5가 저체중(<code>right=True</code>) · non-MultiIndex에 <code>groupby(level=0)</code> · <code>df['data1', 'data2']</code>(튜플 열 → KeyError, 대괄호 두 겹) · crosstab 열 인자 누락 · 점수를 열 범주로 넣은 crosstab(평균 대신 개수) · <code>'Reap'</code> 오타 · aggfunc <code>'len'</code> · dict aggfunc + margins · pivot 뒤 Status query · <code>ppf(6.0)</code> → nan · <code>table('id')</code> → [] · 파이 차트에 plotly식 인자 · heatmap 제목과 내용 불일치 · Styler 1.000000 표시(<code>format(precision=0)</code>) · <code>id</code>·<code>format</code>·<code>pivot_table</code> 이름 덮어쓰기</p></div>
+</div></section>
+
+<div class="band part-band" id="part6"><div class="wrap"><p class="part-no">6부 · 12/15</p><h2 class="part-h">시계열 데이터 전처리 (Time Series Preprocessing)</h2><p>지금까지의 표는 행 순서를 바꿔도 의미가 같았어요. 시계열은 <b>순서 자체가 정보</b>라서 섞으면 안 돼요. 오늘은 시간을 인덱스로 만들고(파싱 → 정렬 → 결측·중복 점검), 빈도를 바꾸고(resample), 과거와 비교하고(shift·diff·rolling), 모델에 넣기 전 조건인 <a href="#stat6">정상성</a>을 검정했어요. 마지막에 분해와 지수평활로 맥주 생산량을 예측했어요.</p></div></div>
+
+<section class="band" id="time6"><div class="wrap">
+<h2>시간 인덱스 만들기: 문자열 → Timestamp → DatetimeIndex</h2>
+<div class="tbl"><table class="stack">
+<thead><tr><th>도구</th><th>예</th><th>주의</th></tr></thead>
+<tbody>
+<tr><td><code>pd.to_datetime</code>, <code>read_csv(index_col=0, parse_dates=True)</code></td><td>날짜 열을 바로 인덱스로</td><td>안 하면 날짜가 문자열 <code>Unnamed: 0</code> 열로 남고 인덱스는 0, 1, 2…</td></tr>
+<tr><td><code>pd.date_range(start, periods, freq)</code></td><td><code>'D' 'h' 'min' 'MS' 'ME' 'QE' 'YE' 'B'</code></td><td>pandas 2.2부터 <code>'M' 'H' 'T'</code>는 경고, 3.0에서는 에러</td></tr>
+<tr><td><code>BDay</code>, <code>CustomBusinessDay(holidays=…)</code></td><td>영업일·휴일 제외</td><td>주가는 공휴일이 빠져 <code>freq=None</code></td></tr>
+<tr><td>시간대 <code>tz_localize</code> → <code>tz_convert</code></td><td><code>zoneinfo.ZoneInfo("Asia/Seoul")</code></td><td>pytz 객체를 <code>replace(tzinfo=…)</code>에 넣으면 LMT +08:28 같은 이상한 오프셋</td></tr>
+<tr><td><code>np.datetime64('now')</code>, <code>time.time()</code></td><td>현재 시각, 1970-01-01부터의 초</td><td><code>datetime64('now')</code>는 UTC</td></tr>
+<tr><td><code>.dt.day_of_week</code> / <code>Timestamp.weekday()</code></td><td>월=0 … 일=6</td><td>Timestamp에서는 메서드라 괄호, DatetimeIndex에서는 속성</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="resample6"><div class="wrap">
+<h2>빈도 바꾸기: resample(집계) · asfreq(고르기) · 보간</h2>
+<div class="tbl"><table class="stack">
+<thead><tr><th>상황</th><th>코드</th><th>결과·주의</th></tr></thead>
+<tbody>
+<tr><td>잘게 → 굵게 (다운샘플링)</td><td><code>s.resample('ME').mean()</code>, <code>.ohlc()</code></td><td><code>closed</code>·<code>label</code>로 구간 경계와 이름(왼쪽/오른쪽) 지정</td></tr>
+<tr><td>굵게 → 잘게 (업샘플링)</td><td><code>s.resample('h').asfreq()</code> 후 채우기</td><td>새 칸은 NaN</td></tr>
+<tr><td>채우기</td><td><code>ffill()</code> / <code>interpolate('linear' · 'nearest' · 'spline')</code></td><td>ffill은 과거 값만 써서 <b>미래 누수 없음</b>. spline은 구간 밖으로 튈 수 있음</td></tr>
+<tr><td>정해진 빈도로 맞추기</td><td><code>df.asfreq('MS')</code></td><td>인덱스가 날짜가 아니면(RangeIndex) 1행으로 무너짐 → 먼저 <code>set_index</code></td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="roll6"><div class="wrap">
+<h2>과거와 비교하기: shift · diff · rolling · ewm</h2>
+<div class="tbl"><table class="stack">
+<thead><tr><th>코드</th><th>뜻</th><th>쓰임</th></tr></thead>
+<tbody>
+<tr><td><code>s.shift(1)</code></td><td>한 칸 뒤로 밀기 (어제 값)</td><td>시차 변수, 신호를 다음 날 거래에 쓰기(미래 정보 차단)</td></tr>
+<tr><td><code>s.diff()</code>, <code>s.pct_change()</code>, <code>np.log(s).diff()</code></td><td>차이, 변화율, 로그 수익률</td><td>추세 제거 → 정상화</td></tr>
+<tr><td><code>s.rolling(20).mean()</code>, <code>center=True</code></td><td>이동평균 (앞 19개는 NaN)</td><td>MA5·20·60·120, 중심 이동평균은 분해용</td></tr>
+<tr><td><code>s.ewm(span=20, adjust=False).mean()</code></td><td>지수가중이동평균 (최근에 큰 가중치)</td><td>EMA20</td></tr>
+<tr><td>볼린저 밴드</td><td>MA20 ± 2 × 20일 표준편차</td><td>밴드 폭 = 변동성. MSFT 2003~2011에서 밴드 밖은 10.5% → "95% 구간"이 아니라 상대적 위치로 해석</td></tr>
+</tbody></table></div>
+<p class="note">반복문으로 신호를 만들 때 날짜 인덱스 Series에 <code>prices[i]</code>를 쓰면 pandas 2.x는 경고, 3.0은 <code>KeyError</code>예요. 위치는 <code>.iloc[i]</code>, 더 좋게는 <code>np.select([조건…], [값…], default=0)</code>로 한 번에 만들어요.</p>
+</div></section>
+
+<section class="band key-band" id="stat6"><div class="wrap">
+<p class="key-tag">★ 6부 핵심</p>
+<h2>정상성: ADF와 KPSS는 귀무가설이 반대예요</h2>
+<p>대부분의 시계열 모델(AR·MA·ARMA·VAR)은 평균·분산·자기상관이 시간에 따라 변하지 않는 <b>정상 시계열</b>을 가정해요. 추세나 계절이 있으면 차분·로그로 정상으로 만든 뒤 넣어요.</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>검정</th><th>귀무가설 H0</th><th>p &lt; 0.05이면</th><th>주의</th></tr></thead>
+<tbody>
+<tr><td>ADF <code>adfuller(s, autolag='AIC')</code></td><td>단위근이 있다 = <b>비정상</b></td><td>정상</td><td><code>regression='c'</code>(상수) vs <code>'ct'</code>(상수+추세)</td></tr>
+<tr><td>KPSS <code>kpss(s, regression='c', nlags='auto')</code></td><td><b>정상</b>이다</td><td>비정상</td><td>p값이 0.01~0.1로 잘림 → InterpolationWarning</td></tr>
+</tbody></table></div>
+<div class="tbl"><table class="stack">
+<thead><tr><th>ADF</th><th>KPSS</th><th>판단</th></tr></thead>
+<tbody>
+<tr><td>정상</td><td>정상</td><td>정상</td></tr>
+<tr><td>비정상</td><td>비정상</td><td>차분 필요 (차분 정상)</td></tr>
+<tr><td>정상(<code>'ct'</code>)</td><td>비정상(<code>'c'</code>)</td><td>추세 정상: 추세를 빼면 정상 (차분보다 추세 제거)</td></tr>
+</tbody></table></div>
+<p class="note">맥주 생산량(train): 원래 p=0.565, log 0.339, 1차 차분 ≈0, 계절 차분(12)만 0.418, 1차+계절 차분 ≈0 → <b>d=1, D=1</b>. 과하게 차분하면 lag 1 ACF가 −0.5 근처, MA 계수가 −1 근처로 나와요.</p>
+</div></section>
+
+<section class="band" id="decomp6"><div class="wrap">
+<h2>분해와 지수평활: 추세 + 계절 + 잔차</h2>
+<div class="tbl"><table class="stack">
+<thead><tr><th>도구</th><th>내용</th></tr></thead>
+<tbody>
+<tr><td><code>seasonal_decompose(s, model='additive' | 'multiplicative', period=12)</code></td><td>계절 진폭이 수준과 함께 커지면(AirPassengers, 맥주) 곱셈형 또는 log 후 덧셈형. <code>'addictive'</code> 오타는 ValueError</td></tr>
+<tr><td><code>durbin_watson(resid)</code></td><td>2 근처면 잔차 자기상관 없음, 0 근처 양의 자기상관. <b>잔차</b>에 쓰는 지표</td></tr>
+<tr><td><code>SimpleExpSmoothing(y, initialization_method='estimated')</code></td><td>수준만 (statsmodels 0.15부터 초기화 방법 지정 필요)</td></tr>
+<tr><td><code>Holt(y).fit(smoothing_level, smoothing_trend)</code></td><td>수준 + 추세 (<code>smoothing_slope</code>는 이름이 바뀜)</td></tr>
+<tr><td><code>ExponentialSmoothing(trend, seasonal, seasonal_periods=12)</code></td><td>Holt-Winters: + 계절</td></tr>
+</tbody></table></div>
+<p class="note">주가 데이터는 <code>FinanceDataReader</code>·<code>yfinance</code>로 받고 <code>mplfinance</code>로 캔들 차트를 그렸어요(한국식 빨강 상승·파랑 하락). DB 저장은 SQLAlchemy <code>to_sql</code>을 쓰되, 비밀번호는 코드에 쓰지 말고 <code>getpass</code>나 Colab 보안 비밀로 받아요. 특수문자가 있으면 <code>URL.create</code>나 <code>quote_plus</code>로 감싸요.</p>
+<div class="warnbox"><p><b>6부(12/15) 수업에서 만난 에러·경고</b></p><p><code>freq='M' 'H' 't'</code>(pandas 3.0 에러) · <code>resample('month')</code> · 문자열 열에 <code>.dt</code> · <code>set_index</code> 재실행 KeyError · RangeIndex에 <code>asfreq</code> · <code>'addictive'</code> · <code>plt.plot[…]</code>(대괄호) · <code>set_major_locater</code> · <code>'&lt;' not supported between 'method'</code>(weekday 괄호) · KPSS InterpolationWarning · <code>candlestick2_ochl</code> 인자 순서(전부 빨간 봉) · seaborn 흰 테두리로 거래량 막대가 안 보임 · <code>import … as SimpleExpSmoothing</code>(모듈을 호출) · SES <code>initialization_method</code> 누락 · DB 비밀번호를 코드에 직접 입력</p></div>
+</div></section>
+
+<div class="band part-band" id="part7"><div class="wrap"><p class="part-no">7부 · 12/16</p><h2 class="part-h">시계열 모델: ARIMA · SARIMA · SARIMAX</h2><p>6부에서 정상으로 만든 데이터에 모델을 맞춰요. 모델을 고르는 기준(우도 → AIC·BIC), 차수를 정하는 단서(ACF·PACF), 맞춘 뒤 확인할 것(잔차 진단)을 배우고, 맥주 생산량으로 <a href="#box7">Box-Jenkins 순서</a>를 처음부터 끝까지 밟았어요.</p></div></div>
+
+<section class="band" id="aic7"><div class="wrap">
+<h2>우도와 정보기준: 잘 맞추되 계수는 적게</h2>
+<div class="code"><pre><code>AIC  = −2 ln L + 2k
+BIC  = −2 ln L + k ln n
+HQIC = −2 ln L + 2k ln(ln n)
+L: 최대우도(데이터가 이 모델에서 나왔을 가능성)   k: 추정한 계수 수(σ² 포함)   n: 관측 수(차분 후)</code></pre></div>
+<p>작을수록 좋아요. BIC는 n이 커질수록 벌점이 커서 더 간결한 모델을 골라요. <b>같은 데이터·같은 변환·같은 n</b>일 때만 비교할 수 있어요(log 모델과 원래 단위 모델의 AIC는 비교 불가).</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>ACF</th><th>PACF</th><th>후보</th></tr></thead>
+<tbody>
+<tr><td>천천히 감소</td><td>p 이후 끊김</td><td>AR(p)</td></tr>
+<tr><td>q 이후 끊김</td><td>천천히 감소</td><td>MA(q)</td></tr>
+<tr><td>둘 다 천천히 감소</td><td></td><td>ARMA → AIC로 탐색</td></tr>
+<tr><td>lag 12·24·36에서 큼</td><td></td><td>계절 차분(D=1) 또는 계절 항</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="diag7"><div class="wrap">
+<h2>잔차 진단과 예측 평가</h2>
+<div class="tbl"><table class="stack">
+<thead><tr><th>확인</th><th>도구</th><th>좋은 결과</th></tr></thead>
+<tbody>
+<tr><td>잔차 자기상관</td><td><code>acorr_ljungbox(resid, lags=[12])</code>, <code>plot_acf(resid)</code></td><td>p &gt; 0.05 (남은 패턴 없음)</td></tr>
+<tr><td>정규성</td><td><code>shapiro</code>, Jarque-Bera, Q-Q 그림</td><td>p &gt; 0.05</td></tr>
+<tr><td>등분산</td><td>summary의 Heteroskedasticity(H)</td><td>H ≈ 1</td></tr>
+<tr><td>한 번에 보기</td><td><code>res.plot_diagnostics()</code></td><td>잔차 시계열·히스토그램·Q-Q·ACF</td></tr>
+<tr><td>예측</td><td><code>fc = res.get_forecast(h, exog=X_test)</code>, <code>fc.predicted_mean</code>, <code>fc.conf_int()</code></td><td>신뢰구간 포함률이 95% 근처</td></tr>
+<tr><td>오차</td><td>MAE · RMSE(큰 오차에 민감) · MAPE(0 근처 값에서 폭발) · R²(음수 가능)</td><td>기준 모델(랜덤워크·계절 naive)과 비교</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band key-band" id="box7"><div class="wrap">
+<p class="key-tag">★ 7부 핵심</p>
+<h2>맥주 생산량 Box-Jenkins: 검정 → 후보 → 탐색 → 진단 → 예측</h2>
+<p>호주 월별 맥주 생산량(1956-01 ~ 1995-08, 476개월)을 log 변환하고 앞 333개월로 학습, 뒤 143개월로 검증했어요.</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>모델</th><th>AIC</th><th>검증 RMSE</th><th>MAPE</th><th>비고</th></tr></thead>
+<tbody>
+<tr><td>ARIMA(1,1,1)</td><td></td><td>21.59</td><td>11.18%</td><td>계절성 무시</td></tr>
+<tr><td>SARIMA(0,1,1)(0,1,1)12 (airline)</td><td>−777.61</td><td>17.17</td><td></td><td>수렴 경고</td></tr>
+<tr><td>SARIMA(1,1,1)(0,1,1)12</td><td></td><td>15.09</td><td></td><td></td></tr>
+<tr><td><b>SARIMA(2,1,1)(0,1,1)12</b></td><td><b>−784.36</b></td><td><b>12.87</b></td><td><b>6.94%</b></td><td>선택, 95% 구간 포함률 96.5%</td></tr>
+<tr><td>SARIMA(1,1,1)(1,1,1)12</td><td></td><td>18.84</td><td></td><td></td></tr>
+</tbody></table></div>
+<p>선택 모델도 Ljung-Box lag 12 p=0.0003으로 잔차 자기상관이 남았고, 1992년 이후 하락 추세를 따라가지 못해 5~9% 과대예측했어요. 진단은 "통과/실패"로 끝내지 말고 <b>어디서 틀리는지</b>까지 봐요.</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>주제</th><th>정리</th></tr></thead>
+<tbody>
+<tr><td><code>auto_arima</code></td><td>SARIMAX(5,1,4)(1,0,1,12), AIC 3471.97 → D=0인데 계절 AR이 0.994(사실상 단위근), 유의하지 않은 계수, AR·MA 상쇄, H=2.96. log·검증 분할 없이 원 단위로 돌려서 AIC도 비교 불가. 자동 결과도 진단 필수</td></tr>
+<tr><td>푸리에 외생변수</td><td><code>sin(2πkt/12)</code>, <code>cos(2πkt/12)</code>를 exog로. 미래 값을 계산으로 정확히 알 수 있어 외생변수로 적합</td></tr>
+<tr><td>푸리에 + 계절 차분</td><td>12개월 차분하면 sin·cos가 <b>전부 0</b> → 계수 10¹⁴, AIC 12156 (식별 불가). 계절성은 한 방법으로만</td></tr>
+<tr><td>K 선택</td><td>학습 AIC로: K=1→5에서 RMSE 14.07→9.80 (24개월 검증). K=6이면 sin_6이 항상 0. 계절 AR(1) 추가 시 AIC 3367</td></tr>
+<tr><td>월 더미 + 푸리에</td><td>함께 넣으면 랭크 부족(15열인데 랭크 12), t 기준을 학습·예측에서 다르게 잡으면 한 달 위상 어긋남</td></tr>
+</tbody></table></div>
+<div class="warnbox"><p><b>7부(12/16) 수업에서 만난 에러·경고</b></p><p>f-string 따옴표 위치(<code>f"AIC" {…}</code>) · <code>shapiro_test.:.4f</code> · <code>order=((0,0,0),"ct"),</code> 튜플 · KeyError <code>'predicted'</code>(열 이름은 forecast) · exog NaN → MissingDataError · <code>axvline</code>에 DataFrame · SARIMAX 인자 사이 쉼표 누락 · <code>sm_res,get_forecast</code>(점 대신 쉼표) · <code>make_exog</code>의 <code>l</code>/<code>k</code>, <code>t</code>/<code>t_all</code> · <code>prices[i]</code>(날짜 인덱스) · statsmodels 0.15 FutureWarning</p></div>
+</div></section>
+
+<div class="band part-band" id="part8"><div class="wrap"><p class="part-no">8부 · 12/17</p><h2 class="part-h">VAR와 공적분 &amp; VECM</h2><p>지금까지는 변수 하나를 예측했어요(외생변수는 미래 값을 안다고 가정). 변수들이 <b>서로 영향을 주고받으면</b> 모두를 내생변수로 두는 VAR를 써요. 수준값끼리 장기적으로 묶여 있으면(공적분) <a href="#vecm8">VECM</a>으로 장기균형까지 모델에 넣어요.</p></div></div>
+
+<section class="band" id="var8"><div class="wrap">
+<h2>VAR: 변수마다 식 하나, 모두가 서로의 과거로 설명돼요</h2>
+<div class="code"><pre><code>y1,t = c1 + Σ φ11,i·y1,t−i + Σ φ12,i·y2,t−i + ε1,t
+y2,t = c2 + Σ φ21,i·y1,t−i + Σ φ22,i·y2,t−i + ε2,t      (i = 1 … p)
+변수 k개, 시차 p → 식마다 계수 k·p개 (+상수)   확장: VARX(외생) · VARMA(MA) · VARMAX</code></pre></div>
+<div class="tbl"><table class="stack">
+<thead><tr><th>단계</th><th>코드</th><th>수업 결과 (macrodata 대체: log 실질소비·log CPI, 분기)</th></tr></thead>
+<tbody>
+<tr><td>정상성</td><td><code>adfuller</code>: 원시 → 로그 → 1차 차분</td><td>0.998/0.990 → 0.460/0.698 → 0.00002/0.027 (둘 다 I(1))</td></tr>
+<tr><td>스케일</td><td><code>np.log</code> <b>한 번만</b></td><td>불러올 때와 검정 때 두 번 씌우면 log(log)가 돼 해석 불가</td></tr>
+<tr><td>시차</td><td><code>VAR(df_diff).select_order(maxlags=6)</code></td><td>AIC·HQIC·FPE 3, BIC 2 → p=3 (0이 나오면 최소 1)</td></tr>
+<tr><td>적합·진단</td><td><code>fit(p)</code>, <code>is_stable()</code>, <code>test_whiteness()</code></td><td>안정 · 백색성 p=0.59 · 잔차 상관 0.04</td></tr>
+<tr><td>그레인저</td><td><code>test_causality('결과', ['원인'], kind='f')</code></td><td>물가→소비 p=0.0001, 소비→물가 p=0.001 → <b>양방향 피드백</b></td></tr>
+<tr><td>예측</td><td><code>fitted.forecast(df_diff.values[-p:], steps=6)</code></td><td>마지막 p개 관측을 직접 넣음, 결과는 <b>차분값</b></td></tr>
+<tr><td>역변환</td><td><code>np.exp(log_last + fc.cumsum())</code></td><td>9256.0 → 9295.0 (첫 분기, +0.42%)</td></tr>
+</tbody></table></div>
+<p class="note">첫 예측은 손으로 계산할 수 있어요: 상수 + Σ(계수 × 마지막 3분기 값). med_cpi 식은 0.005976 + 0.001129 − 0.002434 − 0.000503 − 0.000478 + 0.000212 + 0.000300 = 0.004202로 <code>forecast</code>와 같아요. 2기부터는 예측값을 다시 시차에 넣는 재귀 계산이라 점점 평균으로 수렴해요. ARIMA는 d를 모델 안에서 처리해 차분을 자동으로 되돌리지만, VAR는 밖에서 차분했으니 직접 되돌려요(log는 둘 다 직접).</p>
+</div></section>
+
+<section class="band key-band" id="vecm8"><div class="wrap">
+<p class="key-tag">★ 8부 핵심</p>
+<h2>공적분이 있으면 VECM: 단기 변화 + 장기균형 복원</h2>
+<div class="tbl"><table class="stack">
+<thead><tr><th>Johansen rank r</th><th>뜻</th><th>모델</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>장기 관계 없음</td><td>차분 VAR (시차 k_ar_diff)</td></tr>
+<tr><td>0 &lt; r &lt; k</td><td>장기균형 r개</td><td><b>VECM</b> (수준값 그대로 입력)</td></tr>
+<tr><td>k</td><td>모든 변수가 사실상 정상</td><td>수준 VAR (시차 k_ar_diff + 1)</td></tr>
+</tbody></table></div>
+<div class="code"><pre><code>Δy_t = α (β′y_{t−1} + c0) + Γ1 Δy_{t−1} + … + ε_t
+β: 공적분 벡터(장기균형)   α: 조정 속도(균형에서 벗어난 만큼 되돌아가는 정도)</code></pre></div>
+<p>독일 금리(R)·인플레이션(Dp), 1972Q2~1998Q4 (<code>interest_inflation</code>):</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>단계</th><th>결과</th></tr></thead>
+<tbody>
+<tr><td>단위근</td><td>Dp 수준 0.441 / 차분 0.000, R 0.327 / 0.0001 → 둘 다 I(1) (Dp는 KPSS 0.076으로 경계)</td></tr>
+<tr><td><code>select_order(df, maxlags=10, deterministic='ci')</code></td><td>네 기준 모두 k_ar_diff=3 (= 수준 VAR 4). 계절 더미를 넣으면 BIC는 0 → 시차가 분기 계절성을 흡수</td></tr>
+<tr><td><code>select_coint_rank(det_order=0, method='trace')</code></td><td>17.17 &gt; 15.49, 3.03 &lt; 3.84 → <b>r=1</b> (maxeig는 14.14 vs 14.26으로 0, 경계)</td></tr>
+<tr><td>β, c0</td><td>Dp − 0.273·R + 0.0122 = 0 → ×4 하면 <b>연 인플레이션 ≈ 1.09·R − 4.9%</b> (피셔 가설: 실질금리 일정)</td></tr>
+<tr><td>α</td><td>Dp −0.639 (p=0.001), R +0.423 (p=0.015) → 두 변수가 함께 격차를 메움, 한 분기에 약 75% 해소</td></tr>
+<tr><td>그레인저</td><td>R → Dp p=0.005, Dp → R p=0.223 → 금리가 선행 (자유도 4 = k_ar_diff + 1)</td></tr>
+<tr><td>IRF</td><td>Dp→Dp 4분기 톱니(계절성), 반응이 0으로 사라지지 않음(수준값 → 영구 효과)</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="irf8"><div class="wrap">
+<h2>해석 도구 세 가지와 가격 퍼즐</h2>
+<div class="tbl"><table class="stack">
+<thead><tr><th></th><th>질문</th><th>변수 순서 영향</th><th>한계</th></tr></thead>
+<tbody>
+<tr><td>그레인저 인과</td><td>X의 과거가 Y 예측에 도움이 되나?</td><td>없음</td><td>예측력일 뿐 경제적 인과 아님, 크기·지속성은 모름</td></tr>
+<tr><td>직교화 IRF</td><td>X에 1σ 충격 → Y가 언제·얼마나·얼마 동안 반응?</td><td><b>있음</b> (촐레스키: 앞 변수가 당기 공통 충격을 가져감)</td><td>순서를 바꾸면 결과가 바뀔 수 있음</td></tr>
+<tr><td>FEVD</td><td>Y의 h기 예측오차 중 X 충격 비율</td><td><b>있음</b></td><td>비율(%)이라 전체 오차 크기 변화와 같이 봐야 함</td></tr>
+</tbody></table></div>
+<p>순서 효과: 주가 VAR(MSFT 10일 FEVD)에서 SPX를 뒤에 두면 SPX 설명 비율 0.2%, 맨 앞에 두면 50.6%. 잔차 상관이 클수록(주가) 순서가 중요하고, 작으면(금리·인플레이션 −0.06) 거의 같아요.</p>
+<p class="note"><b>가격 퍼즐:</b> 금리 충격 뒤 인플레이션이 오르는 IRF가 나왔어요(24분기까지, 순서·계절 더미를 바꿔도 같음). R이 정책금리가 아니라 <b>기대 인플레이션을 담은 장기 국채금리</b>이고, 직교화 충격이 통화정책 충격이 아니며, 원자재 가격·산출이 빠졌고, 공적분이 같은 방향 움직임을 강제하기 때문이에요. 긴축 효과를 보려면 정책금리·산출·원자재 가격을 넣고 이론에 근거한 식별(구조 VAR)이 필요해요.</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>데이터</th><th>모델 선택 흐름</th></tr></thead>
+<tbody>
+<tr><td>예측할 변수가 여러 개, 서로 영향</td><td>VAR / VECM</td></tr>
+<tr><td>외생변수가 있고 미래 값을 앎</td><td>SARIMAX (경제지표, 푸리에 항)</td></tr>
+<tr><td>계절성</td><td>SARIMA, Holt-Winters</td></tr>
+<tr><td>추세만</td><td>ARIMA, Holt</td></tr>
+<tr><td>추세·계절 없음</td><td>AR · MA · ARMA, SES</td></tr>
+</tbody></table></div>
+<div class="warnbox"><p><b>8부(12/17) 수업에서 만난 에러·경고</b></p><p>FRED ID <code>CUSROOOOSAM</code>(숫자 0 대신 알파벳 O) · except 블록이 주석뿐이라 df_raw 미생성 · 대체 데이터 열 이름과 실제 내용 불일치(med_cpi = 실질소비) · 월/분기 빈도 혼재 · log 두 번 · <code>get_adf_pbalue</code> 오타 · <code>df_diff[]</code> · <code>"\m"</code>·<code>"\med … nphys"</code>(\n 위치) · <code>"오약"</code> · <code>gc_r_to_r</code>(실제는 Dp→R)</p></div>
 </div></section>
 
 <section class="band" id="rpy"><div class="wrap">
