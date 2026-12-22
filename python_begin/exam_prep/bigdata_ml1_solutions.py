@@ -1,6 +1,6 @@
 # 빅데이터분석기사 형식 대비 문제 풀이 — 머신러닝 1일차(12/22, scikit-learn 구조) 기반
 # 학습노트 #bigq 문제의 정답 코드. scikit-learn 내장 데이터를 써서 인터넷 없이 실행돼요.
-# 실행하면 작업형 2유형 결과 파일 result.csv가 실행 폴더에 저장돼요.
+# 실행하면 작업형 2유형 결과 파일 result.csv(분류)와 result_reg.csv(회귀)가 실행 폴더에 저장돼요.
 
 import numpy as np, pandas as pd
 from sklearn.datasets import load_wine, load_diabetes, load_breast_cancer
@@ -56,3 +56,21 @@ ols = smf.ols('target ~ bmi + bp + s5', data=dia).fit()
 print('3-2 coef', ols.params.round(3).to_dict()); print('3-2 R2', round(ols.rsquared, 3), 'p bp', round(ols.pvalues['bp'], 4))
 newx = pd.DataFrame({'bmi': [30], 'bp': [100], 's5': [5.0]})
 print('3-2 pred', round(float(ols.predict(newx).iloc[0]), 2))
+
+# ---------- 작업형2 ② 회귀 (평가지표 RMSE) ----------
+from sklearn.linear_model import LinearRegression, LassoCV
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.metrics import mean_squared_error
+idx = np.random.default_rng(1).permutation(len(dia))
+train = dia.iloc[idx[:350]].reset_index(drop=True)
+test = dia.iloc[idx[350:]].drop(columns='target').reset_index(drop=True)
+X = train.drop(columns='target'); y = train['target']
+X_tr, X_val, y_tr, y_val = train_test_split(X, y, test_size=0.2, random_state=42)
+models = {'linear': make_pipeline(StandardScaler(), LinearRegression()),
+          'lasso': make_pipeline(StandardScaler(), LassoCV(cv=5, random_state=42)),
+          'rf': RandomForestRegressor(n_estimators=300, random_state=42)}
+for n, m in models.items():
+    m.fit(X_tr, y_tr); print('2-reg', n, round(mean_squared_error(y_val, m.predict(X_val)) ** 0.5, 2))
+best = models['lasso'].fit(X, y)
+pd.DataFrame({'pred': best.predict(test)}).to_csv('result_reg.csv', index=False)
+print('2-reg', pd.read_csv('result_reg.csv').shape)
