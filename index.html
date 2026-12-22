@@ -222,6 +222,7 @@ nav.js .toc-s{display:none}nav.js .toc-s.on{display:flex}
 .track20 i{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;translate:-50% -50%;background:var(--bg);border:2px solid var(--mute)}.track20 i.va{background:var(--t);border-color:var(--t);width:15px;height:15px}
 @media(max-width:700px){.flow{flex-direction:column;align-items:flex-start;gap:26px}.flow span+span::before{content:"↓";left:14px;top:-14px}.trk{grid-template-columns:minmax(0,1fr)}.toc-s,nav.js .toc-s.on{display:none}html{scroll-padding-top:64px}}
 .dv-grid{display:grid;grid-template-columns:max-content repeat(7,minmax(0,56px));justify-content:start;gap:5px;margin:0 0 1.2em;align-items:center;text-align:center;font-size:14px}.dv-grid b{text-align:left;white-space:nowrap;padding-right:8px}.dv-grid button{min-height:44px;font:600 17px Literata,serif;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--mute);cursor:pointer}.dv-grid button[aria-pressed=true]{background:var(--t);border-color:var(--t);color:var(--bg)}.dv-grid button:focus-visible{outline:3px solid var(--col);outline-offset:2px}.dv-grid span{color:var(--mute)}.dv-grid .df{color:var(--t);font-weight:600}
+.opt{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:2px 24px}.opt li{display:grid;grid-template-columns:1.6em minmax(0,1fr)}.opt span{color:var(--mute)}ol.quiz>li{margin-bottom:18px}
 @media print{nav.toc,.copy{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -2571,63 +2572,105 @@ stats.norm.ppf(0.975), stats.norm.cdf(1.96), stats.norm.ppf(6.0)</code></pre></d
 <details><summary>81 · 82번 정답</summary><p>81. 둘 다 0(안 산 상품)인 자리가 대부분이라 해밍은 누구와 비교해도 가깝게 나와요. 자카드는 그 자리를 빼고 세요.<br>82. 1.0. 상관은 평균 수준을 무시하고 모양만 봐요. 유클리드 거리는 0이 아니라 10√n이에요.</p></details>
 </div></section>
 
-<div class="band part-band" id="exam"><div class="wrap"><p class="part-no">시험 대비</p><h2 class="part-h">빅데이터분석기사 형식 문제</h2><p>9부 내용을 중심으로 만든 연습 문제예요. 기출문제가 아니에요. 먼저 풀고 정답을 펼쳐 보세요.</p></div></div>
+<div class="band part-band" id="exam"><div class="wrap"><p class="part-no">시험 대비</p><h2 class="part-h">빅데이터분석기사 형식 문제</h2><p>9부 내용을 중심으로 직접 만든 연습 문제예요. <b>기출문제가 아니에요.</b> 필기형 20문항과 실기 작업형 1·2·3유형이 있어요. 먼저 풀고 정답을 펼쳐 보세요.</p></div></div>
 
 <section class="band" id="bigq"><div class="wrap">
-<h2>시험 구성과 필기형 문제</h2>
-<p>필기는 4지선다, 실기는 Python으로 푸는 작업형이에요. 실기는 작업형 1유형(전처리·요약) 10점 × 3, 2유형(예측 모델 → 결과 파일 제출) 40점 × 1, 3유형(통계 검정) 15점 × 2 구성이에요. 시행처 공고(dataq.or.kr)에서 최신 기준을 꼭 확인하세요. 실기 데이터는 원래 CSV로 주어지지만, 여기서는 누구나 바로 돌릴 수 있게 scikit-learn 내장 데이터를 썼어요. 전체 풀이 코드: <a href="https://github.com/Jaesoon546/python_mldl/blob/main/python_begin/exam_prep/bigdata_ml1_solutions.py">exam_prep/bigdata_ml1_solutions.py</a></p>
+<h2>시험 구성</h2>
+<div class="tbl"><table class="stack">
+<thead><tr><th></th><th>필기</th><th>실기</th></tr></thead>
+<tbody>
+<tr><td>방식</td><td>4과목 80문항, 4지선다, 120분</td><td>Python 또는 R로 작업형, 180분</td></tr>
+<tr><td>합격</td><td>과목마다 40점 이상 <b>그리고</b> 평균 60점 이상</td><td>100점 만점에 60점 이상</td></tr>
+<tr><td>배점</td><td>과목당 20문항</td><td>1유형 10점 × 3 · 2유형 40점 × 1 · 3유형 15점 × 2 (소문항으로 나뉨)</td></tr>
+</tbody></table></div>
+<div class="warnbox"><p><b>2027년 시험부터 출제기준이 바뀌어요</b></p><p>지금까지의 기준은 2026년 12월 31일까지예요. 14회(2027년 상반기)부터 새 기준이 적용되니, 교재를 고르기 전에 <a href="https://www.dataq.or.kr">데이터자격검정(dataq.or.kr)</a>에서 새 출제기준과 일정을 확인하세요. 유형별 문항 수와 배점도 회차마다 달라질 수 있어요.</p></div>
+<p>아래 문제의 전체 풀이 코드: <a href="https://github.com/Jaesoon546/python_mldl/blob/main/python_begin/exam_prep/bigdata_ml1_solutions.py">exam_prep/bigdata_ml1_solutions.py</a></p>
 
-<h3>필기형 (4지선다) 17문항</h3>
+<h3>필기형 · 개념 14문항</h3>
 <ol class="quiz">
-<li>다음 중 비지도학습에 해당하는 것은? ① 로지스틱 회귀 ② 릿지 회귀 ③ K-평균 군집 ④ 랜덤 포레스트 분류</li>
-<li>scikit-learn의 <code>LogisticRegression</code>에 대한 설명으로 옳은 것은? ① 연속형 목표변수를 예측한다 ② 이진·다중 분류에 쓴다 ③ 규제를 적용할 수 없다 ④ <code>C</code>가 클수록 규제가 강하다</li>
-<li>일부 회귀계수를 정확히 0으로 만들어 변수 선택 효과가 있는 규제는? ① L1(Lasso) ② L2(Ridge) ③ 드롭아웃 ④ 조기 종료</li>
-<li>데이터 누수(data leakage)가 생기는 경우는? ① train으로 스케일러를 fit하고 test에 transform ② 전체 데이터로 스케일러를 fit한 뒤 분할 ③ 분할 후 교차검증 ④ 파이프라인 안에서 스케일링</li>
-<li><code>make_pipeline</code>에 대한 설명으로 틀린 것은? ① 마지막 단계는 모델(추정기)이다 ② 중간 단계는 transform을 가져야 한다 ③ 교차검증에서 fold마다 전처리를 다시 fit한다 ④ 중간 단계 순서는 결과에 영향을 주지 않는다</li>
-<li>하이퍼파라미터 후보가 매우 많을 때 정해진 횟수만큼 무작위로 조합을 시험하는 방법은? ① GridSearchCV ② RandomizedSearchCV ③ cross_val_score ④ train_test_split</li>
-<li>PCA에 대한 설명으로 틀린 것은? ① 분산이 가장 큰 방향을 첫 주성분으로 잡는다 ② 주성분끼리는 서로 직교한다 ③ 변수 단위가 달라도 스케일링이 필요 없다 ④ 차원 축소와 다중공선성 완화에 쓴다</li>
-<li>k-겹 교차검증의 주된 목적은? ① 학습 속도 향상 ② 한 번의 분할 운에 덜 의존하는 일반화 성능 추정 ③ 결측치 대체 ④ 클래스 불균형 해소</li>
-<li>과대적합(overfitting)의 징후로 가장 적절한 것은? ① 학습·검증 오차가 모두 크다 ② 학습 오차는 작고 검증 오차는 크다 ③ 학습 오차가 검증 오차보다 크다 ④ 학습·검증 오차가 모두 작다</li>
-<li>수백만 건 데이터를 조금씩 나눠 학습하는 선형 분류기로 적절한 것은? ① SGDClassifier ② KNeighborsClassifier ③ SVC(kernel='rbf') ④ GaussianProcessClassifier</li>
-<li>회귀 모델의 테스트 R²가 음수로 나왔다. 옳은 해석은? ① 계산 오류다 ② 평균으로만 예측하는 것보다 나쁘다 ③ 음의 상관관계다 ④ 완벽하게 예측했다</li>
-<li>특성 2개에 <code>PolynomialFeatures(degree=2)</code>를 기본 옵션으로 적용하면 열은 몇 개인가? ① 4 ② 5 ③ 6 ④ 8</li>
-<li>Ridge에서 <code>alpha</code>를 매우 크게 하면? ① 과대적합이 심해진다 ② 계수가 0에 가까워져 과소적합이 된다 ③ 일부 계수만 정확히 0이 된다 ④ LinearRegression과 같아진다</li>
-<li><code>make_pipeline(StandardScaler(), Ridge())</code>를 GridSearchCV로 튜닝할 때 파라미터 이름은? ① <code>alpha</code> ② <code>ridge_alpha</code> ③ <code>ridge__alpha</code> ④ <code>Ridge.alpha</code></li>
-<li>두 독립변수의 상관계수가 0.95일 때 생기기 쉬운 문제는? ① 회귀계수의 분산이 커지고 부호가 불안정해진다 ② 잔차가 항상 정규분포를 벗어난다 ③ R²가 음수가 된다 ④ 종속변수가 범주형이 된다</li>
-<li>두 점 (1, 2)와 (4, 6)의 맨해튼 거리는? ① 5 ② 7 ③ 12 ④ 25</li>
-<li>이상치가 많은 연속형 변수에 가장 적절한 스케일러는? ① MinMaxScaler ② MaxAbsScaler ③ RobustScaler ④ Normalizer</li>
+<li>다음 중 비지도학습에 해당하는 것은?<ol class="opt"><li><span>①</span> 로지스틱 회귀</li><li><span>②</span> 릿지 회귀</li><li><span>③</span> K-평균 군집</li><li><span>④</span> 랜덤 포레스트 분류</li></ol></li>
+<li>일부 회귀계수를 정확히 0으로 만들어 변수 선택 효과를 내는 방법은?<ol class="opt"><li><span>①</span> 릿지(L2) 규제</li><li><span>②</span> 조기 종료</li><li><span>③</span> 드롭아웃</li><li><span>④</span> 라쏘(L1) 규제</li></ol></li>
+<li>데이터 누수(data leakage)가 생기는 경우는?<ol class="opt"><li><span>①</span> 전체 데이터로 스케일러를 fit한 뒤 학습·테스트로 나눈다</li><li><span>②</span> 학습 데이터로 fit한 스케일러로 테스트를 transform한다</li><li><span>③</span> 교차검증의 각 fold 안에서 스케일러를 새로 fit한다</li><li><span>④</span> 테스트 데이터로 최종 성능을 한 번만 잰다</li></ol></li>
+<li>k-겹 교차검증의 주된 목적은?<ol class="opt"><li><span>①</span> 학습 시간을 줄이기 위해</li><li><span>②</span> 결측값을 채우기 위해</li><li><span>③</span> 클래스 불균형을 해소하기 위해</li><li><span>④</span> 특정 분할에 덜 좌우되는 일반화 성능을 추정하기 위해</li></ol></li>
+<li>과대적합의 징후로 가장 적절한 것은?<ol class="opt"><li><span>①</span> 학습 오차와 검증 오차가 모두 크다</li><li><span>②</span> 학습 오차는 작고 검증 오차는 크다</li><li><span>③</span> 학습 오차가 검증 오차보다 크다</li><li><span>④</span> 학습 오차와 검증 오차가 모두 작다</li></ol></li>
+<li>주성분 분석(PCA)에 대한 설명으로 <b>틀린</b> 것은?<ol class="opt"><li><span>①</span> 분산을 기준으로 하므로 변수의 단위가 달라도 표준화 없이 쓰면 된다</li><li><span>②</span> 분산이 가장 큰 방향을 제1주성분으로 잡는다</li><li><span>③</span> 주성분끼리는 서로 직교한다</li><li><span>④</span> 다중공선성을 줄이는 데 쓸 수 있다</li></ol></li>
+<li>회귀 모델의 테스트 R²가 −0.3이다. 옳은 해석은?<ol class="opt"><li><span>①</span> R²는 음수가 될 수 없으므로 계산 오류다</li><li><span>②</span> 독립변수와 종속변수가 음의 상관관계다</li><li><span>③</span> 종속변수의 평균으로만 예측하는 것보다 나쁘다</li><li><span>④</span> 변동의 30%를 설명한다</li></ol></li>
+<li>릿지 회귀에서 규제 세기(alpha)를 아주 크게 하면?<ol class="opt"><li><span>①</span> 과대적합이 심해진다</li><li><span>②</span> 계수가 0에 가까워지고 과소적합이 된다</li><li><span>③</span> 일부 계수만 정확히 0이 되고 나머지는 유지된다</li><li><span>④</span> 규제가 없는 선형 회귀와 같아진다</li></ol></li>
+<li>독립변수 X1과 X2의 상관계수가 0.95이다. 다중회귀에서 생기기 쉬운 문제는?<ol class="opt"><li><span>①</span> 종속변수를 로그 변환해야 한다</li><li><span>②</span> 학습 데이터의 R²가 음수가 된다</li><li><span>③</span> 잔차의 합이 0이 되지 않는다</li><li><span>④</span> 회귀계수의 분산이 커져 값과 부호가 불안정해진다</li></ol></li>
+<li>두 점 (1, 2)와 (4, 6)의 맨해튼 거리는?<ol class="opt"><li><span>①</span> 5</li><li><span>②</span> 12</li><li><span>③</span> 7</li><li><span>④</span> 25</li></ol></li>
+<li>극단적인 이상값이 섞인 연속형 변수의 스케일을 맞출 때 가장 적절한 방법은?<ol class="opt"><li><span>①</span> 중앙값과 IQR을 쓰는 Robust 스케일링</li><li><span>②</span> 최솟값과 최댓값을 쓰는 MinMax 스케일링</li><li><span>③</span> 절댓값의 최대로 나누는 MaxAbs 스케일링</li><li><span>④</span> 행마다 길이를 1로 만드는 정규화</li></ol></li>
+<li>TP 40, FP 10, FN 20, TN 30일 때 재현율(recall)은?<ol class="opt"><li><span>①</span> 0.80</li><li><span>②</span> 0.67</li><li><span>③</span> 0.70</li><li><span>④</span> 0.75</li></ol></li>
+<li>벡터 (3, 4)와 (6, 8)의 유클리드 거리는 5이다. 코사인 유사도는?<ol class="opt"><li><span>①</span> 0</li><li><span>②</span> 0.5</li><li><span>③</span> 0.96</li><li><span>④</span> 1</li></ol></li>
+<li>로지스틱 회귀에서 변수 X의 계수가 0.7이다. X가 1 증가할 때의 해석은? (e<sup>0.7</sup> ≈ 2.01)<ol class="opt"><li><span>①</span> 성공 확률이 0.7 증가한다</li><li><span>②</span> 성공 확률이 약 2배가 된다</li><li><span>③</span> 오즈가 약 2배가 된다</li><li><span>④</span> 오즈가 0.7배가 된다</li></ol></li>
 </ol>
-<details><summary>필기형 정답과 해설</summary><p>1 ③ — 정답(y) 없이 비슷한 것끼리 묶어요. 나머지는 지도학습.<br>2 ② — 이름은 회귀지만 분류 모델. C는 규제의 역수라 클수록 규제가 약해요.<br>3 ① — L1은 |β|에 벌점을 줘 일부 계수를 0으로. L2는 0에 가깝게만 줄여요.<br>4 ② — test 정보가 스케일러 기준값(평균·표준편차)에 섞여요.<br>5 ④ — 예: PCA를 스케일링 앞에 두면 단위 큰 변수가 주성분을 지배해 결과가 달라져요.<br>6 ② — Grid는 모든 조합, Randomized는 n_iter개만.<br>7 ③ — 분산 기준이라 단위가 큰 변수가 주성분을 지배해요. 먼저 표준화해요.<br>8 ②<br>9 ② — 학습 데이터만 외운 상태. 규제·교차검증·데이터 추가로 완화해요.<br>10 ① — 확률적 경사하강법, <code>partial_fit</code>으로 나눠 학습 가능. KNN·RBF SVM·가우시안 프로세스는 대용량에서 느려요.<br>11 ② — R² = 1 − 잔차제곱합/전체제곱합이라 평균 예측이 0이에요. 새 데이터에서는 음수도 나와요.<br>12 ③ — [1, a, b, a², ab, b²]. <code>include_bias=False</code>면 5개.<br>13 ② — 0에 가까워지지만 정확히 0은 아니에요. ③은 Lasso 설명.<br>14 ③ — 단계이름(소문자) + 밑줄 두 개 + 파라미터.<br>15 ① — 다중공선성. VIF 10 이상이면 의심하고, 변수 제거·PCA·Ridge로 완화해요.<br>16 ② — |4 − 1| + |6 − 2| = 7. ①은 유클리드 거리.<br>17 ③ — 중앙값과 IQR을 써서 극단값의 영향을 덜 받아요. ④는 행마다 길이를 맞추는 변환이에요.</p></details>
+<details><summary>개념 14문항 정답과 해설</summary>
+<div class="tbl"><table class="stack"><thead><tr><th>번호</th><th>정답</th><th>해설</th></tr></thead><tbody><tr><td>1</td><td>③</td><td>정답(y) 없이 비슷한 것끼리 묶어요. 나머지 셋은 y가 필요한 지도학습.</td></tr><tr><td>2</td><td>④</td><td>L1은 |β|에 벌점을 줘 0을 만들어요. L2는 0에 가깝게 줄일 뿐이고, 조기 종료·드롭아웃은 신경망의 과대적합 방지법이에요.</td></tr><tr><td>3</td><td>①</td><td>테스트의 평균·표준편차가 학습에 섞여요. ②③④는 모두 올바른 방법.</td></tr><tr><td>4</td><td>④</td><td>모델을 k번 학습하므로 시간은 오히려 늘어요.</td></tr><tr><td>5</td><td>②</td><td>①은 과소적합, ④는 잘 맞은 상태.</td></tr><tr><td>6</td><td>①</td><td>분산 기준이라서 오히려 단위가 큰 변수가 주성분을 지배해요. 먼저 표준화해요.</td></tr><tr><td>7</td><td>③</td><td>R² = 1 − 잔차제곱합/전체제곱합. 평균 예측이 0이고, 새 데이터에서는 음수도 나와요. ①은 절편이 있는 회귀의 <b>학습</b> 데이터에서만 맞는 말이에요.</td></tr><tr><td>8</td><td>②</td><td>③은 라쏘에 가까운 설명, ④는 alpha = 0일 때.</td></tr><tr><td>9</td><td>④</td><td>다중공선성이에요. VIF 10 이상이면 의심하고, 변수 제거·PCA·릿지로 완화해요.</td></tr><tr><td>10</td><td>③</td><td>|4 − 1| + |6 − 2| = 7. ①은 유클리드 거리 √(9 + 16).</td></tr><tr><td>11</td><td>①</td><td>②③은 이상값이 기준값 자체를 바꿔요. ④는 열이 아니라 행을 기준으로 하는 변환.</td></tr><tr><td>12</td><td>②</td><td>TP/(TP + FN) = 40/60. ①은 정밀도 40/50, ③은 정확도 70/100, ④는 특이도 30/40이에요. 네 지표를 모두 계산해 보세요.</td></tr><tr><td>13</td><td>④</td><td>방향이 같으면 크기와 상관없이 1. 내적 50 ÷ (5 × 10) = 1.</td></tr><tr><td>14</td><td>③</td><td>오즈비 = e<sup>계수</sup>. 오즈 p/(1 − p)가 2배인 것이지 확률이 2배인 것은 아니에요. ②와 구분하세요.</td></tr></tbody></table></div></details>
 
-<h3>실기 작업형 1유형 (전처리·요약, 각 10점)</h3>
-<div class="code"><pre><code>from sklearn.datasets import load_wine, load_diabetes, load_breast_cancer
-wine = load_wine(as_frame=True).frame        # 178행, 13개 특성 + target(0·1·2)</code></pre></div>
+<h3>필기형 · scikit-learn 6문항</h3>
+<p class="note">필기시험보다는 수업 평가와 실기에 대비한 문제예요.</p>
+<ol class="quiz" start="15">
+<li>scikit-learn의 <code>LogisticRegression</code>에 대한 설명으로 옳은 것은?<ol class="opt"><li><span>①</span> 이진 분류와 다중 분류에 모두 쓸 수 있다</li><li><span>②</span> 연속형 종속변수를 예측하는 회귀 모델이다</li><li><span>③</span> 규제를 적용할 수 없다</li><li><span>④</span> <code>C</code>가 클수록 규제가 강해진다</li></ol></li>
+<li><code>make_pipeline</code>에 대한 설명으로 <b>틀린</b> 것은?<ol class="opt"><li><span>①</span> 예측 모델은 마지막 단계에 둔다</li><li><span>②</span> 중간 단계는 <code>transform</code>을 가져야 한다</li><li><span>③</span> 교차검증을 하면 fold마다 전처리도 다시 fit한다</li><li><span>④</span> 전처리 단계의 순서를 바꿔도 결과는 항상 같다</li></ol></li>
+<li><code>make_pipeline(StandardScaler(), Ridge())</code>를 GridSearchCV로 튜닝할 때 alpha의 이름은?<ol class="opt"><li><span>①</span> <code>ridge_alpha</code></li><li><span>②</span> <code>ridge__alpha</code></li><li><span>③</span> <code>Ridge.alpha</code></li><li><span>④</span> <code>alpha</code></li></ol></li>
+<li>특성이 2개인 데이터에 <code>PolynomialFeatures(degree=2)</code>를 기본 옵션으로 적용하면 열은 몇 개인가?<ol class="opt"><li><span>①</span> 4</li><li><span>②</span> 5</li><li><span>③</span> 6</li><li><span>④</span> 8</li></ol></li>
+<li>하이퍼파라미터 조합이 매우 많을 때, 정해진 횟수만큼만 무작위로 뽑아 시험하는 것은?<ol class="opt"><li><span>①</span> <code>RandomizedSearchCV</code></li><li><span>②</span> <code>GridSearchCV</code></li><li><span>③</span> <code>cross_val_score</code></li><li><span>④</span> <code>train_test_split</code></li></ol></li>
+<li>수백만 건을 조금씩 나눠 학습(<code>partial_fit</code>)할 수 있는 선형 분류기는?<ol class="opt"><li><span>①</span> <code>KNeighborsClassifier</code></li><li><span>②</span> <code>SGDClassifier</code></li><li><span>③</span> <code>SVC(kernel='rbf')</code></li><li><span>④</span> <code>GaussianProcessClassifier</code></li></ol></li>
+</ol>
+<details><summary>scikit-learn 6문항 정답과 해설</summary>
+<div class="tbl"><table class="stack"><thead><tr><th>번호</th><th>정답</th><th>해설</th></tr></thead><tbody><tr><td>15</td><td>①</td><td>기본값으로 L2 규제가 걸려 있어요. C는 규제의 역수라 클수록 <b>약해요</b>.</td></tr><tr><td>16</td><td>④</td><td>PCA를 스케일링 앞에 두는 것과 뒤에 두는 것은 결과가 달라요.</td></tr><tr><td>17</td><td>②</td><td>단계이름(소문자) + 밑줄 <b>두 개</b> + 파라미터.</td></tr><tr><td>18</td><td>③</td><td>[1, a, b, a², ab, b²]. <code>include_bias=False</code>면 5개.</td></tr><tr><td>19</td><td>①</td><td>GridSearchCV는 모든 조합을 시험해요. 횟수는 <code>n_iter</code>로 정해요.</td></tr><tr><td>20</td><td>②</td><td>나머지는 대용량에서 느리고 선형 분류기도 아니에요.</td></tr></tbody></table></div></details>
+
+<h3>실기 작업형 1유형 (전처리·요약)</h3>
+<p>실제 시험은 3문제예요. 여기서는 자주 나오는 형태 5개를 넣었어요. 실제 시험은 CSV를 읽지만, 바로 돌려 볼 수 있게 데이터를 코드로 만들었어요. 먼저 아래 준비 코드를 실행하세요.</p>
+<div class="code" data-run><pre><code>import numpy as np, pandas as pd
+from sklearn.datasets import load_wine, load_diabetes, load_breast_cancer
+wine = load_wine(as_frame=True).frame        # 178행, 13개 특성 + target(0·1·2)
+
+# 4번용: hue에 결측을 넣은 데이터
+wine_na = wine[["target", "hue"]].copy()
+wine_na.loc[wine_na.index % 7 == 3, "hue"] = np.nan          # 25개 결측
+
+# 5번용: 하루 매출 데이터 (date는 문자열)
+days = pd.date_range("2025-01-01", "2025-12-31")
+sales = pd.DataFrame({"date": days.strftime("%Y-%m-%d"),
+                      "sales": np.random.default_rng(42).integers(100, 1000, len(days))})</code></pre></div>
 <ol class="quiz">
-<li><code>alcohol</code>을 내림차순으로 정렬했을 때 상위 10개 값을 10번째로 큰 값으로 바꾼 뒤, <code>alcohol</code>이 13 이상인 행의 <code>malic_acid</code> 평균을 소수 셋째 자리까지 반올림하시오.</li>
-<li><code>magnesium</code>에서 Q1 − 1.5·IQR 미만 또는 Q3 + 1.5·IQR 초과인 이상치의 개수를 구하시오.</li>
-<li><code>target</code>(품종)별 <code>flavanoids</code> 평균이 가장 큰 품종과 가장 작은 품종의 평균 차이를 소수 둘째 자리까지 반올림하시오.</li>
+<li><b>값 바꾸기 + 조건.</b> <code>wine</code>의 <code>alcohol</code> 상위 10개 값을 10번째로 큰 값으로 바꾸시오. 그 뒤 <code>proline</code>이 중앙값 <b>이상</b>인 행의 <code>alcohol</code> 평균을 소수 둘째 자리까지 반올림하시오.</li>
+<li><b>이상값.</b> <code>wine</code>의 <code>magnesium</code>에서 Q1 − 1.5·IQR 미만이거나 Q3 + 1.5·IQR을 초과하는 값의 개수를 구하시오.</li>
+<li><b>그룹 집계.</b> <code>wine</code>의 <code>target</code>(품종)별 <code>flavanoids</code> 평균 중 최댓값과 최솟값의 차이를 소수 둘째 자리까지 반올림하시오.</li>
+<li><b>결측 대체.</b> <code>wine_na</code>의 <code>hue</code> 결측을 <b>같은 품종의 중앙값</b>으로 채운 뒤, <code>hue</code> 전체 평균을 소수 셋째 자리까지 반올림하시오.</li>
+<li><b>날짜.</b> <code>sales</code>에서 주말(토·일) 매출을 월별로 합했을 때 가장 큰 합계를 정수로 구하시오.</li>
 </ol>
 <details><summary>작업형 1유형 풀이</summary>
-<div class="code"><pre><code># 1) 2.451   (10번째 값 14.22)
+<div class="code" data-run><pre><code># 1) 13.39
 df = wine.copy()
-s = df['alcohol'].sort_values(ascending=False)
-df.loc[s.index[:10], 'alcohol'] = s.iloc[9]          # 같은 값이 여러 개여도 인덱스로 정확히 10개
-print(round(df.loc[df['alcohol'] >= 13, 'malic_acid'].mean(), 3))
+s = df["alcohol"].sort_values(ascending=False)
+df.loc[s.index[:10], "alcohol"] = s.iloc[9]                  # 10번째 값 14.22로 바꿈
+print(round(df.loc[df["proline"] &gt;= df["proline"].median(), "alcohol"].mean(), 2))
 
 # 2) 4   (Q1 88, Q3 107, IQR 19 → 경계 59.5, 135.5)
-q1, q3 = wine['magnesium'].quantile([0.25, 0.75]); iqr = q3 - q1
-print(((wine['magnesium'] &lt; q1 - 1.5*iqr) | (wine['magnesium'] &gt; q3 + 1.5*iqr)).sum())
+q1, q3 = wine["magnesium"].quantile([0.25, 0.75]); iqr = q3 - q1
+print(((wine["magnesium"] &lt; q1 - 1.5*iqr) | (wine["magnesium"] &gt; q3 + 1.5*iqr)).sum())
 
-# 3) 2.2   (품종 0: 2.982, 1: 2.081, 2: 0.781)
-g = wine.groupby('target')['flavanoids'].mean()
-print(round(g.max() - g.min(), 2))</code></pre></div>
-<p class="note">1유형은 값만 채점해요. 반올림 자릿수, "이상/초과", 원본을 바꾸지 않고 복사본에서 작업하는지(<code>copy()</code>)가 흔한 감점 포인트예요.</p></details>
+# 3) 2.2   (품종 0: 2.982, 1: 2.081, 2: 0.781 → 2.20)
+g = wine.groupby("target")["flavanoids"].mean()
+print(round(g.max() - g.min(), 2))
 
-<h3>실기 작업형 2유형 ① 분류 (40점)</h3>
-<p>유방암 진단 데이터에서 <code>train</code>(455행, target 포함)으로 모델을 만들어 <code>test</code>(114행, target 없음)의 <b>악성 아님(target=1) 확률</b>을 예측하고, <code>pred</code> 열 하나만 있는 <code>result.csv</code>로 저장하시오. 평가지표는 ROC-AUC.</p>
-<details><summary>작업형 2유형 풀이 (템플릿)</summary>
-<div class="code"><pre><code>import numpy as np, pandas as pd
-from sklearn.model_selection import train_test_split, GridSearchCV
+# 4) 0.947   (품종별 중앙값 0: 1.06, 1: 1.01, 2: 0.66)
+filled = wine_na["hue"].fillna(wine_na.groupby("target")["hue"].transform("median"))
+print(round(filled.mean(), 3))
+
+# 5) 6787   (12월)
+sales["date"] = pd.to_datetime(sales["date"])
+weekend = sales[sales["date"].dt.dayofweek &gt;= 5]             # 월=0 … 토=5, 일=6
+print(weekend.groupby(weekend["date"].dt.month)["sales"].sum().max())</code></pre></div>
+<p class="note">1유형은 값으로 채점하니 반올림 자릿수와 "이상/초과/미만"을 꼭 다시 읽으세요. 1번에서 바꾸는 단계를 빼먹으면 13.41, 4번에서 품종을 나누지 않고 전체 중앙값으로 채우면 0.95가 나와요. 문제마다 원본을 다시 읽거나 <code>copy()</code>로 시작해야 앞 문제에서 바꾼 값이 다음 문제에 섞이지 않아요.</p>
+</details>
+
+<h3>실기 작업형 2유형 ① 분류, 확률 제출 (ROC-AUC)</h3>
+<p>유방암 진단 데이터의 <code>train</code>(455행)으로 학습해 <code>test</code>(114행)가 양성 종양(target = 1)일 <b>확률</b>을 예측하고, <code>pred</code> 열 하나만 있는 <code>result.csv</code>로 저장하시오.</p>
+<p class="note">이 데이터는 1이 양성 종양(benign, 암이 아님)이고 0이 악성이에요. 1이 무엇인지부터 확인하는 습관을 들이세요.</p>
+<details><summary>2유형 ① 풀이</summary>
+<div class="code" data-run><pre><code>from sklearn.model_selection import train_test_split, GridSearchCV
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression
@@ -2638,10 +2681,10 @@ from sklearn.metrics import roc_auc_score
 bc = load_breast_cancer(as_frame=True).frame
 idx = np.random.default_rng(0).permutation(len(bc))
 train = bc.iloc[idx[:455]].reset_index(drop=True)
-test = bc.iloc[idx[455:]].drop(columns='target').reset_index(drop=True)
+test = bc.iloc[idx[455:]].drop(columns="target").reset_index(drop=True)
 
-# 1. 분리 (실제 시험에서는 이 앞에 결측·범주형 인코딩 확인)
-X = train.drop(columns='target'); y = train['target']
+# 1. 분리
+X = train.drop(columns="target"); y = train["target"]
 X_tr, X_val, y_tr, y_val = train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)
 
 # 2. 모델 2개 검증 비교
@@ -2649,32 +2692,33 @@ models = {"lr": make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000
           "rf": RandomForestClassifier(n_estimators=200, random_state=42)}
 for name, m in models.items():
     m.fit(X_tr, y_tr)
-    print(name, roc_auc_score(y_val, m.predict_proba(X_val)[:, 1]))   # lr 1.0, rf 0.9927
+    print(name, round(roc_auc_score(y_val, m.predict_proba(X_val)[:, 1]), 4))   # lr 1.0, rf 0.9927
 
-# 3. 선택 모델 튜닝 후 train 전체로 학습 (GridSearchCV가 마지막에 전체로 재학습)
-gs = GridSearchCV(models["lr"], {"logisticregression__C": [0.01, 0.1, 1, 10]},
-                  cv=5, scoring="roc_auc")
-gs.fit(X, y)                     # best C=0.1, CV AUC 0.9955
+# 3. 선택 모델 튜닝 (GridSearchCV는 마지막에 train 전체로 다시 학습)
+gs = GridSearchCV(models["lr"], {"logisticregression__C": [0.01, 0.1, 1, 10]}, cv=5, scoring="roc_auc")
+gs.fit(X, y)
+print(gs.best_params_, round(gs.best_score_, 4))             # C=0.1, 0.9955
 
 # 4. 예측·저장
-pred = gs.predict_proba(test)[:, 1]          # 확률을 요구하면 predict_proba의 [:, 1]
+pred = gs.predict_proba(test)[:, 1]                          # 열 순서는 gs.classes_ = [0, 1]
 pd.DataFrame({"pred": pred}).to_csv("result.csv", index=False)
-print(pd.read_csv("result.csv").shape)       # (114, 1) — 행 수가 test와 같은지 확인</code></pre></div>
-<p class="note">감점 포인트: 확률을 요구했는데 <code>predict</code>(0/1)로 제출, <code>index=False</code> 누락, 열 이름 틀림, test 행 순서 섞기. 숨겨 둔 test 정답으로 계산한 AUC는 0.994였어요. 범주형 변수가 있으면 train·test를 합쳐 <code>get_dummies</code>하거나 OneHotEncoder(handle_unknown='ignore')를 써요.</p></details>
+print(pd.read_csv("result.csv").shape)                       # (114, 1)</code></pre></div>
+<p class="note">숨겨 둔 정답으로 계산한 테스트 AUC는 0.994예요. 검증 점수 1.0은 91명만으로 잰 값이라 그대로 믿으면 안 돼요. 제출 전 확인: 행 수가 test와 같은지, 열 이름이 <code>pred</code>인지, <code>index=False</code>를 썼는지, test의 순서를 바꾸지 않았는지.</p>
+</details>
 
-<h3>실기 작업형 2유형 ② 회귀 (40점)</h3>
-<p>당뇨 데이터에서 <code>train</code>(350행)으로 모델을 만들어 <code>test</code>(92행)의 <code>target</code>을 예측하고 <code>pred</code> 열로 저장하시오. 평가지표는 RMSE. 분류 풀이와 다른 점만 확인해 보세요.</p>
-<details><summary>작업형 2유형 회귀 풀이</summary>
-<div class="code"><pre><code>from sklearn.linear_model import LinearRegression, LassoCV
+<h3>실기 작업형 2유형 ② 회귀 (RMSE)</h3>
+<p>당뇨 데이터의 <code>train</code>(350행)으로 학습해 <code>test</code>(92행)의 <code>target</code>을 예측하고 같은 형식으로 저장하시오.</p>
+<details><summary>2유형 ② 풀이 (① 다음에 실행)</summary>
+<div class="code" data-run><pre><code>from sklearn.linear_model import LinearRegression, LassoCV
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_squared_error
 
 D = load_diabetes(as_frame=True, scaled=False).frame
 idx = np.random.default_rng(1).permutation(len(D))
 train = D.iloc[idx[:350]].reset_index(drop=True)
-test = D.iloc[idx[350:]].drop(columns='target').reset_index(drop=True)
+test = D.iloc[idx[350:]].drop(columns="target").reset_index(drop=True)
 
-X = train.drop(columns='target'); y = train['target']
+X = train.drop(columns="target"); y = train["target"]
 X_tr, X_val, y_tr, y_val = train_test_split(X, y, test_size=0.2, random_state=42)   # 회귀는 stratify 없음
 
 models = {"linear": make_pipeline(StandardScaler(), LinearRegression()),
@@ -2682,33 +2726,107 @@ models = {"linear": make_pipeline(StandardScaler(), LinearRegression()),
           "rf": RandomForestRegressor(n_estimators=300, random_state=42)}
 for name, m in models.items():
     m.fit(X_tr, y_tr)
-    print(name, mean_squared_error(y_val, m.predict(X_val)) ** 0.5)   # 51.82 / 51.47 / 54.35
+    print(name, round(mean_squared_error(y_val, m.predict(X_val)) ** 0.5, 2))   # 51.82 / 51.47 / 54.35
 
-best = models["lasso"].fit(X, y)              # 전체 train으로 다시 학습
-pd.DataFrame({"pred": best.predict(test)}).to_csv("result.csv", index=False)   # (92, 1)</code></pre></div>
-<p class="note">달라지는 것: Regressor 사용, <code>stratify</code> 없음, <code>predict_proba</code> 대신 <code>predict</code>, 지표는 RMSE(작을수록 좋음). 랜덤 포레스트가 항상 이기는 것은 아니에요. 이 데이터는 작고 관계가 거의 선형이라 선형 모델이 더 좋았어요.</p></details>
+best = models["lasso"].fit(X, y)                             # 전체 train으로 다시 학습
+pd.DataFrame({"pred": best.predict(test)}).to_csv("result.csv", index=False)
+print(pd.read_csv("result.csv").shape)                       # (92, 1)</code></pre></div>
+<p class="note">분류와 달라지는 것: Regressor, <code>stratify</code> 없음, <code>predict_proba</code> 대신 <code>predict</code>, 작을수록 좋은 지표. 데이터가 작고 관계가 거의 선형이라 랜덤 포레스트보다 선형 모델이 좋았어요.</p>
+</details>
 
-<h3>실기 작업형 3유형 (통계 검정, 각 15점)</h3>
-<div class="code"><pre><code>dia = load_diabetes(as_frame=True, scaled=False).frame   # 442명, sex는 1·2, target은 1년 후 진행 정도</code></pre></div>
+<h3>실기 작업형 2유형 ③ 결측과 범주형이 섞인 데이터 (macro F1)</h3>
+<p>실제 시험에 가장 가까운 형태예요. 고객 데이터 <code>train</code>(800행)으로 이탈(<code>churn</code>) 여부를 학습해 <code>test</code>(200행)의 <b>0/1</b>을 예측하고 저장하시오. <code>age</code>에 결측이 있고, <code>test</code>에는 <code>train</code>에 없던 지역이 있어요.</p>
+<div class="code" data-run><pre><code>rng = np.random.default_rng(7); n = 1000
+cust = pd.DataFrame({
+    "id": np.arange(1, n + 1),
+    "age": rng.integers(20, 70, n).astype(float),
+    "visits": rng.poisson(5, n).astype(float),
+    "region": rng.choice(["대전", "서울", "부산"], n, p=[.4, .4, .2]),
+    "grade": rng.choice(["일반", "우수"], n, p=[.7, .3])})
+z = -1.2 + 0.04*(cust["age"] - 45) - 0.35*(cust["visits"] - 5) + 0.9*(cust["region"] == "부산") - 1.0*(cust["grade"] == "우수")
+cust["churn"] = (rng.random(n) &lt; 1/(1 + np.exp(-z))).astype(int)      # 1 = 이탈
+cust.loc[rng.choice(n, 80, replace=False), "age"] = np.nan            # 결측
+train = cust.iloc[:800].reset_index(drop=True)
+answer = cust.iloc[800:]["churn"].to_numpy()                          # 시험에서는 볼 수 없는 정답
+test = cust.iloc[800:].drop(columns="churn").reset_index(drop=True)
+test.loc[0, "region"] = "제주"                                         # train에 없는 범주</code></pre></div>
+<details><summary>2유형 ③ 풀이 (① 다음에 실행)</summary>
+<div class="code" data-run><pre><code>from sklearn.compose import make_column_transformer
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import OneHotEncoder
+from sklearn.metrics import f1_score
+
+print(train.isna().sum())                                    # age 결측 확인
+print(train["churn"].value_counts(normalize=True))           # 클래스 비율 확인
+
+X = train.drop(columns=["id", "churn"]); y = train["churn"]  # id는 특성이 아님
+num = ["age", "visits"]; cat = ["region", "grade"]
+prep = make_column_transformer(
+    (make_pipeline(SimpleImputer(strategy="median"), StandardScaler()), num),
+    (OneHotEncoder(handle_unknown="ignore"), cat))           # 처음 보는 범주("제주")는 모두 0
+
+X_tr, X_val, y_tr, y_val = train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)
+models = {"lr": LogisticRegression(max_iter=1000),
+          "lr_bal": LogisticRegression(max_iter=1000, class_weight="balanced"),
+          "rf": RandomForestClassifier(n_estimators=300, min_samples_leaf=5, class_weight="balanced", random_state=42)}
+for name, m in models.items():
+    pipe = make_pipeline(prep, m).fit(X_tr, y_tr)
+    print(name, round(f1_score(y_val, pipe.predict(X_val), average="macro"), 3))   # 0.646 / 0.618 / 0.605
+
+final = make_pipeline(prep, models["lr"]).fit(X, y)
+pred = final.predict(test.drop(columns="id"))                # F1은 확률이 아니라 0/1을 제출
+pd.DataFrame({"pred": pred}).to_csv("result.csv", index=False)
+print(pd.read_csv("result.csv").shape)                       # (200, 1)</code></pre></div>
+<p class="note">숨겨 둔 정답으로 잰 테스트 macro F1은 0.673예요. 확인할 것: <code>id</code>를 특성에서 뺐는지, 평가지표가 F1·정확도면 0/1을, AUC면 확률을 냈는지, 처음 보는 범주에서 에러가 나지 않는지. <code>get_dummies</code>를 쓴다면 train과 test의 열이 달라지지 않도록 합쳐서 변환한 뒤 다시 나눠요. 검증에서는 보정하지 않은 모델이 가장 높았지만, 테스트에서는 <code>class_weight="balanced"</code>를 준 쪽이 0.683으로 조금 더 높았어요. 검증 데이터가 160명뿐이라 이 정도 순위는 쉽게 바뀌어요. 시간이 남으면 <code>cross_val_score(…, scoring="f1_macro")</code>로 비교하세요.</p>
+</details>
+
+<h3>실기 작업형 3유형 (통계 검정·회귀)</h3>
+<p>실제 시험은 2문제예요. 네 가지 형태를 연습하세요. 반올림은 따로 말이 없으면 소수 셋째 자리까지예요.</p>
+<div class="code" data-run><pre><code>dia = load_diabetes(as_frame=True, scaled=False).frame       # 442명, target은 1년 후 진행 정도
+dia["high"] = (dia["target"] &gt; dia["target"].median()).astype(int)     # 중앙값(140.5) 초과면 1
+dia["obese"] = (dia["bmi"] &gt;= 30).astype(int)</code></pre></div>
 <ol class="quiz">
-<li>성별(<code>sex</code> 1, 2)에 따라 <code>target</code> 평균에 차이가 있는지 독립표본 t-검정을 하시오. (1) Levene 검정 p-값, (2) 등분산 가정 여부에 맞춘 t 통계량, (3) p-값, (4) 유의수준 0.05에서 결론.</li>
-<li><code>target ~ bmi + bp + s5</code> 다중회귀(OLS)를 적합하시오. (1) <code>bmi</code> 계수, (2) 결정계수 R², (3) <code>bp</code>의 유의성, (4) bmi=30, bp=100, s5=5.0일 때 예측값.</li>
+<li><b>독립표본 t-검정.</b> 성별(<code>sex</code>)에 따른 <code>target</code> 평균 차이를 검정하시오. (1) Levene 검정의 p-값 (2) 결과에 맞는 t 통계량(성별 1 − 성별 2) (3) p-값 (4) 유의수준 0.05에서 귀무가설 채택/기각</li>
+<li><b>다중회귀.</b> <code>target ~ bmi + bp + s5</code>를 적합하시오. (1) <code>bmi</code> 계수 (2) 결정계수 (3) <code>bp</code>가 유의수준 0.05에서 유의한가 (4) bmi 30, bp 100, s5 5.0일 때 예측값(소수 둘째 자리)</li>
+<li><b>로지스틱 회귀.</b> <code>high ~ bmi + bp + s5</code>를 적합하시오. (1) <code>bmi</code>의 오즈비 (2) <code>bmi</code>가 5 증가할 때 오즈는 몇 배 (3) 잔차 이탈도(−2 × 로그우도) (4) 임계값 0.5일 때 정확도</li>
+<li><b>카이제곱 독립성 검정.</b> 비만 여부(<code>obese</code>)와 <code>high</code>가 독립인지 검정하시오. (1) 검정통계량(함수 기본값 사용) (2) 유의수준 0.05에서 독립이라고 볼 수 있는가 (3) 비만이면서 high = 1인 칸의 기대도수</li>
 </ol>
-<details><summary>작업형 3유형 풀이</summary>
-<div class="code"><pre><code>from scipy import stats
-g1 = dia.loc[dia['sex'] == 1, 'target']; g2 = dia.loc[dia['sex'] == 2, 'target']
-print(stats.levene(g1, g2).pvalue)               # (1) 0.4232 → 등분산 기각 못함
-t = stats.ttest_ind(g1, g2, equal_var=True)      # (2) t = −0.904
-print(t.statistic, t.pvalue)                     # (3) p = 0.3664 → (4) 귀무가설 기각 못함: 차이가 있다고 할 근거 부족
-
-import statsmodels.formula.api as smf
-ols = smf.ols('target ~ bmi + bp + s5', data=dia).fit()
-print(ols.params['bmi'])                         # (1) 6.500 (bmi 1 증가 → target 6.5 증가)
-print(ols.rsquared)                              # (2) 0.480
-print(ols.pvalues['bp'])                         # (3) p &lt; 0.001 → 유의
-new = pd.DataFrame({'bmi': [30], 'bp': [100], 's5': [5.0]})
-print(ols.predict(new))                          # (4) 198.30</code></pre></div>
-<p class="note">시험 답안란이 "채택/기각"으로 되어 있으면 채택을 골라요. 다만 차이가 없다고 증명된 것은 아니에요. 3유형은 "가설 세우기 → 전제(정규성·등분산) 확인 → 검정 → 결론" 순서예요. 등분산이 아니면 <code>equal_var=False</code>(Welch). 카이제곱(5부 <code>chi2_contingency</code>), 대응표본(<code>ttest_rel</code>), 분산분석(<code>f_oneway</code>, <code>ols + anova_lm</code>), 로지스틱 회귀(<code>smf.logit</code>, 오즈비 = exp(계수))도 같은 형식으로 나와요.</p></details>
+<details><summary>3유형 1번 풀이: t-검정</summary>
+<div class="code" data-run><pre><code>from scipy import stats
+g1 = dia.loc[dia["sex"] == 1, "target"]; g2 = dia.loc[dia["sex"] == 2, "target"]
+print(round(stats.levene(g1, g2).pvalue, 3))                 # (1) 0.423 → 등분산 가정 가능
+t = stats.ttest_ind(g1, g2, equal_var=True)
+print(round(t.statistic, 3))                                 # (2) -0.904
+print(round(t.pvalue, 3))                                    # (3) 0.366 → (4) 0.05보다 크므로 채택(기각 못함)</code></pre></div>
+<p class="note">Levene p가 0.05보다 작았다면 <code>equal_var=False</code>(Welch)를 써요. 빼는 순서를 바꾸면 t의 부호가 바뀌니 문제의 순서를 지켜요. "채택"은 시험 용어이고, 차이가 없다고 <b>증명된 것은 아니에요</b>. 이 자료는 정규성을 만족하지 않지만(Shapiro p &lt; 0.001) 두 집단 모두 200명이 넘어 t-검정을 쓸 수 있고, 비모수 검정(<code>stats.mannwhitneyu</code>)의 p도 0.432로 결론이 같아요.</p>
+</details>
+<details><summary>3유형 2번 풀이: 다중회귀</summary>
+<div class="code" data-run><pre><code>import statsmodels.formula.api as smf
+ols = smf.ols("target ~ bmi + bp + s5", data=dia).fit()
+print(round(ols.params["bmi"], 3))                           # (1) 6.5
+print(round(ols.rsquared, 3))                                # (2) 0.48
+print(ols.pvalues["bp"] &lt; 0.05)                              # (3) True (p = 0.00004) → 유의함
+new = pd.DataFrame({"bmi": [30], "bp": [100], "s5": [5.0]})
+print(round(ols.predict(new)[0], 2))                         # (4) 198.3</code></pre></div>
+<p class="note">bmi 계수 6.5는 bp와 s5가 같을 때 bmi가 1 크면 target이 평균 6.5 크다는 뜻이에요. 배열로 넣는 <code>sm.OLS(y, X)</code>는 상수항을 자동으로 넣지 않아서 <code>sm.add_constant(X)</code>가 필요해요. 식으로 쓰는 <code>smf.ols</code>는 자동으로 넣어요.</p>
+</details>
+<details><summary>3유형 3번 풀이: 로지스틱 회귀</summary>
+<div class="code" data-run><pre><code>logit = smf.logit("high ~ bmi + bp + s5", data=dia).fit(disp=0)
+print(round(np.exp(logit.params["bmi"]), 3))                 # (1) 1.192
+print(round(np.exp(5 * logit.params["bmi"]), 3))             # (2) 2.408  (= 1.192의 5제곱, 5배가 아님)
+print(round(-2 * logit.llf, 3))                              # (3) 448.522
+acc = ((logit.predict(dia) &gt;= 0.5).astype(int) == dia["high"]).mean()
+print(round(acc, 3))                                         # (4) 0.738</code></pre></div>
+<p class="note">계수를 해석하는 문제에는 statsmodels를 써요. scikit-learn의 <code>LogisticRegression</code>은 기본으로 L2 규제가 걸려 계수가 달라져요.</p>
+</details>
+<details><summary>3유형 4번 풀이: 카이제곱</summary>
+<div class="code" data-run><pre><code>table = pd.crosstab(dia["obese"], dia["high"])               # [[201, 142], [20, 79]]
+res = stats.chi2_contingency(table)                          # 2×2라 연속성 보정이 기본 적용
+print(round(res.statistic, 3))                               # (1) 43.787
+print(res.pvalue &lt; 0.05, res.dof)                            # (2) True (p ≈ 3.7e-11), 자유도 1
+print(res.expected_freq[1, 1])                               # (3) 49.5  (= 99 × 221 / 442)</code></pre></div>
+<p class="note">p가 0.05보다 작아 독립이 아니에요(관련 있음). 2×2 표에서는 <code>correction=True</code>가 기본값이에요. 보정을 끄면 45.310이 나오니 문제의 지시를 확인하세요. 기대도수 = 행 합계 × 열 합계 / 전체.</p>
+</details>
 </div></section>
 
 <footer class="band"><div class="wrap"><p class="note">대전바이오융합 바이오메디컬 인공지능 과정 · Python 수업 학습노트 · 1부 2026-12-08 · 2부 2026-12-09 · 3부 2026-12-10 · 4부 2026-12-11 · 5부 2026-12-14 · 6부 2026-12-15 · 7부 2026-12-16 · 8부 2026-12-17 · 9부 2026-12-22 · NumPy 2.5, Matplotlib 3.11, SciPy 1.18, pandas 3.0, DuckDB 2.0, scikit-learn 1.9 기준으로 결과를 확인했어요. R 노트: <a href="https://jaesoon546.github.io/R/">jaesoon546.github.io/R</a></p></div></footer>
