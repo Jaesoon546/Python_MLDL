@@ -38,6 +38,7 @@ R 수업을 마치고 NumPy부터 다시 시작했어요. 수업 진도에 맞�
 | 6부 시계열 데이터 전처리 (12/15) | 시간 다루기(time·pytz·zoneinfo·`np.datetime64`), `date_range` freq 코드(`'ME'`·`'h'`·`'min'`, pandas 3.0 변경)·BDay, resample·ohlc·보간·ffill, shift·diff·rolling·EWM·볼린저 밴드, **★ 정상성 ADF vs KPSS**(귀무가설 반대, 추세 정상 vs 차분 정상), 주가 데이터(yfinance·FinanceDataReader·mplfinance)와 DB 저장, 분해(덧셈·곱셈)·Durbin-Watson, 맥주 생산량 SES·Holt |
 | 7부 시계열 모델 (12/16) | 우도·AIC/BIC/HQIC, ACF·PACF로 차수 후보, 외생변수 ARIMA(macrodata)·잔차 진단(Ljung-Box·Shapiro·H), RMSE·MAPE, **★ 맥주 생산량 Box-Jenkins**(SARIMA(2,1,1)(0,1,1)12 선택, 검증 RMSE 12.87), auto_arima 결과 진단, 푸리에 외생변수 SARIMAX(계절 차분과 충돌, K 선택), 볼린저 밴드 매매 신호 |
 | 8부 VAR와 공적분 & VECM (12/17) | VAR 연립방정식·시차 선택·그레인저 인과·예측과 손계산·역변환, Johansen 공적분 rank, **★ VECM**(β 장기균형·α 조정 속도, 독일 금리·인플레이션의 피셔 관계), 직교화 IRF·FEVD와 변수 순서, 가격 퍼즐, 시계열 모델 선택 흐름 |
+| 9부 머신러닝 1일차 + 빅분기 대비 (12/22) | 학습 방법(지도·비지도·준지도·강화), Estimator·Predictor·Transformer·Meta-estimator, **★ 파이프라인**(PCR)·GridSearchCV(`단계__파라미터`)·RandomizedSearchCV, L1·L2 규제(Lasso·Ridge·ElasticNet, `alpha`와 `C` 방향), 회귀·분류 모델 정리, **빅데이터분석기사 형식 문제**(필기 10문항, 실기 작업형 1·2·3유형과 풀이) |
 
 ## 폴더 구조
 
@@ -53,6 +54,8 @@ Python_MLDL/
 │   ├── Python_programing_6.py      # 시계열 전처리
 │   ├── Python_programing_7.py      # ARIMA·SARIMA·SARIMAX
 │   ├── Python_programing_8.py      # VAR·VECM
+│   ├── exam_prep/                  # 빅데이터분석기사 형식 대비 문제 풀이
+│   │   └── bigdata_ml1_solutions.py
 │   └── timeseries_extra/           # 수업 내용을 정리해 다시 만든 노트북
 │       ├── beer_sarima.ipynb       # 맥주 생산량 Box-Jenkins 전체 흐름
 │       ├── fourier_sarimax.py      # 푸리에 외생변수 K 선택 + 계절 AR
