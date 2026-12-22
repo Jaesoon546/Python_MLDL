@@ -221,6 +221,7 @@ nav.js .toc-s{display:none}nav.js .toc-s.on{display:flex}
 .folds{margin:12px 0;max-width:760px}.fold{display:grid;grid-template-columns:3em minmax(0,1fr);align-items:center;gap:10px;height:34px;font-size:14px}.track20{position:relative;height:2px;background:var(--rule);margin-inline:8px}
 .track20 i{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;translate:-50% -50%;background:var(--bg);border:2px solid var(--mute)}.track20 i.va{background:var(--t);border-color:var(--t);width:15px;height:15px}
 @media(max-width:700px){.flow{flex-direction:column;align-items:flex-start;gap:26px}.flow span+span::before{content:"↓";left:14px;top:-14px}.trk{grid-template-columns:minmax(0,1fr)}.toc-s,nav.js .toc-s.on{display:none}html{scroll-padding-top:64px}}
+.dv-grid{display:grid;grid-template-columns:max-content repeat(7,minmax(0,56px));justify-content:start;gap:5px;margin:0 0 1.2em;align-items:center;text-align:center;font-size:14px}.dv-grid b{text-align:left;white-space:nowrap;padding-right:8px}.dv-grid button{min-height:44px;font:600 17px Literata,serif;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--mute);cursor:pointer}.dv-grid button[aria-pressed=true]{background:var(--t);border-color:var(--t);color:var(--bg)}.dv-grid button:focus-visible{outline:3px solid var(--col);outline-offset:2px}.dv-grid span{color:var(--mute)}.dv-grid .df{color:var(--t);font-weight:600}
 @media print{nav.toc,.copy{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -255,7 +256,7 @@ nav.js .toc-s{display:none}nav.js .toc-s.on{display:flex}
 </div>
 </header>
 
-<nav class="toc" aria-label="목차"><div class="toc-p"><a href="#map" data-p="map">흐름</a><a href="#part1" data-p="1" class="t1">1부</a><a href="#part2" data-p="2" class="t1">2부</a><a href="#part3" data-p="3" class="t2">3부</a><a href="#part4" data-p="4" class="t2">4부</a><a href="#part5" data-p="5" class="t2">5부</a><a href="#part6" data-p="6" class="t3">6부</a><a href="#part7" data-p="7" class="t3">7부</a><a href="#part8" data-p="8" class="t3">8부</a><a href="#part9" data-p="9" class="t4">9부</a><a href="#rpy" data-p="rpy">R ↔ Python</a><a href="#cheat" data-p="cheat">명령어</a><a href="#quiz" data-p="quiz">확인 문제</a><a href="#exam" data-p="exam">시험 대비</a></div><div class="toc-s t1" data-p="1"><a href="#why">왜 ndarray</a><a href="#attr">속성·dtype</a><a href="#create">만들기</a><a href="#random">난수</a><a href="#axis">axis</a><a href="#reshape">reshape·차원</a><a href="#index">인덱싱</a><a href="#method">함수 vs 메서드</a><a href="#ops">연산·행렬곱</a><a href="#bcast">브로드캐스팅</a><a href="#vector">벡터화·ufunc</a></div><div class="toc-s t1" data-p="2"><a href="#fancy">팬시·불리언</a><a href="#where">where</a><a href="#math">수학 함수</a><a href="#linalg">선형대수</a><a href="#extrema">★ 극값·변곡점</a><a href="#fit">최소제곱·과적합</a><a href="#stats">기술통계</a><a href="#mpl">Matplotlib</a></div><div class="toc-s t2" data-p="3"><a href="#series">Series·DataFrame</a><a href="#pdindex">★ loc·iloc</a><a href="#filter">행 고르기</a><a href="#sqlx">pandas ↔ SQL</a><a href="#derive">파생변수·집계</a><a href="#stats3">요약 통계</a><a href="#time">시계열</a><a href="#sqltools">DuckDB</a><a href="#heart">과제: 심장질환</a></div><div class="toc-s t2" data-p="4"><a href="#prep">★ 누수·fit/transform</a><a href="#combine">merge·concat</a><a href="#clean4">중복·replace</a><a href="#missing">결측</a><a href="#outlier">★ 이상치</a><a href="#scaling">스케일링</a><a href="#category4">범주화·one-hot</a><a href="#custeda">고객 데이터</a><a href="#regex4">정규표현식</a></div><div class="toc-s t2" data-p="5"><a href="#acc5">accessor·날짜</a><a href="#bin5">cut·KDE</a><a href="#multi5">MultiIndex</a><a href="#gtf5">agg·transform·filter</a><a href="#long5">melt·stack</a><a href="#chi5">★ 카이제곱</a><a href="#pivot5">pivot_table</a><a href="#scipy5">scipy.stats</a><a href="#scrape5">웹 표</a><a href="#nyc311">과제: 311</a></div><div class="toc-s t3" data-p="6"><a href="#time6">시간 인덱스</a><a href="#resample6">resample</a><a href="#roll6">shift·rolling</a><a href="#stat6">★ 정상성</a><a href="#decomp6">분해·평활</a></div><div class="toc-s t3" data-p="7"><a href="#aic7">AIC·ACF</a><a href="#diag7">잔차 진단</a><a href="#box7">★ Box-Jenkins</a></div><div class="toc-s t3" data-p="8"><a href="#var8">VAR</a><a href="#vecm8">★ VECM</a><a href="#irf8">IRF·퍼즐</a></div><div class="toc-s t4" data-p="9"><a href="#learn9">Estimator</a><a href="#lin9">선형 회귀</a><a href="#reg9">규제</a><a href="#poly9">다항 회귀</a><a href="#sk9">★ 파이프라인·CV</a></div></nav>
+<nav class="toc" aria-label="목차"><div class="toc-p"><a href="#map" data-p="map">흐름</a><a href="#part1" data-p="1" class="t1">1부</a><a href="#part2" data-p="2" class="t1">2부</a><a href="#part3" data-p="3" class="t2">3부</a><a href="#part4" data-p="4" class="t2">4부</a><a href="#part5" data-p="5" class="t2">5부</a><a href="#part6" data-p="6" class="t3">6부</a><a href="#part7" data-p="7" class="t3">7부</a><a href="#part8" data-p="8" class="t3">8부</a><a href="#part9" data-p="9" class="t4">9부</a><a href="#rpy" data-p="rpy">R ↔ Python</a><a href="#cheat" data-p="cheat">명령어</a><a href="#quiz" data-p="quiz">확인 문제</a><a href="#exam" data-p="exam">시험 대비</a></div><div class="toc-s t1" data-p="1"><a href="#why">왜 ndarray</a><a href="#attr">속성·dtype</a><a href="#create">만들기</a><a href="#random">난수</a><a href="#axis">axis</a><a href="#reshape">reshape·차원</a><a href="#index">인덱싱</a><a href="#method">함수 vs 메서드</a><a href="#ops">연산·행렬곱</a><a href="#bcast">브로드캐스팅</a><a href="#vector">벡터화·ufunc</a></div><div class="toc-s t1" data-p="2"><a href="#fancy">팬시·불리언</a><a href="#where">where</a><a href="#math">수학 함수</a><a href="#linalg">선형대수</a><a href="#extrema">★ 극값·변곡점</a><a href="#fit">최소제곱·과적합</a><a href="#stats">기술통계</a><a href="#mpl">Matplotlib</a></div><div class="toc-s t2" data-p="3"><a href="#series">Series·DataFrame</a><a href="#pdindex">★ loc·iloc</a><a href="#filter">행 고르기</a><a href="#sqlx">pandas ↔ SQL</a><a href="#derive">파생변수·집계</a><a href="#stats3">요약 통계</a><a href="#time">시계열</a><a href="#sqltools">DuckDB</a><a href="#heart">과제: 심장질환</a></div><div class="toc-s t2" data-p="4"><a href="#prep">★ 누수·fit/transform</a><a href="#combine">merge·concat</a><a href="#clean4">중복·replace</a><a href="#missing">결측</a><a href="#outlier">★ 이상치</a><a href="#scaling">스케일링</a><a href="#category4">범주화·one-hot</a><a href="#custeda">고객 데이터</a><a href="#regex4">정규표현식</a></div><div class="toc-s t2" data-p="5"><a href="#acc5">accessor·날짜</a><a href="#bin5">cut·KDE</a><a href="#multi5">MultiIndex</a><a href="#gtf5">agg·transform·filter</a><a href="#long5">melt·stack</a><a href="#chi5">★ 카이제곱</a><a href="#pivot5">pivot_table</a><a href="#scipy5">scipy.stats</a><a href="#scrape5">웹 표</a><a href="#nyc311">과제: 311</a></div><div class="toc-s t3" data-p="6"><a href="#time6">시간 인덱스</a><a href="#resample6">resample</a><a href="#roll6">shift·rolling</a><a href="#stat6">★ 정상성</a><a href="#decomp6">분해·평활</a></div><div class="toc-s t3" data-p="7"><a href="#aic7">AIC·ACF</a><a href="#diag7">잔차 진단</a><a href="#box7">★ Box-Jenkins</a></div><div class="toc-s t3" data-p="8"><a href="#var8">VAR</a><a href="#vecm8">★ VECM</a><a href="#irf8">IRF·퍼즐</a></div><div class="toc-s t4" data-p="9"><a href="#learn9">Estimator</a><a href="#lin9">선형 회귀</a><a href="#scale9">스케일링</a><a href="#reg9">규제</a><a href="#poly9">다항 회귀</a><a href="#sk9">★ 파이프라인·CV</a><a href="#dist9">거리</a></div></nav>
 
 <section class="band" id="map"><div class="wrap">
 <h2>이 노트의 흐름: NumPy → 데이터 → 머신러닝 → 딥러닝</h2>
@@ -276,7 +277,7 @@ nav.js .toc-s{display:none}nav.js .toc-s.on{display:flex}
 <li><a class="num" href="#part8" aria-label="8부로 이동">8</a><div><p class="part-title">VAR와 공적분 &amp; VECM <span>12/17</span></p><p><a href="#var8">VAR·그레인저·역변환</a> · <b><a href="#vecm8">★ Johansen·VECM</a></b> · <a href="#irf8">IRF·FEVD·가격 퍼즐</a></p></div></li>
 </ol></section>
 <section class="trk t4"><div class="trk-h"><h3>머신러닝</h3><p>데이터에서 규칙을 배우고, 새 데이터로 채점해요. 진행 중이에요.</p></div><ol>
-<li><a class="num" href="#part9" aria-label="9부로 이동">9</a><div><p class="part-title">머신러닝 1일차: scikit-learn과 선형 회귀 <span>12/22</span></p><p><a href="#learn9">학습 방법·Estimator</a> · <a href="#lin9">선형 회귀·R²</a> · <a href="#reg9">Lasso·Ridge</a> · <a href="#poly9">다항 회귀</a> · <b><a href="#sk9">★ 파이프라인·GridSearchCV</a></b></p></div></li>
+<li><a class="num" href="#part9" aria-label="9부로 이동">9</a><div><p class="part-title">머신러닝 1일차: scikit-learn과 선형 회귀 <span>12/22</span></p><p><a href="#learn9">학습 방법·Estimator</a> · <a href="#lin9">선형 회귀·R²</a> · <a href="#scale9">스케일링 실습</a> · <a href="#reg9">Lasso·Ridge</a> · <a href="#poly9">다항 회귀</a> · <b><a href="#sk9">★ 파이프라인·GridSearchCV</a></b> · <a href="#dist9">거리·유사도</a></p></div></li>
 </ol></section>
 </div>
 <h3>앞에서 배운 것이 뒤에서 다시 나와요</h3>
@@ -2029,7 +2030,7 @@ y2,t = c2 + Σ φ21,i·y1,t−i + Σ φ22,i·y2,t−i + ε2,t      (i = 1 … p)
 <div class="warnbox"><p><b>8부(12/17) 수업에서 만난 에러·경고</b></p><p>FRED ID <code>CUSROOOOSAM</code>(숫자 0 대신 알파벳 O) · except 블록이 주석뿐이라 df_raw 미생성 · 대체 데이터 열 이름과 실제 내용 불일치(med_cpi = 실질소비) · 월/분기 빈도 혼재 · log 두 번 · <code>get_adf_pbalue</code> 오타 · <code>df_diff[]</code> · <code>"\m"</code>·<code>"\med … nphys"</code>(\n 위치) · <code>"오약"</code> · <code>gc_r_to_r</code>(실제는 Dp→R)</p></div>
 </div></section>
 
-<div class="band part-band t4" id="part9"><div class="wrap pb"><span class="pb-n" aria-hidden="true">9</span><div><p class="part-no">9부 · 12/22</p><h2 class="part-h">머신러닝 1일차: scikit-learn과 선형 회귀</h2><p>여기서부터 머신러닝이에요. scikit-learn은 모든 모델이 <b>같은 메서드 이름</b>(fit · predict · transform)을 써서, 모델만 바꿔 끼우면 나머지 코드는 그대로예요. 가장 단순한 직선에서 시작해 <a href="#reg9">규제</a>로 계수를 누르고, <a href="#poly9">다항 특성</a>으로 곡선을 만들고, 마지막에 <a href="#sk9">파이프라인과 교차검증</a>으로 설정을 고르는 순서예요. 이 내용으로 푸는 시험 문제는 맨 뒤 <a href="#bigq">시험 대비</a>에 모았어요.</p></div></div></div>
+<div class="band part-band t4" id="part9"><div class="wrap pb"><span class="pb-n" aria-hidden="true">9</span><div><p class="part-no">9부 · 12/22</p><h2 class="part-h">머신러닝 1일차: scikit-learn과 선형 회귀</h2><p>여기서부터 머신러닝이에요. scikit-learn은 모든 모델이 <b>같은 메서드 이름</b>(fit · predict · transform)을 써서, 모델만 바꿔 끼우면 나머지 코드는 그대로예요. 가장 단순한 직선에서 시작해 <a href="#scale9">스케일</a>을 맞추고, <a href="#reg9">규제</a>로 계수를 누르고, <a href="#poly9">다항 특성</a>으로 곡선을 만들고, <a href="#sk9">파이프라인과 교차검증</a>으로 설정을 골라요. 끝에는 다음에 배울 이웃 기반 모델의 재료인 <a href="#dist9">거리</a>를 정리했어요. 이 내용으로 푸는 시험 문제는 맨 뒤 <a href="#bigq">시험 대비</a>에 모았어요.</p></div></div></div>
 
 <section class="t4 band" id="learn9"><div class="wrap">
 <h2>학습 방법과 Estimator 구조</h2>
@@ -2090,7 +2091,51 @@ model.predict([[6], [7], [8]])        # [12. 14. 16.]</code></pre></div>
 <tr><td>R² (<code>r2_score(실제, 예측)</code>)</td><td>0.36</td><td>테스트 변동의 36%를 설명. 1이 최고, 평균만도 못하면 음수</td></tr>
 </tbody></table></div>
 <p><b>한 번의 분할은 운이 커요.</b> random_state만 0~99로 바꿔도 테스트 R²가 0.29~0.65로 흔들려요(평균 0.47). 그래서 여러 번 나눠 평균 내는 교차검증을 써요(5겹 평균 0.49).</p>
-<p class="note">s1(총콜레스테롤)은 target과 상관이 +0.21인데 계수는 −560이에요. s2(LDL)와 상관이 0.90이라 둘이 효과를 나눠 가지면서 부호까지 불안정해진 <b>다중공선성</b>이에요. 극단적인 예가 <code>X = [[0,0],[1,1],[2,2]]</code>예요. 두 열이 똑같아 답이 무수히 많고, LinearRegression은 계수 제곱합이 가장 작은 [0.5, 0.5]를 골라요. Ridge(alpha=0.5)는 [0.444, 0.444]로 나누고, Lasso(alpha=0.1)는 [0.85, 0]으로 하나만 남겨요.</p>
+<h3>캘리포니아 집값: 구역 20,640곳, 특성 8개</h3>
+<p>같은 코드로 학습 R² 0.613, <b>테스트 R² 0.576</b>, RMSE 0.746이 나왔어요. target 단위가 10만 달러라 오차는 약 7만 5천 달러예요. 중위 소득(MedInc) 계수 0.449는 다른 특성이 같을 때 소득이 1만 달러 높은 구역의 집값이 약 4만 5천 달러 높다는 뜻이에요. 단위가 다른 특성끼리는 계수 크기로 중요도를 비교할 수 없어요.</p>
+<h3>계수를 믿기 어려운 경우: 다중공선성</h3>
+<p>당뇨 데이터의 s1(총콜레스테롤)은 target과 상관이 +0.21인데 계수는 −560이에요. s2(LDL)와 상관이 0.90이라 둘이 효과를 나눠 가지면서 부호까지 불안정해진 <b>다중공선성</b>이에요. 극단적인 예가 <code>X = [[0,0],[1,1],[2,2]]</code>예요. 두 열이 똑같아 답이 무수히 많고, LinearRegression은 계수 제곱합이 가장 작은 [0.5, 0.5]를 골라요. Ridge(alpha=0.5)는 [0.444, 0.444]로 나누고, Lasso(alpha=0.1)는 [0.85, 0]으로 하나만 남겨요. 집값 데이터에서 방 수(AveRooms) 계수가 −0.123으로 음수인 것도 침실 수(+0.783)와 함께 움직이는 특성이라 조심해서 읽어야 해요.</p>
+</div></section>
+
+<section class="t4 band" id="scale9"><div class="wrap">
+<h2>스케일링 실습: 모양은 그대로, 눈금만 바뀌어요</h2>
+<p>공식과 역변환은 4부 <a href="#scaling">스케일링 네 가지</a>에 있어요. 여기서는 캘리포니아 집값의 가구당 인원(<code>AveOccup</code>)에 적용했어요. 보통 구역은 3명 안팎인데 최댓값이 1,243명인 열이에요.</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>함수 / 클래스</th><th>중앙값</th><th>보통 구역의 폭 (IQR)</th><th>최댓값</th></tr></thead>
+<tbody>
+<tr><td>원본</td><td>2.818</td><td>0.853</td><td>1243.3</td></tr>
+<tr><td><code>scale</code> / StandardScaler</td><td>−0.024</td><td>0.082</td><td>119.4</td></tr>
+<tr><td><code>robust_scale</code> / RobustScaler</td><td>0</td><td class="ok">1.000</td><td>1455.1</td></tr>
+<tr><td><code>minmax_scale</code> / MinMaxScaler</td><td>0.002</td><td class="bad">0.001</td><td>1</td></tr>
+<tr><td><code>maxabs_scale</code> / MaxAbsScaler</td><td>0.002</td><td class="bad">0.001</td><td>1</td></tr>
+</tbody></table></div>
+<p>MinMax에서는 극단값 하나 때문에 보통 구역들이 0 근처에 뭉쳐 서로 구별되지 않아요. Robust는 폭이 유지되지만, 이상치가 사라지는 것은 아니에요. 히스토그램을 그리면 네 방법 모두 <b>모양이 같고 x축 눈금만</b> 달라요.</p>
+<div class="two">
+<div><h3 style="margin-top:0">열 기준과 행 기준</h3>
+<div class="tbl"><table class="stack">
+<thead><tr><th></th><th>StandardScaler · MinMaxScaler</th><th>Normalizer</th></tr></thead>
+<tbody>
+<tr><td>계산 방향</td><td><b>열</b>(특성)마다</td><td><b>행</b>(샘플)마다</td></tr>
+<tr><td>fit이 배우는 것</td><td>평균·표준편차, 최소·최대</td><td>없음</td></tr>
+<tr><td>역변환</td><td>가능</td><td>없음 (길이를 버림)</td></tr>
+<tr><td>[1, −1, 2] 예</td><td>다른 행이 있어야 계산</td><td>L2 [0.408, −0.408, 0.816] · L1 [0.25, −0.25, 0.5]</td></tr>
+</tbody></table></div></div>
+<div><h3 style="margin-top:0">함수와 클래스</h3>
+<p><code>scale(X)</code> 같은 함수는 기준값을 저장하지 않아요. 분포를 살펴볼 때만 쓰고, 모델에는 클래스를 써요.</p>
+<div class="code"><pre><code>scaler = StandardScaler()
+X_train_s = scaler.fit_transform(X_train)   # 기준을 배우고 변환
+X_test_s  = scaler.transform(X_test)        # 배운 기준으로 변환만
+np.allclose(scaler.inverse_transform(X_train_s), X_train)   # True
+
+data.std(axis=0)                            # 열마다 확인 (axis 없으면 전부 섞임)</code></pre></div></div>
+</div>
+<div class="tbl"><table class="stack">
+<thead><tr><th>모델</th><th>스케일링이 필요한가요?</th></tr></thead>
+<tbody>
+<tr><td>LinearRegression</td><td>예측과 R²는 그대로. 계수끼리 비교하려면 필요</td></tr>
+<tr><td>Ridge · Lasso · SGD · KNN · SVM · PCA · K-평균</td><td><b>필요</b>. 벌점·거리·분산이 단위에 좌우돼요</td></tr>
+<tr><td>결정 트리 · 랜덤 포레스트</td><td>거의 영향 없음</td></tr>
+</tbody></table></div>
 </div></section>
 
 <section class="t4 band" id="reg9"><div class="wrap">
@@ -2179,7 +2224,36 @@ grid.score(X_test, y_test)                  # 0.488 (best_estimator_는 train �
 <div class="folds" id="cvBox"></div>
 <p class="note" id="cvNote" aria-live="polite"></p>
 <p>시계열(6~8부)은 반대예요. 섞으면 미래로 과거를 맞히게 되니 <code>TimeSeriesSplit</code>을 써요.</p>
-<div class="warnbox"><p><b>9부(12/22) 수업에서 만난 에러·주의</b></p><p><code>mean_sqrared_error</code> 오타 · <code>np.c_(X, y)</code>(소괄호) · <code>[3, 20]</code> 샘플 수 불일치(예전 X) · <code>plt.plot</code>만 쓰고 괄호 누락(오류 없이 안 그려짐) · <code>ridge_alpha</code>(밑줄 하나) · 정렬된 x에 섞지 않은 <code>cv=5</code> · 당화혈색소(HbA1c)는 이 데이터에 없음(s6은 혈당) · LogisticRegression의 <code>penalty</code>는 scikit-learn 1.8부터 폐지 예정 → <code>l1_ratio</code>(0 = L2, 1 = L1)와 <code>C</code> 사용</p></div>
+</div></section>
+
+<section class="t4 band" id="dist9"><div class="wrap">
+<h2>거리: 무엇을 "가깝다"고 볼지 정하는 자</h2>
+<p>KNN과 K-평균처럼 이웃을 찾는 모델은 거리로 계산해요. 칸을 눌러 0과 1을 바꾸면 거리가 다시 계산돼요. 처음 값은 수업에서 쓴 두 벡터예요.</p>
+<div class="dv-grid" id="dvBox" role="group" aria-label="두 벡터의 값 바꾸기"></div>
+<div class="tbl"><table class="stack">
+<thead><tr><th>거리 (<code>scipy.spatial.distance</code>)</th><th>값</th><th>계산</th><th>잘 맞는 데이터</th></tr></thead>
+<tbody>
+<tr><td>유클리드 <code>euclidean</code></td><td><b id="dE">—</b></td><td>√(차이² 합) = <code>np.linalg.norm(a − b)</code></td><td>좌표·키·몸무게 같은 연속값</td></tr>
+<tr><td>맨해튼 <code>cityblock</code></td><td><b id="dM">—</b></td><td>|차이| 합</td><td>특성이 많거나 큰 차이에 덜 끌려가야 할 때</td></tr>
+<tr><td>체비쇼프 <code>chebyshev</code></td><td><b id="dC">—</b></td><td>가장 큰 |차이|</td><td>한 항목의 최대 차이가 중요할 때</td></tr>
+<tr><td>해밍 <code>hamming</code></td><td><b id="dH">—</b></td><td>다른 자리의 비율</td><td>0/1 데이터, 코드 비교</td></tr>
+<tr><td>자카드 <code>jaccard</code></td><td><b id="dJ">—</b></td><td>둘 다 0인 자리를 빼고 다른 비율</td><td>구매 이력·증상처럼 0이 대부분일 때</td></tr>
+<tr><td>코사인 <code>cosine</code></td><td><b id="dK">—</b></td><td>1 − 코사인 유사도</td><td>문서·임베딩·추천 (크기 무시)</td></tr>
+<tr><td>상관 <code>correlation</code></td><td><b id="dR">—</b></td><td>1 − 피어슨 상관계수</td><td>유전자 발현 패턴처럼 오르내리는 모양 비교</td></tr>
+</tbody></table></div>
+<p class="note" id="dvNote" aria-live="polite"></p>
+<div class="two">
+<div><h3 style="margin-top:0">코사인과 피어슨은 한 끗 차이예요</h3>
+<p>평균을 뺀 뒤 구한 코사인 유사도가 피어슨 상관계수예요(<a href="#linalg">2부</a>). [1, 2, 3]과 [11, 12, 13]은 유클리드 거리로는 17.3이나 떨어져 있지만, 코사인 유사도는 0.949, 상관계수는 <b>1.0</b>이에요. 상관은 크기와 평균 수준을 모두 무시하고 모양만 봐요.</p></div>
+<div><h3 style="margin-top:0">헷갈리기 쉬운 점</h3>
+<ul>
+<li><code>distance.cosine</code>과 <code>correlation</code>은 유사도가 아니라 <b>거리</b>예요. 0이 가장 비슷해요.</li>
+<li>종류가 다른 거리끼리 크기를 비교하지 않아요. 같은 자로 여러 쌍을 비교해요.</li>
+<li>L2 정규화한 뒤에는 유클리드² = 2 × 코사인 거리라, 이웃의 순서가 같아져요.</li>
+<li>거리를 쓰기 전에 스케일링해요. 안 하면 인구(수천)가 방 수(5 안팎)를 덮어요.</li>
+</ul></div>
+</div>
+<div class="warnbox"><p><b>9부(12/22) 수업에서 만난 에러·주의</b></p><p><code>mean_sqrared_error</code>·<code>fit_transfrom</code> 오타 · <code>np.c_(X, y)</code>(소괄호) · <code>[3, 20]</code> 샘플 수 불일치(예전 X) · <code>plt.plot</code>만 쓰고 괄호 누락(오류 없이 안 그려짐) · <code>ridge_alpha</code>(밑줄 하나) · 정렬된 x에 섞지 않은 <code>cv=5</code> · <code>jointplot</code>에 열 하나만 넣기(x축이 행 번호가 됨 → 분포는 <code>histplot</code>) · <code>std()</code>에 axis=0 누락 · 당화혈색소(HbA1c)는 이 데이터에 없음(s6은 혈당) · LogisticRegression의 <code>penalty</code>는 scikit-learn 1.8부터 폐지 예정 → <code>l1_ratio</code>(0 = L2, 1 = L1)와 <code>C</code> 사용</p></div>
 </div></section>
 
 <section class="band" id="rpy"><div class="wrap">
@@ -2237,6 +2311,8 @@ grid.score(X_test, y_test)                  # 0.488 (best_estimator_는 train �
 <tr><td>9부 선형 회귀</td><td><code>lm(y ~ x)</code>, <code>coef</code>, <code>predict</code></td><td><code>LinearRegression().fit(X, y)</code>, <code>coef_</code>, <code>predict</code>. p값은 <code>smf.ols('y ~ x', df).fit().summary()</code></td></tr>
 <tr><td>9부 규제</td><td><code>glmnet(x, y, alpha = 1)</code> (alpha는 L1 비율, 세기는 lambda)</td><td><code>Lasso(alpha=…)</code> (alpha가 <b>세기</b>), L1 비율은 <code>ElasticNet(l1_ratio=)</code></td></tr>
 <tr><td>9부 교차검증</td><td><code>cv.glmnet</code>, <code>caret::train</code></td><td><code>cross_val_score</code>, <code>GridSearchCV</code></td></tr>
+<tr><td>9부 거리</td><td><code>dist(x, method = "manhattan")</code>, <code>cor(a, b)</code></td><td><code>distance.cityblock</code>, <code>cdist</code>, <code>stats.pearsonr</code></td></tr>
+<tr><td>9부 스케일</td><td><code>scale(x)</code> (n−1, 열마다)</td><td><code>scale(X)</code> (n, 열마다), 행마다는 <code>normalize(X)</code></td></tr>
 </tbody></table></div>
 </div></section>
 
@@ -2301,6 +2377,8 @@ grid.score(X_test, y_test)                  # 0.488 (best_estimator_는 train �
 <tr><td>9부 회귀</td><td><code>train_test_split  LinearRegression  Ridge  Lasso  ElasticNet  fit  predict  score  coef_  intercept_</code></td><td>score는 R²</td></tr>
 <tr><td>9부 평가</td><td><code>mean_squared_error  root_mean_squared_error  r2_score(실제, 예측)  cross_val_score(cv=)</code></td><td>순서는 실제, 예측</td></tr>
 <tr><td>9부 조립·탐색</td><td><code>make_pipeline  named_steps  set_params(단계__파라미터=)  clone  PolynomialFeatures(include_bias=False)  KFold(shuffle=True)  GridSearchCV  RidgeCV  LassoCV</code></td><td>변환 + 모델 + 튜닝</td></tr>
+<tr><td>9부 스케일</td><td><code>scale robust_scale minmax_scale maxabs_scale  normalize(X, norm=)  StandardScaler MinMaxScaler Normalizer</code></td><td>함수는 탐색용, 클래스는 모델용</td></tr>
+<tr><td>9부 거리</td><td><code>distance.euclidean cityblock chebyshev hamming jaccard cosine correlation  cdist  np.linalg.norm(a - b)  stats.pearsonr</code></td><td>0이 가장 가까움</td></tr>
 </tbody></table></div>
 </div></section>
 
@@ -2480,10 +2558,17 @@ stats.norm.ppf(0.975), stats.norm.cdf(1.96), stats.norm.ppf(6.0)</code></pre></d
 <li>x로 정렬한 데이터에 <code>GridSearchCV(…, cv=5)</code>를 썼더니 <code>best_score_</code>가 −23이에요. 원인과 해결은? 시계열이라면?</li>
 <li><code>X = [[0,0],[1,1],[2,2]], y = [0,1,2]</code>에서 LinearRegression의 계수가 [1, 0]이 아니라 [0.5, 0.5]인 이유는?</li>
 <li>StandardScaler를 전체 데이터에 fit한 뒤 나누면 왜 안 되나요? 파이프라인은 이것을 어떻게 막나요?</li>
+<li><code>StandardScaler</code>와 <code>Normalizer</code>는 계산 방향이 어떻게 다른가요? 둘 중 역변환이 되는 것은?</li>
+<li>MinMaxScaler를 학습 데이터(최소 4.3, 최대 7.9)로 fit했어요. 새 값 8.5를 transform하면? 오류인가요?</li>
+<li>a = [1, 2], b = [4, 6]의 유클리드·맨해튼·체비쇼프 거리는?</li>
+<li>0/1 구매 이력에서 해밍보다 자카드가 나은 이유는?</li>
+<li>모든 값에 10을 더한 벡터와 원래 벡터의 피어슨 상관계수는? 유클리드 거리는 0인가요?</li>
 </ol>
 <details><summary>71 · 72 · 73번 정답</summary><p>71. X는 (샘플 수, 특성 수) 2차원이어야 해요 → <code>np.array([1,2,3]).reshape(-1, 1)</code><br>72. −3.0. 평균(2)만 예측한 것(R² = 0)보다 나쁘다는 뜻이에요. 1 − 8/2 = −3<br>73. Lasso는 하나씩 정확히 0, Ridge는 함께 작아지지만 0은 아님 / C는 역수라 키우면 규제가 <b>약해져요</b>.</p></details>
 <details><summary>74 · 75번 정답</summary><p>74. 단계와 파라미터 사이는 밑줄 두 개 <code>ridge__alpha</code>예요. set_params는 설정만 바꾸므로 다시 fit해야 결과가 바뀌어요.<br>75. cv=5는 섞지 않고 앞에서부터 잘라 구간을 통째로 빼요 → <code>KFold(5, shuffle=True, random_state=0)</code>. 시계열이면 섞지 말고 <code>TimeSeriesSplit</code></p></details>
 <details><summary>76 · 77번 정답</summary><p>76. 두 열이 똑같아 합이 1인 조합은 모두 정답이에요. sklearn은 그중 계수 제곱합이 가장 작은 해를 골라요(1² + 0² = 1 &gt; 0.5² + 0.5² = 0.5).<br>77. 테스트의 평균·표준편차가 학습에 섞여 점수가 실제보다 좋게 나와요(누수). 파이프라인은 fit할 때 train(교차검증이면 각 fold의 학습 부분)으로만 변환 기준을 배워요.</p></details>
+<details><summary>78 · 79 · 80번 정답</summary><p>78. StandardScaler는 열(특성)마다, Normalizer는 행(샘플)마다. 역변환은 기준값을 저장하는 StandardScaler만 돼요.<br>79. (8.5 − 4.3) / 3.6 = 1.167. 정상 동작이에요. 범위를 지켜야 하면 <code>clip=True</code><br>80. 5 (√(9 + 16)) / 7 (3 + 4) / 4</p></details>
+<details><summary>81 · 82번 정답</summary><p>81. 둘 다 0(안 산 상품)인 자리가 대부분이라 해밍은 누구와 비교해도 가깝게 나와요. 자카드는 그 자리를 빼고 세요.<br>82. 1.0. 상관은 평균 수준을 무시하고 모양만 봐요. 유클리드 거리는 0이 아니라 10√n이에요.</p></details>
 </div></section>
 
 <div class="band part-band" id="exam"><div class="wrap"><p class="part-no">시험 대비</p><h2 class="part-h">빅데이터분석기사 형식 문제</h2><p>9부 내용을 중심으로 만든 연습 문제예요. 기출문제가 아니에요. 먼저 풀고 정답을 펼쳐 보세요.</p></div></div>
@@ -2492,7 +2577,7 @@ stats.norm.ppf(0.975), stats.norm.cdf(1.96), stats.norm.ppf(6.0)</code></pre></d
 <h2>시험 구성과 필기형 문제</h2>
 <p>필기는 4지선다, 실기는 Python으로 푸는 작업형이에요. 실기는 작업형 1유형(전처리·요약) 10점 × 3, 2유형(예측 모델 → 결과 파일 제출) 40점 × 1, 3유형(통계 검정) 15점 × 2 구성이에요. 시행처 공고(dataq.or.kr)에서 최신 기준을 꼭 확인하세요. 실기 데이터는 원래 CSV로 주어지지만, 여기서는 누구나 바로 돌릴 수 있게 scikit-learn 내장 데이터를 썼어요. 전체 풀이 코드: <a href="https://github.com/Jaesoon546/python_mldl/blob/main/python_begin/exam_prep/bigdata_ml1_solutions.py">exam_prep/bigdata_ml1_solutions.py</a></p>
 
-<h3>필기형 (4지선다) 15문항</h3>
+<h3>필기형 (4지선다) 17문항</h3>
 <ol class="quiz">
 <li>다음 중 비지도학습에 해당하는 것은? ① 로지스틱 회귀 ② 릿지 회귀 ③ K-평균 군집 ④ 랜덤 포레스트 분류</li>
 <li>scikit-learn의 <code>LogisticRegression</code>에 대한 설명으로 옳은 것은? ① 연속형 목표변수를 예측한다 ② 이진·다중 분류에 쓴다 ③ 규제를 적용할 수 없다 ④ <code>C</code>가 클수록 규제가 강하다</li>
@@ -2509,8 +2594,10 @@ stats.norm.ppf(0.975), stats.norm.cdf(1.96), stats.norm.ppf(6.0)</code></pre></d
 <li>Ridge에서 <code>alpha</code>를 매우 크게 하면? ① 과대적합이 심해진다 ② 계수가 0에 가까워져 과소적합이 된다 ③ 일부 계수만 정확히 0이 된다 ④ LinearRegression과 같아진다</li>
 <li><code>make_pipeline(StandardScaler(), Ridge())</code>를 GridSearchCV로 튜닝할 때 파라미터 이름은? ① <code>alpha</code> ② <code>ridge_alpha</code> ③ <code>ridge__alpha</code> ④ <code>Ridge.alpha</code></li>
 <li>두 독립변수의 상관계수가 0.95일 때 생기기 쉬운 문제는? ① 회귀계수의 분산이 커지고 부호가 불안정해진다 ② 잔차가 항상 정규분포를 벗어난다 ③ R²가 음수가 된다 ④ 종속변수가 범주형이 된다</li>
+<li>두 점 (1, 2)와 (4, 6)의 맨해튼 거리는? ① 5 ② 7 ③ 12 ④ 25</li>
+<li>이상치가 많은 연속형 변수에 가장 적절한 스케일러는? ① MinMaxScaler ② MaxAbsScaler ③ RobustScaler ④ Normalizer</li>
 </ol>
-<details><summary>필기형 정답과 해설</summary><p>1 ③ — 정답(y) 없이 비슷한 것끼리 묶어요. 나머지는 지도학습.<br>2 ② — 이름은 회귀지만 분류 모델. C는 규제의 역수라 클수록 규제가 약해요.<br>3 ① — L1은 |β|에 벌점을 줘 일부 계수를 0으로. L2는 0에 가깝게만 줄여요.<br>4 ② — test 정보가 스케일러 기준값(평균·표준편차)에 섞여요.<br>5 ④ — 예: PCA를 스케일링 앞에 두면 단위 큰 변수가 주성분을 지배해 결과가 달라져요.<br>6 ② — Grid는 모든 조합, Randomized는 n_iter개만.<br>7 ③ — 분산 기준이라 단위가 큰 변수가 주성분을 지배해요. 먼저 표준화해요.<br>8 ②<br>9 ② — 학습 데이터만 외운 상태. 규제·교차검증·데이터 추가로 완화해요.<br>10 ① — 확률적 경사하강법, <code>partial_fit</code>으로 나눠 학습 가능. KNN·RBF SVM·가우시안 프로세스는 대용량에서 느려요.<br>11 ② — R² = 1 − 잔차제곱합/전체제곱합이라 평균 예측이 0이에요. 새 데이터에서는 음수도 나와요.<br>12 ③ — [1, a, b, a², ab, b²]. <code>include_bias=False</code>면 5개.<br>13 ② — 0에 가까워지지만 정확히 0은 아니에요. ③은 Lasso 설명.<br>14 ③ — 단계이름(소문자) + 밑줄 두 개 + 파라미터.<br>15 ① — 다중공선성. VIF 10 이상이면 의심하고, 변수 제거·PCA·Ridge로 완화해요.</p></details>
+<details><summary>필기형 정답과 해설</summary><p>1 ③ — 정답(y) 없이 비슷한 것끼리 묶어요. 나머지는 지도학습.<br>2 ② — 이름은 회귀지만 분류 모델. C는 규제의 역수라 클수록 규제가 약해요.<br>3 ① — L1은 |β|에 벌점을 줘 일부 계수를 0으로. L2는 0에 가깝게만 줄여요.<br>4 ② — test 정보가 스케일러 기준값(평균·표준편차)에 섞여요.<br>5 ④ — 예: PCA를 스케일링 앞에 두면 단위 큰 변수가 주성분을 지배해 결과가 달라져요.<br>6 ② — Grid는 모든 조합, Randomized는 n_iter개만.<br>7 ③ — 분산 기준이라 단위가 큰 변수가 주성분을 지배해요. 먼저 표준화해요.<br>8 ②<br>9 ② — 학습 데이터만 외운 상태. 규제·교차검증·데이터 추가로 완화해요.<br>10 ① — 확률적 경사하강법, <code>partial_fit</code>으로 나눠 학습 가능. KNN·RBF SVM·가우시안 프로세스는 대용량에서 느려요.<br>11 ② — R² = 1 − 잔차제곱합/전체제곱합이라 평균 예측이 0이에요. 새 데이터에서는 음수도 나와요.<br>12 ③ — [1, a, b, a², ab, b²]. <code>include_bias=False</code>면 5개.<br>13 ② — 0에 가까워지지만 정확히 0은 아니에요. ③은 Lasso 설명.<br>14 ③ — 단계이름(소문자) + 밑줄 두 개 + 파라미터.<br>15 ① — 다중공선성. VIF 10 이상이면 의심하고, 변수 제거·PCA·Ridge로 완화해요.<br>16 ② — |4 − 1| + |6 − 2| = 7. ①은 유클리드 거리.<br>17 ③ — 중앙값과 IQR을 써서 극단값의 영향을 덜 받아요. ④는 행마다 길이를 맞추는 변환이에요.</p></details>
 
 <h3>실기 작업형 1유형 (전처리·요약, 각 10점)</h3>
 <div class="code"><pre><code>from sklearn.datasets import load_wine, load_diabetes, load_breast_cancer
@@ -2982,6 +3069,23 @@ const fmt=(v,d=2)=>{const r=Math.abs(v)<0.5*Math.pow(10,-d)?0:v;return r.toFixed
   }
   document.querySelectorAll('#chiBtns .btn').forEach(b=>b.addEventListener('click',()=>{cur=b.dataset.k;O=EX[cur].o.map(r=>[...r]);build()}));
   build();
+}
+
+/* ===== 9부 거리 계산 ===== */
+{
+  const V=[[1,0,0,0,1,1,1],[0,0,1,0,0,1,0]],box=document.getElementById('dvBox'),g=i=>document.getElementById(i),sum=a=>a.reduce((x,y)=>x+y,0);
+  box.innerHTML=V.map((r,i)=>'<b>'+'ab'[i]+'</b>'+r.map((v,j)=>'<button type="button" data-i="'+i+'" data-j="'+j+'"></button>').join('')).join('')+'<b>차이</b>'+V[0].map(()=>'<span></span>').join('');
+  const cos=(a,b)=>{const n=Math.sqrt(sum(a.map(x=>x*x))*sum(b.map(x=>x*x)));return n<1e-12?NaN:sum(a.map((x,i)=>x*b[i]))/n},cen=a=>{const m=sum(a)/a.length;return a.map(x=>x-m)};
+  const s=v=>Number.isNaN(v)?'정의 안 됨':String(+Math.abs(v).toFixed(4));
+  const draw=()=>{
+    const [a,b]=V,d=a.map((x,i)=>Math.abs(x-b[i])),n=sum(d),u=a.filter((x,i)=>x||b[i]).length;
+    box.querySelectorAll('button').forEach(e=>{const v=V[e.dataset.i][e.dataset.j];e.textContent=v;e.setAttribute('aria-pressed',v===1);e.setAttribute('aria-label','ab'[e.dataset.i]+'의 '+(+e.dataset.j+1)+'번째 값 '+v)});
+    box.querySelectorAll('span').forEach((e,i)=>{e.textContent=d[i]?'다름':'·';e.className=d[i]?'df':''});
+    const k=cos(a,b),r=cos(cen(a),cen(b));
+    g('dE').textContent=s(Math.sqrt(n));g('dM').textContent=n;g('dC').textContent=n?1:0;g('dH').textContent=s(n/7);g('dJ').textContent=u?s(n/u):'0';g('dK').textContent=s(1-k);g('dR').textContent=s(1-r);
+    g('dvNote').textContent='다른 자리 '+n+'개, 둘 다 0인 자리 '+(7-u)+'개예요. '+(n===0?'두 벡터가 같아요.':u<7?'해밍은 7자리로, 자카드는 '+u+'자리로 나눠서 자카드가 더 커요.':'둘 다 0인 자리가 없어 해밍과 자카드가 같아요.')+(Number.isNaN(k)?' 모두 0인 벡터는 길이가 0이라 코사인 거리를 정의할 수 없어요.':Number.isNaN(r)?' 값이 모두 같은 벡터는 상관계수를 정의할 수 없어요.':' 피어슨 상관계수는 '+(Math.abs(r)<5e-5?0:+r.toFixed(4)).toString().replace('-','−')+'예요.');
+  };
+  box.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;V[t.dataset.i][t.dataset.j]^=1;draw()});draw();
 }
 
 /* ===== 6부 AR(1), 9부 규제·다항·교차검증 (값은 statsmodels·scikit-learn으로 미리 계산) ===== */
