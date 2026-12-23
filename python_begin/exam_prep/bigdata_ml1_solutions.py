@@ -1,4 +1,4 @@
-# 빅데이터분석기사 형식 대비 문제 풀이 (학습노트 #exam) — 머신러닝 1일차(12/22) 기반, 직접 만든 예제
+# 빅데이터분석기사 형식 대비 문제 풀이 (학습노트 #exam) — 머신러닝 1~2일차(12/22~23) 기반, 직접 만든 예제
 # 학습노트에 실린 코드를 순서대로 모은 파일이에요. 인터넷 없이 실행되고, result.csv를 실행 폴더에 저장해요.
 
 # ===== 작업형 1유형 준비 =====
@@ -141,6 +141,27 @@ final = make_pipeline(prep, models["lr"]).fit(X, y)
 pred = final.predict(test.drop(columns="id"))                # F1은 확률이 아니라 0/1을 제출
 pd.DataFrame({"pred": pred}).to_csv("result.csv", index=False)
 print(pd.read_csv("result.csv").shape)                       # (200, 1)
+
+# ===== 작업형 2유형 ④ 악성 찾기(재현율) =====
+from sklearn.model_selection import RandomizedSearchCV
+from sklearn.metrics import confusion_matrix, recall_score
+
+bc = load_breast_cancer(as_frame=True).frame
+bc["cancer"] = (bc["target"] == 0).astype(int)               # 악성(0)을 1로 뒤집기
+X = bc.drop(columns=["target", "cancer"]); y = bc["cancer"]  # target을 남기면 정답이 새어 들어감
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.3, stratify=y, random_state=42)
+
+rs = RandomizedSearchCV(RandomForestClassifier(n_estimators=100, random_state=42),
+                        {"max_depth": [None, 5, 10], "min_samples_leaf": [1, 2, 5, 10],
+                         "max_features": ["sqrt", "log2"], "class_weight": [None, "balanced"]},
+                        n_iter=10, cv=3, scoring="recall", random_state=42, n_jobs=-1)
+rs.fit(X_tr, y_tr)
+print(rs.best_params_, round(rs.best_score_, 3))             # nan이 아닌지 확인  0.932
+
+pred = rs.predict(X_te)
+tn, fp, fn, tp = confusion_matrix(y_te, pred).ravel()        # 행 = 실제, 열 = 예측
+print(tn, fp, fn, tp)                                        # 104 3 5 59
+print(round(tp / (tp + fn), 3), round(recall_score(y_te, pred), 3))   # 0.922 0.922
 
 # ===== 작업형 3유형 준비 =====
 dia = load_diabetes(as_frame=True, scaled=False).frame       # 442명, target은 1년 후 진행 정도

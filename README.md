@@ -26,7 +26,7 @@ R 수업을 마치고 NumPy부터 다시 시작했어요. 수업 진도에 맞�
 
 **[학습노트 열기 → jaesoon546.github.io/Python_MLDL](https://jaesoon546.github.io/Python_MLDL/)** (원본: [index.html](index.html))
 
-수업 코드를 개념 중심으로 다시 정리한 한 페이지 노트예요. [R 학습노트](https://jaesoon546.github.io/R/)와 같은 디자인과 색 규칙(빨강 = 행·앞 피연산자, 파랑 = 열·뒤 피연산자)을 써요. 값을 직접 바꿔 보는 그림(axis 집계, strides 계산기, 슬라이싱, 브로드캐스팅 판정, 극값·변곡점 탐색, 과적합 비교, loc·iloc 비교, pandas ↔ SQL 탐색, merge 방식 비교, 이상치 기준 비교, 카이제곱 계산기, AR(1)과 정상성, Lasso·Ridge 계수, 다항 회귀 차수·규제, 교차검증 분할, 두 벡터의 거리), R ↔ Python 대응표, 명령어 모음, 정답이 있는 확인 문제가 들어 있어요.
+수업 코드를 개념 중심으로 다시 정리한 한 페이지 노트예요. [R 학습노트](https://jaesoon546.github.io/R/)와 같은 디자인과 색 규칙(빨강 = 행·앞 피연산자, 파랑 = 열·뒤 피연산자)을 써요. 값을 직접 바꿔 보는 그림(axis 집계, strides 계산기, 슬라이싱, 브로드캐스팅 판정, 극값·변곡점 탐색, 과적합 비교, loc·iloc 비교, pandas ↔ SQL 탐색, merge 방식 비교, 이상치 기준 비교, 카이제곱 계산기, AR(1)과 정상성, Lasso·Ridge 계수, 다항 회귀 차수·규제, 교차검증 분할, 두 벡터의 거리, 나무의 질문 고르기, 결정 경계와 규제, 임계값과 혼동행렬), R ↔ Python 대응표, 명령어 모음, 정답이 있는 확인 문제가 들어 있어요.
 
 | 부 | 내용 |
 |---|---|
@@ -39,7 +39,8 @@ R 수업을 마치고 NumPy부터 다시 시작했어요. 수업 진도에 맞�
 | 7부 시계열 모델 (12/16) | 우도·AIC/BIC/HQIC, ACF·PACF로 차수 후보, 외생변수 ARIMA(macrodata)·잔차 진단(Ljung-Box·Shapiro·H), RMSE·MAPE, **★ 맥주 생산량 Box-Jenkins**(SARIMA(2,1,1)(0,1,1)12 선택, 검증 RMSE 12.87), auto_arima 결과 진단, 푸리에 외생변수 SARIMAX(계절 차분과 충돌, K 선택), 볼린저 밴드 매매 신호 |
 | 8부 VAR와 공적분 & VECM (12/17) | VAR 연립방정식·시차 선택·그레인저 인과·예측과 손계산·역변환, Johansen 공적분 rank, **★ VECM**(β 장기균형·α 조정 속도, 독일 금리·인플레이션의 피셔 관계), 직교화 IRF·FEVD와 변수 순서, 가격 퍼즐, 시계열 모델 선택 흐름 |
 | 9부 머신러닝 1일차 (12/22) | 학습 방법과 Estimator 구조, 선형 회귀와 MSE·R²(당뇨·캘리포니아 집값), 분할 운과 다중공선성, 스케일링 실습(함수 vs 클래스, 열 vs 행 기준), Ridge·Lasso(alpha별 계수 그림), 다항 회귀(차수·규제 탐색), **★ 파이프라인·GridSearchCV**(`단계__파라미터`, 정렬된 데이터에 `cv=5`를 쓰는 함정), 거리와 유사도(유클리드·맨해튼·해밍·자카드·코사인·피어슨) |
-| 복습·시험 대비 | R ↔ Python 대응표, 명령어 모음, 확인 문제 82문항(1~9부), **빅데이터분석기사 형식 문제**(필기형 20문항, 실기 1유형 5문제·2유형 3문제·3유형 4문제와 풀이) |
+| 10부 머신러닝 2일차 (12/23) | 의사결정나무(iris, `plot_tree`, rpart와 차이), **★ 불순도와 정보 이득**(지니·엔트로피 손계산), 결정 경계와 규제(make_moons), 배깅과 부스팅, 하이퍼파라미터 탐색 4가지(Grid·Random·Halving·Optuna)와 `nan` 점수 함정, 분류 평가(혼동행렬·재현율·정밀도·AUC, 임계값) |
+| 복습·시험 대비 | R ↔ Python 대응표, 명령어 모음, 확인 문제 94문항(1~10부), **빅데이터분석기사 형식 문제**(필기형 30문항, 실기 1유형 5문제·2유형 4문제·3유형 4문제와 풀이) |
 
 ## 폴더 구조
 
@@ -56,6 +57,7 @@ Python_MLDL/
 │   ├── Python_programing_7.py      # ARIMA·SARIMA·SARIMAX
 │   ├── Python_programing_8.py      # VAR·VECM
 │   ├── Python_programing_9.py      # 선형 회귀·규제·다항 회귀·GridSearchCV·스케일링·거리
+│   ├── Python_programing_10.py     # 의사결정나무·결정 경계·랜덤 포레스트 튜닝
 │   ├── exam_prep/                  # 빅데이터분석기사 형식 대비 문제 풀이
 │   │   └── bigdata_ml1_solutions.py
 │   └── timeseries_extra/           # 수업 내용을 정리해 다시 만든 노트북
@@ -86,6 +88,7 @@ Python_MLDL/
 | 12/16 | [Python_programing_7.py](python_begin/Python_programing_7.py) | 시계열 모델 | 우도, shift·차분·계절 사인 데이터, ACF/PACF, macrodata 성장률 + 외생변수 ARIMA·진단·예측 그림, 오차 지표·상관·정상성·ARIMA 차수·잔차 연습문제, 맥주 ADF·그리드 탐색·후보 비교·예측, auto_arima, 푸리에 exog SARIMAX, stock_px 볼린저 밴드 신호 |
 | 12/17 | [Python_programing_8.py](python_begin/Python_programing_8.py) | VAR·VECM | FRED CSV 다운로드(실패 시 macrodata 대체), 원시·로그·차분 ADF, VAR 시차·적합·그레인저·예측·역변환, interest_inflation 단위근, VECM 시차·Johansen rank·모델 자동 선택, β·α, 그레인저·IRF |
 | 12/22 | [Python_programing_9.py](python_begin/Python_programing_9.py) | 머신러닝: 선형 회귀 | LinearRegression과 회귀선·외삽, 당뇨 데이터 회귀(MSE·R²), Lasso·LassoCV, PolynomialFeatures·RidgeCV 파이프라인, x·sin(x) 3·4·5차 비교와 계수·MSE·R² 표, `set_params`, GridSearchCV(`cv=5` vs `KFold(shuffle=True)`), 회귀식 출력, 캘리포니아 집값 회귀, 스케일링 네 가지 비교, iris StandardScaler·MinMaxScaler·역변환, `normalize`(L2·L1), 거리와 피어슨 상관계수 |
+| 12/23 | [Python_programing_10.py](python_begin/Python_programing_10.py) | 머신러닝: 의사결정나무·탐색 | iris DecisionTreeClassifier·`plot_tree`, 엔트로피·지니·이득 직접 계산(sklearn 값과 비교), 불순도 곡선, 교차검증·GridSearchCV, 결정 경계 함수(iris·make_moons), 불순도 기준 × 규제 비교, Optuna, 유방암 + 랜덤 포레스트로 GridSearchCV·RandomizedSearchCV·HalvingRandomSearchCV·Optuna 비교 |
 | 12/16~17 | [timeseries_extra/](python_begin/timeseries_extra/) | 정리 노트북 | 수업 질문을 바탕으로 다시 만든 실행 완료 노트북: 맥주 SARIMA 전체 흐름(검정 → 탐색 → 진단 → 미래 24개월), 푸리에 K 비교, 주가 VAR 11단계 |
 
 ## 과제 assignment/
@@ -100,7 +103,7 @@ Python_MLDL/
 수업은 **Google Colab**에서 진행해요. 파일은 `# %%` 줄로 셀이 나뉘어 있어서 Colab에 셀 단위로 붙여 넣거나, VS Code·PyCharm에서 셀 단위로 실행할 수 있어요.
 
 ```bash
-pip install numpy matplotlib scipy pandas seaborn scikit-learn pandasql duckdb openpyxl requests beautifulsoup4 statsmodels pmdarima
+pip install numpy matplotlib scipy pandas seaborn scikit-learn pandasql duckdb openpyxl requests beautifulsoup4 statsmodels pmdarima optuna
 python python_begin/Python_programing_1.py
 python python_begin/Python_programing_2.py
 python python_begin/Python_programing_3.py
@@ -120,6 +123,7 @@ python assignment/services_311/services_311_analysis.py data/services.csv
 | 5 | `pandas`, `numpy`, `matplotlib`, `seaborn`, `scipy`, `scikit-learn`, `openpyxl`, `requests`, `beautifulsoup4` | Drive 경로가 없으면 실행 폴더의 `data/`(또는 `DATA_DIR=경로`)에서 `sales-funnel.xlsx`·`services.csv`를 읽고 `jumsu.csv`를 저장해요(수업 자료라 저장소에는 올리지 않았어요). `sns.load_dataset`(flights·planets·tips)은 인터넷이 필요해요. KBO 순위표 수집은 네트워크가 막히면 건너뛰어요. 수업 노트북에서 지워진 `pie_data` 셀은 다시 추가했어요. 그림 창 없이(Agg) 실행할 때 그래프가 겹치지 않도록 `show()` 뒤에 그림을 닫아요 |
 | 6~8 | `statsmodels`, `pandas`, `numpy`, `matplotlib`, (`pmdarima`, `mplfinance`, `FinanceDataReader`, `yfinance`, `sqlalchemy`·`pymysql`) | Colab 노트북을 셀 그대로 옮긴 파일이에요(Colab 명령은 주석). Drive의 `austr.csv`·`AirPassengers.csv`·`stock_px.csv`와 인터넷(주가·FRED)이 필요하고, 6일차 DB 저장 셀은 접속 정보를 자리표시자로 바꿔서 그대로는 실행되지 않아요. 7일차 `auto_arima` 셀은 오래 걸려요. 세 파일은 문법 검사만 했고, 수업 노트북 실행 결과와 대표 셀들은 수업 중에 하나씩 확인했어요. `timeseries_extra/`의 노트북은 처음부터 끝까지 실행한 결과가 들어 있어요 |
 | 9 | `scikit-learn`, `numpy`, `pandas`, `matplotlib`, `seaborn`, `scipy` | 캘리포니아 집값 데이터(`fetch_california_housing`)는 처음 한 번 인터넷에서 내려받아요. 이 셀의 결과는 Colab 실행값이고, 나머지는 로컬에서도 끝까지 실행했어요. 첫 GridSearchCV 셀은 섞지 않은 `cv=5`의 문제를 보여 주려고 그대로 뒀고, 바로 다음 셀이 수정본이에요 |
+| 10 | `scikit-learn`(1.6 이상 권장), `numpy`, `pandas`, `matplotlib`, `seaborn`, `optuna` | `pip install optuna`가 필요해요. 랜덤 포레스트의 Grid·Random·Optuna 셀은 Colab에서 각각 약 2분·3분·5분 걸렸고, 이 세 셀은 로컬에서 다시 실행하지 않고 Colab 결과를 확인했어요. 나머지 셀은 로컬에서도 실행해 Colab과 같은 값이 나왔어요 |
 | 과제 | `pandas`, `numpy`, `matplotlib`, `scipy`, `duckdb` | 실행 폴더의 `data/processed.cleveland.data`를 쓰고, 없으면 UCI에서 내려받아요. 결과로 `heart_cleveland_clean.csv`를 저장해요. 311 과제는 `services.csv` 경로를 인자로 주고, `figures/`에 그래프 2개를 저장해요 |
 
 NumPy 2.5.3 · Matplotlib 3.11 · SciPy 1.18 · pandas 3.0.5 · DuckDB 2.0.1 · scikit-learn 1.9.1 · seaborn 0.13.2 / Python 3에서 1~5·9일차 파일(9일차의 집값 데이터는 대체 데이터로 확인)과 과제, `exam_prep/`, `timeseries_extra/`가 처음부터 끝까지 오류 없이 실행되는 것을 확인했어요(statsmodels 0.15).
