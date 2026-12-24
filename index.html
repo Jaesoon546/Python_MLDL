@@ -225,6 +225,7 @@ nav.js .toc-s{display:none}nav.js .toc-s.on{display:flex}
 @media(min-width:601px){table.stack th:first-child,table.stack td:first-child{min-width:5.5em}}
 .opt{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:2px 24px}.opt li{display:grid;grid-template-columns:1.6em minmax(0,1fr)}.opt span{color:var(--mute)}ol.quiz>li{margin-bottom:18px}
 .cm{display:grid;grid-template-columns:auto repeat(2,minmax(0,1fr));gap:6px;align-items:stretch;max-width:460px;font-size:14px;margin:0 0 1em}.cm b{align-self:center;font-weight:600;text-align:center}.cm span{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:12px 6px;text-align:center;font-size:26px;font-weight:700;line-height:1.2}.cm small{display:block;font-size:13px;font-weight:400;color:var(--mute)}.cm .x{background:var(--rowbg);border-color:var(--row);color:var(--row)}
+.sm3{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}.sm3 i{display:block;height:12px;background:var(--rule);border-radius:4px;overflow:hidden;margin-top:8px}.sm3 i b{display:block;height:100%}
 @media print{nav.toc,.copy{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -259,11 +260,11 @@ nav.js .toc-s{display:none}nav.js .toc-s.on{display:flex}
 </div>
 </header>
 
-<nav class="toc" aria-label="목차"><div class="toc-p"><a href="#map" data-p="map">흐름</a><a href="#part1" data-p="1" class="t1">1부</a><a href="#part2" data-p="2" class="t1">2부</a><a href="#part3" data-p="3" class="t2">3부</a><a href="#part4" data-p="4" class="t2">4부</a><a href="#part5" data-p="5" class="t2">5부</a><a href="#part6" data-p="6" class="t3">6부</a><a href="#part7" data-p="7" class="t3">7부</a><a href="#part8" data-p="8" class="t3">8부</a><a href="#part9" data-p="9" class="t4">9부</a><a href="#part10" data-p="10" class="t4">10부</a><a href="#rpy" data-p="rpy">R ↔ Python</a><a href="#cheat" data-p="cheat">명령어</a><a href="#quiz" data-p="quiz">확인 문제</a><a href="#exam" data-p="exam">시험 대비</a></div><div class="toc-s t1" data-p="1"><a href="#why">왜 ndarray</a><a href="#attr">속성·dtype</a><a href="#create">만들기</a><a href="#random">난수</a><a href="#axis">axis</a><a href="#reshape">reshape·차원</a><a href="#index">인덱싱</a><a href="#method">함수 vs 메서드</a><a href="#ops">연산·행렬곱</a><a href="#bcast">브로드캐스팅</a><a href="#vector">벡터화·ufunc</a></div><div class="toc-s t1" data-p="2"><a href="#fancy">팬시·불리언</a><a href="#where">where</a><a href="#math">수학 함수</a><a href="#linalg">선형대수</a><a href="#extrema">★ 극값·변곡점</a><a href="#fit">최소제곱·과적합</a><a href="#stats">기술통계</a><a href="#mpl">Matplotlib</a></div><div class="toc-s t2" data-p="3"><a href="#series">Series·DataFrame</a><a href="#pdindex">★ loc·iloc</a><a href="#filter">행 고르기</a><a href="#sqlx">pandas ↔ SQL</a><a href="#derive">파생변수·집계</a><a href="#stats3">요약 통계</a><a href="#time">시계열</a><a href="#sqltools">DuckDB</a><a href="#heart">과제: 심장질환</a></div><div class="toc-s t2" data-p="4"><a href="#prep">★ 누수·fit/transform</a><a href="#combine">merge·concat</a><a href="#clean4">중복·replace</a><a href="#missing">결측</a><a href="#outlier">★ 이상치</a><a href="#scaling">스케일링</a><a href="#category4">범주화·one-hot</a><a href="#custeda">고객 데이터</a><a href="#regex4">정규표현식</a></div><div class="toc-s t2" data-p="5"><a href="#acc5">accessor·날짜</a><a href="#bin5">cut·KDE</a><a href="#multi5">MultiIndex</a><a href="#gtf5">agg·transform·filter</a><a href="#long5">melt·stack</a><a href="#chi5">★ 카이제곱</a><a href="#pivot5">pivot_table</a><a href="#scipy5">scipy.stats</a><a href="#scrape5">웹 표</a><a href="#nyc311">과제: 311</a></div><div class="toc-s t3" data-p="6"><a href="#time6">시간 인덱스</a><a href="#resample6">resample</a><a href="#roll6">shift·rolling</a><a href="#stat6">★ 정상성</a><a href="#decomp6">분해·평활</a></div><div class="toc-s t3" data-p="7"><a href="#aic7">AIC·ACF</a><a href="#diag7">잔차 진단</a><a href="#box7">★ Box-Jenkins</a></div><div class="toc-s t3" data-p="8"><a href="#var8">VAR</a><a href="#vecm8">★ VECM</a><a href="#irf8">IRF·퍼즐</a></div><div class="toc-s t4" data-p="9"><a href="#learn9">Estimator</a><a href="#lin9">선형 회귀</a><a href="#scale9">스케일링</a><a href="#reg9">규제</a><a href="#poly9">다항 회귀</a><a href="#sk9">★ 파이프라인·CV</a><a href="#dist9">거리</a></div><div class="toc-s t4" data-p="10"><a href="#tree10">의사결정나무</a><a href="#imp10">★ 불순도</a><a href="#bound10">경계·규제</a><a href="#ens10">배깅·부스팅</a><a href="#search10">탐색 4가지</a><a href="#eval10">분류 평가</a></div></nav>
+<nav class="toc" aria-label="목차"><div class="toc-p"><a href="#map" data-p="map">흐름</a><a href="#part1" data-p="1" class="t1">1부</a><a href="#part2" data-p="2" class="t1">2부</a><a href="#part3" data-p="3" class="t2">3부</a><a href="#part4" data-p="4" class="t2">4부</a><a href="#part5" data-p="5" class="t2">5부</a><a href="#part6" data-p="6" class="t3">6부</a><a href="#part7" data-p="7" class="t3">7부</a><a href="#part8" data-p="8" class="t3">8부</a><a href="#part9" data-p="9" class="t4">9부</a><a href="#part10" data-p="10" class="t4">10부</a><a href="#part11" data-p="11" class="t4">11부</a><a href="#rpy" data-p="rpy">R ↔ Python</a><a href="#cheat" data-p="cheat">명령어</a><a href="#quiz" data-p="quiz">확인 문제</a><a href="#exam" data-p="exam">시험 대비</a></div><div class="toc-s t1" data-p="1"><a href="#why">왜 ndarray</a><a href="#attr">속성·dtype</a><a href="#create">만들기</a><a href="#random">난수</a><a href="#axis">axis</a><a href="#reshape">reshape·차원</a><a href="#index">인덱싱</a><a href="#method">함수 vs 메서드</a><a href="#ops">연산·행렬곱</a><a href="#bcast">브로드캐스팅</a><a href="#vector">벡터화·ufunc</a></div><div class="toc-s t1" data-p="2"><a href="#fancy">팬시·불리언</a><a href="#where">where</a><a href="#math">수학 함수</a><a href="#linalg">선형대수</a><a href="#extrema">★ 극값·변곡점</a><a href="#fit">최소제곱·과적합</a><a href="#stats">기술통계</a><a href="#mpl">Matplotlib</a></div><div class="toc-s t2" data-p="3"><a href="#series">Series·DataFrame</a><a href="#pdindex">★ loc·iloc</a><a href="#filter">행 고르기</a><a href="#sqlx">pandas ↔ SQL</a><a href="#derive">파생변수·집계</a><a href="#stats3">요약 통계</a><a href="#time">시계열</a><a href="#sqltools">DuckDB</a><a href="#heart">과제: 심장질환</a></div><div class="toc-s t2" data-p="4"><a href="#prep">★ 누수·fit/transform</a><a href="#combine">merge·concat</a><a href="#clean4">중복·replace</a><a href="#missing">결측</a><a href="#outlier">★ 이상치</a><a href="#scaling">스케일링</a><a href="#category4">범주화·one-hot</a><a href="#custeda">고객 데이터</a><a href="#regex4">정규표현식</a></div><div class="toc-s t2" data-p="5"><a href="#acc5">accessor·날짜</a><a href="#bin5">cut·KDE</a><a href="#multi5">MultiIndex</a><a href="#gtf5">agg·transform·filter</a><a href="#long5">melt·stack</a><a href="#chi5">★ 카이제곱</a><a href="#pivot5">pivot_table</a><a href="#scipy5">scipy.stats</a><a href="#scrape5">웹 표</a><a href="#nyc311">과제: 311</a></div><div class="toc-s t3" data-p="6"><a href="#time6">시간 인덱스</a><a href="#resample6">resample</a><a href="#roll6">shift·rolling</a><a href="#stat6">★ 정상성</a><a href="#decomp6">분해·평활</a></div><div class="toc-s t3" data-p="7"><a href="#aic7">AIC·ACF</a><a href="#diag7">잔차 진단</a><a href="#box7">★ Box-Jenkins</a></div><div class="toc-s t3" data-p="8"><a href="#var8">VAR</a><a href="#vecm8">★ VECM</a><a href="#irf8">IRF·퍼즐</a></div><div class="toc-s t4" data-p="9"><a href="#learn9">Estimator</a><a href="#lin9">선형 회귀</a><a href="#scale9">스케일링</a><a href="#reg9">규제</a><a href="#poly9">다항 회귀</a><a href="#sk9">★ 파이프라인·CV</a><a href="#dist9">거리</a></div><div class="toc-s t4" data-p="10"><a href="#tree10">의사결정나무</a><a href="#imp10">★ 불순도</a><a href="#bound10">경계·규제</a><a href="#ens10">배깅·부스팅</a><a href="#search10">탐색 4가지</a><a href="#eval10">분류 평가</a></div><div class="toc-s t4" data-p="11"><a href="#xgb11">한눈에</a><a href="#leaf11">★ 잎의 값</a><a href="#stop11">조기 종료</a><a href="#dm11">DMatrix</a><a href="#prob11">시그모이드·소프트맥스</a><a href="#use11">사용법</a></div></nav>
 
 <section class="band" id="map"><div class="wrap">
 <h2>이 노트의 흐름: NumPy → 데이터 → 머신러닝 → 딥러닝</h2>
-<p>수업이 진행되면 부를 하나씩 추가해요. 지금은 1부(12/08)부터 10부(12/23)까지 있어요. 처음 읽는다면 위에서 아래로, 복습할 때는 각 부의 ★ 핵심과 <a href="#quiz">확인 문제</a>부터 보세요. R 노트에서 손으로 계산한 행렬·통계가 여기서는 배열 연산 한 줄로 바뀌어요.</p>
+<p>수업이 진행되면 부를 하나씩 추가해요. 지금은 1부(12/08)부터 11부(12/24)까지 있어요. 처음 읽는다면 위에서 아래로, 복습할 때는 각 부의 ★ 핵심과 <a href="#quiz">확인 문제</a>부터 보세요. R 노트에서 손으로 계산한 행렬·통계가 여기서는 배열 연산 한 줄로 바뀌어요.</p>
 <div class="tracks">
 <section class="trk t1"><div class="trk-h"><h3>배열과 수학</h3><p>숫자를 담고 계산하는 방법. 뒤의 모든 도구가 이 위에서 돌아가요.</p></div><ol>
 <li><a class="num" href="#part1" aria-label="1부로 이동">1</a><div><p class="part-title">NumPy ndarray 기초 <span>12/08</span></p><p><a href="#why">왜 ndarray</a> · <a href="#attr">속성·dtype</a> · <a href="#create">만들기</a> · <a href="#random">난수</a> · <a href="#axis">axis</a> · <a href="#reshape">reshape</a> · <a href="#index">인덱싱</a> · <a href="#method">함수 vs 메서드</a> · <a href="#ops">행렬곱</a> · <a href="#bcast">브로드캐스팅</a> · <a href="#vector">벡터화</a></p></div></li>
@@ -282,6 +283,7 @@ nav.js .toc-s{display:none}nav.js .toc-s.on{display:flex}
 <section class="trk t4"><div class="trk-h"><h3>머신러닝</h3><p>데이터에서 규칙을 배우고, 새 데이터로 채점해요. 진행 중이에요.</p></div><ol>
 <li><a class="num" href="#part9" aria-label="9부로 이동">9</a><div><p class="part-title">머신러닝 1일차: scikit-learn과 선형 회귀 <span>12/22</span></p><p><a href="#learn9">학습 방법·Estimator</a> · <a href="#lin9">선형 회귀·R²</a> · <a href="#scale9">스케일링 실습</a> · <a href="#reg9">Lasso·Ridge</a> · <a href="#poly9">다항 회귀</a> · <b><a href="#sk9">★ 파이프라인·GridSearchCV</a></b> · <a href="#dist9">거리·유사도</a></p></div></li>
 <li><a class="num" href="#part10" aria-label="10부로 이동">10</a><div><p class="part-title">머신러닝 2일차: 의사결정나무와 하이퍼파라미터 탐색 <span>12/23</span></p><p><a href="#tree10">의사결정나무</a> · <b><a href="#imp10">★ 불순도·정보 이득</a></b> · <a href="#bound10">결정 경계·규제</a> · <a href="#ens10">배깅·부스팅</a> · <a href="#search10">Grid·Random·Halving·Optuna</a> · <a href="#eval10">혼동행렬·AUC</a></p></div></li>
+<li><a class="num" href="#part11" aria-label="11부로 이동">11</a><div><p class="part-title">머신러닝 3일차: XGBoost <span>12/24</span></p><p><a href="#xgb11">XGBoost 한눈에</a> · <b><a href="#leaf11">★ 테일러·뉴턴·잎의 값</a></b> · <a href="#stop11">학습 곡선·조기 종료</a> · <a href="#dm11">DMatrix</a> · <a href="#prob11">시그모이드·소프트맥스</a> · <a href="#use11">XGBClassifier</a></p></div></li>
 </ol></section>
 </div>
 <h3>앞에서 배운 것이 뒤에서 다시 나와요</h3>
@@ -297,6 +299,7 @@ nav.js .toc-s{display:none}nav.js .toc-s.on{display:flex}
 <tr><td><a href="#fit">최소제곱·과적합</a></td><td>학습 오차가 아니라 검증 오차로 골라요</td><td>9부 <a href="#poly9">다항 회귀</a>와 <a href="#sk9">GridSearchCV</a>가 같은 일을 자동으로 해요</td></tr>
 <tr><td><a href="#prep">fit은 train에서만</a></td><td>테스트 정보가 새면 점수가 부풀려져요</td><td>9부 파이프라인이 이 규칙을 지켜 줘요. 시계열은 섞지 않고 시간순으로 나눠요</td></tr>
 <tr><td><a href="#sk9">교차검증·GridSearchCV</a></td><td>여러 번 나눠 재고 평균으로 골라요</td><td>10부 <a href="#search10">네 가지 탐색</a>이 모두 이 위에서 돌아가요</td></tr>
+<tr><td><a href="#ens10">배깅·부스팅</a></td><td>나무를 여러 그루 모아요</td><td>11부 <a href="#xgb11">XGBoost</a>가 부스팅에 2차 미분과 규제를 더한 모델이에요</td></tr>
 </tbody></table></div>
 </div></section>
 
@@ -2493,6 +2496,220 @@ study.best_params, study.best_value      # 끝에 _ 없음</code></pre></div></d
 <div class="warnbox"><p><b>10부(12/23) 수업에서 만난 에러·주의</b></p><p><code>grappviz-dev</code> → <code>graphviz-dev</code> · <code>pygraphbiz</code> → <code>pygraphviz</code> · <code>plt.plot(x.y)</code>처럼 쉼표 대신 점 · 결정 경계의 y 범위에 <code>X[:, 0]</code> 사용(→ <code>X[:, 1]</code>) · <code>resource="n_estimators"</code> 뒤 쉼표 누락 · <code>summarize</code>에 이미 요약한 딕셔너리를 다시 넣기 · Optuna의 <code>best_params</code>에 모델에 없는 <code>use_depth</code>가 섞임(빼고 넣기)</p></div>
 </div></section>
 
+<div class="band part-band t4" id="part11"><div class="wrap pb"><span class="pb-n" aria-hidden="true">11</span><div><p class="part-no">11부 · 12/24</p><h2 class="part-h">머신러닝 3일차: XGBoost</h2><p>10부에서 개념만 본 부스팅의 본편이에요. 얕은 나무를 차례로 더하면서 <a href="#leaf11">잎의 값</a>을 어떻게 정하는지 숫자 네 개로 직접 계산하고, <a href="#stop11">조기 종료</a>로 멈출 때를 찾고, 점수를 <a href="#prob11">확률로 바꾸는 과정</a>까지 이어 봤어요.</p></div></div></div>
+
+<section class="t4 band" id="xgb11"><div class="wrap">
+<h2>XGBoost 한눈에: 틀린 만큼 다음 나무가 고쳐요</h2>
+<p>새 예측 = 지금 예측 + <code>learning_rate</code> × 새 나무의 잎 값. 새 나무는 정답이 아니라 <b>지금까지 틀린 방향과 정도</b>를 배워요. 2차 미분까지 쓰고 규제가 식 안에 들어 있는 것이 일반적인 Gradient Boosting과 다른 점이에요.</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>문제</th><th><code>objective</code></th><th><code>xgb.train</code> 모델의 predict 결과</th></tr></thead>
+<tbody>
+<tr><td>회귀</td><td><code>reg:squarederror</code></td><td>숫자</td></tr>
+<tr><td>이진 분류</td><td><code>binary:logistic</code></td><td>1일 확률</td></tr>
+<tr><td>다중 분류</td><td><code>multi:softmax</code> + <code>num_class</code></td><td>클래스 번호</td></tr>
+<tr><td>다중 분류(확률)</td><td><code>multi:softprob</code> + <code>num_class</code></td><td>클래스마다 확률</td></tr>
+</tbody></table></div>
+<div class="tbl"><table class="stack">
+<thead><tr><th>과적합 조절</th><th>강해지는 방향</th><th>정하는 것</th></tr></thead>
+<tbody>
+<tr><td><code>max_depth</code></td><td>작게</td><td>나무를 얼마나 깊게 할지</td></tr>
+<tr><td><code>gamma</code> (min_split_loss)</td><td>크게</td><td>이득이 이만큼은 되어야 <b>나눔</b></td></tr>
+<tr><td><code>min_child_weight</code></td><td>크게</td><td>가지마다 필요한 최소 h의 합. 이만큼 안 되면 <b>안 나눔</b></td></tr>
+<tr><td><code>reg_lambda</code> (L2, 기본 1)</td><td>크게</td><td>잎의 <b>값</b>을 줄임</td></tr>
+<tr><td><code>reg_alpha</code> (L1, 기본 0)</td><td>크게</td><td>잎의 <b>값</b>을 줄이고 0으로도 만듦</td></tr>
+<tr><td><code>learning_rate</code> (eta, 기본 0.3)</td><td>작게</td><td>나무 하나를 얼마나 반영할지. 작으면 나무가 더 필요</td></tr>
+<tr><td><code>subsample</code>, <code>colsample_bytree</code></td><td>작게</td><td>나무마다 쓰는 행·열의 비율</td></tr>
+</tbody></table></div>
+<div class="warnbox"><p><b>슬라이드에서 바로잡을 부분</b></p><p>① <code>gamma</code>는 gblinear가 아니라 <b>gbtree</b>의 규제예요. gblinear에 넣으면 쓰이지 않는다는 경고가 나와요. ② <code>alpha</code>, <code>lambda</code>는 gbtree에서도 써요(계수 대신 잎의 값). ③ 교차검증은 <code>Booster.cv</code>가 아니라 <code>xgb.cv()</code>예요. ④ 병렬 학습은 나무끼리가 아니라 나무 <b>하나 안에서</b> 분할점을 나눠 찾는 거예요.</p></div>
+</div></section>
+
+<section class="t4 band key-band" id="leaf11"><div class="wrap">
+<p class="key-tag">★ 11부 핵심</p>
+<h2>테일러 급수 → 뉴턴법 → 잎의 값</h2>
+<p>안개 낀 산에서 골짜기를 찾는다고 생각해 보세요. 발밑의 <b>기울기 g</b>와 <b>휘어진 정도 h</b>만으로 그린 약도가 2차 테일러 근사이고, 약도에서 가장 낮은 곳으로 가는 것이 뉴턴법이에요.</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>단계</th><th>식</th><th>뜻</th></tr></thead>
+<tbody>
+<tr><td>테일러 근사</td><td>손실(w) ≈ 지금 손실 + g·w + ½·h·w²</td><td>복잡한 손실을 포물선으로</td></tr>
+<tr><td>뉴턴법</td><td>w = −g ÷ h</td><td>포물선의 바닥</td></tr>
+<tr><td><b>잎의 값</b></td><td><b>w = −G ÷ (H + λ)</b></td><td>잎에 있는 g, h의 합에 L2 규제를 더함</td></tr>
+<tr><td>분할 이득</td><td>G왼²÷(H왼+λ) + G오²÷(H오+λ) − G²÷(H+λ)</td><td>gamma보다 작으면 나누지 않음</td></tr>
+</tbody></table></div>
+<h3>약도가 얼마나 맞을까요?</h3>
+<p>정답이 1인 샘플 하나의 로그 손실이에요. 현재 점수를 옮기면서 진짜 손실과 약도가 어디서 벌어지는지 보세요.</p>
+<div class="rxform"><label for="tyF">현재 점수 <b id="tyFv"></b></label><input type="range" id="tyF" min="-3" max="3" step="0.25" value="0"></div>
+<div class="rxform"><label for="tyL">λ <b id="tyLv"></b></label><input type="range" id="tyL" min="0" max="2" step="0.25" value="0"></div>
+<div class="kpis">
+<div class="kpi"><p class="kpi-l">확률 p</p><p class="kpi-v" id="tyP">—</p></div>
+<div class="kpi"><p class="kpi-l">g = p − y</p><p class="kpi-v" id="tyG">—</p></div>
+<div class="kpi"><p class="kpi-l">h = p(1 − p)</p><p class="kpi-v" id="tyH">—</p></div>
+<div class="kpi"><p class="kpi-l">움직일 크기 −g ÷ (h + λ)</p><p class="kpi-v" id="tyW">—</p></div>
+</div>
+<div class="canvas-wrap"><canvas id="tyCv" role="img" aria-label="로그 손실 곡선과 1차, 2차 테일러 근사"></canvas></div>
+<p class="note" id="tyNote" aria-live="polite"></p>
+<h3>숫자 네 개로 나무 한 그루 만들기</h3>
+<p>x = 1, 2, 3, 4이고 정답 y = 10, 12, 20, 22예요. 모두 평균 16에서 시작해요. 제곱오차라서 g = 예측 − 정답 = 6, 4, −4, −6이고 h는 모두 1이에요. 규제를 바꾸면서 <b>나눌지</b>와 <b>잎의 값</b> 중 무엇이 변하는지 보세요.</p>
+<div class="rxform"><label for="lfL">reg_lambda <b id="lfLv"></b></label><input type="range" id="lfL" min="0" max="10" step="1" value="1"></div>
+<div class="rxform"><label for="lfA">reg_alpha <b id="lfAv"></b></label><input type="range" id="lfA" min="0" max="12" step="1" value="0"></div>
+<div class="rxform"><label for="lfG">gamma <b id="lfGv"></b></label><input type="range" id="lfG" min="0" max="100" step="5" value="0"></div>
+<div class="rxform"><label for="lfM">min_child_weight <b id="lfMv"></b></label><input type="range" id="lfM" min="1" max="3" step="1" value="1"></div>
+<div class="rxform"><label for="lfE">learning_rate <b id="lfEv"></b></label><input type="range" id="lfE" min="0.1" max="1" step="0.1" value="1"></div>
+<div class="kpis">
+<div class="kpi"><p class="kpi-l">가장 큰 이득</p><p class="kpi-v" id="lfGain">—</p></div>
+<div class="kpi"><p class="kpi-l">나눴나요?</p><p class="kpi-v" id="lfS">—</p></div>
+<div class="kpi"><p class="kpi-l">잎의 값 (왼 / 오)</p><p class="kpi-v" id="lfW">—</p></div>
+<div class="kpi"><p class="kpi-l">새 예측 (왼 / 오)</p><p class="kpi-v" id="lfP">—</p></div>
+</div>
+<div class="canvas-wrap"><canvas id="lfCv" role="img" aria-label="정답 네 점과 나무 한 그루를 더한 뒤의 예측"></canvas></div>
+<p class="note" id="lfNote" aria-live="polite"></p>
+<div class="two">
+<div><h3 style="margin-top:0">뉴턴법인데 왜 큰 데이터에도 쓸까요?</h3>
+<p>일반적인 뉴턴법은 변수 쌍마다의 관계를 담은 큰 표(헤시안 행렬)가 필요해요. XGBoost에서는 샘플끼리 손실이 서로 영향을 주지 않아 <b>한 샘플에 h 하나</b>면 돼요. 그다음은 더하기뿐이에요.</p>
+<ul>
+<li>잎 하나의 모든 샘플을 G와 H 두 숫자로 요약</li>
+<li>값을 최대 256개 구간으로 묶어 구간별로만 합산(<code>hist</code>)</li>
+<li>오른쪽 합 = 전체 − 왼쪽</li>
+</ul></div>
+<div><h3 style="margin-top:0">min_child_weight는 샘플 수가 아니에요</h3>
+<p>h의 합이에요. 제곱오차에서는 h가 1이라 샘플 수와 같지만, 분류에서는 h = p(1 − p)예요. 값이 1이면 p = 0.5인 샘플은 4개, p = 0.99인 샘플은 약 100개가 있어야 채워져요. 이미 확신하는 샘플만 모인 가지는 잘 나누지 않게 돼요.</p></div>
+</div>
+</div></section>
+
+<section class="t4 band" id="stop11"><div class="wrap">
+<h2>학습 곡선과 조기 종료</h2>
+<p>나무를 계속 더하면 학습 손실은 끝까지 줄지만 검증 손실은 어느 순간 다시 올라가요. 유방암 데이터(<code>max_depth=3</code>, 최대 400그루)로 학습률과 기다릴 라운드 수(<code>early_stopping_rounds</code>)를 바꿔 보세요.</p>
+<div class="btns" role="group" aria-label="learning_rate" id="esB"><button class="btn" type="button" data-k="0.02" aria-pressed="false">eta 0.02</button><button class="btn" type="button" data-k="0.1" aria-pressed="true">eta 0.1</button><button class="btn" type="button" data-k="0.5" aria-pressed="false">eta 0.5</button></div>
+<div class="rxform"><label for="esP">기다릴 라운드 <b id="esPv"></b></label><input type="range" id="esP" min="5" max="50" step="5" value="30"></div>
+<div class="kpis">
+<div class="kpi"><p class="kpi-l">가장 좋은 나무 수</p><p class="kpi-v" id="esN">—</p></div>
+<div class="kpi"><p class="kpi-l">그때 검증 손실</p><p class="kpi-v" id="esV">—</p></div>
+<div class="kpi"><p class="kpi-l">학습을 멈춘 때</p><p class="kpi-v" id="esS">—</p></div>
+<div class="kpi"><p class="kpi-l">400그루까지 갔다면</p><p class="kpi-v" id="esE">—</p></div>
+</div>
+<div class="canvas-wrap"><canvas id="esCv" role="img" aria-label="나무 수에 따른 학습 손실과 검증 손실"></canvas></div>
+<p class="note" id="esNote" aria-live="polite"></p>
+<div class="two">
+<div><h3 style="margin-top:0"><code>xgb.train</code></h3>
+<div class="code"><pre><code>bst = xgb.train(param, dfit, num_boost_round=500,
+    evals=[(dfit, "train"), (dval, "valid")],  # 마지막 것이 기준
+    evals_result=evals_result,
+    early_stopping_rounds=20, verbose_eval=False)
+
+# 멈출 때까지의 나무가 모두 남아 있어서 직접 잘라 써야 함
+bst.predict(dtest, iteration_range=(0, bst.best_iteration + 1))</code></pre></div></div>
+<div><h3 style="margin-top:0"><code>XGBClassifier</code></h3>
+<div class="code"><pre><code>model = XGBClassifier(n_estimators=1000, learning_rate=0.05,
+    max_depth=3, eval_metric="logloss",
+    early_stopping_rounds=30)          # fit이 아니라 여기에
+model.fit(X_fit, y_fit, eval_set=[(X_val, y_val)], verbose=False)
+
+model.best_iteration                   # 0부터 세는 번호
+model.predict(X_test)                  # 가장 좋은 라운드까지 자동</code></pre></div></div>
+</div>
+<p>멈출 때를 정하는 데 <b>테스트 데이터를 쓰면 안 돼요.</b> 학습 데이터에서 검증용을 따로 떼어요. <code>early_stopping_rounds</code>를 넣은 모델은 <code>eval_set</code>이 꼭 필요해서 <code>GridSearchCV</code>에 그대로 넣으면 에러가 나요.</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>학습 곡선 모양</th><th>뜻</th><th>할 일</th></tr></thead>
+<tbody>
+<tr><td>둘 다 계속 내려감</td><td>덜 배움</td><td>나무 늘리기</td></tr>
+<tr><td>둘 다 낮고 평평함</td><td>적당함</td><td>멈추기</td></tr>
+<tr><td>학습은 내려가고 검증은 올라감</td><td>과적합</td><td>조기 종료, 규제</td></tr>
+<tr><td>둘 다 높은 채로 평평함</td><td>과소적합</td><td>깊이 늘리기, 특성 추가</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="t4 band" id="dm11"><div class="wrap">
+<h2>DMatrix: XGBoost 전용 데이터 상자</h2>
+<div class="code"><pre><code>dm = xgb.DMatrix(X, label=y, weight=w, feature_names=names)   # 특성 + 정답 + 가중치
+dm.num_row(), dm.num_col()
+dm.get_label()                       # 정답
+dm.get_data().toarray()              # 희소 행렬(CSR)로 나와서 표로 바꿔 보기
+dm.slice([0, 1])                     # 행만 자를 수 있음
+dm.save_binary("train.buffer")       # 저장 → xgb.DMatrix("train.buffer")로 다시 읽기</code></pre></div>
+<div class="two">
+<div><h3 style="margin-top:0">slice는 행만 잘라요</h3>
+<p><code>dm.slice([0,1], [0,1])</code>은 에러 없이 <b>2행 3열</b>을 돌려줘요. 두 번째 자리는 열 번호가 아니라 <code>allow_groups</code>라는 True/False 옵션이라서예요. 열은 DMatrix로 만들기 전에 <code>X[:, cols]</code>로 잘라요. 자른 뒤에는 모양부터 확인해요.</p></div>
+<div><h3 style="margin-top:0">base_margin은 샘플별 시작 점수</h3>
+<p>0이면 확률 0.5에서 출발해요. 학습할 때 넣었다면 <b>예측할 때도 똑같이</b> 넣어야 해요. 빼먹으면 에러 없이 확률이 달라져요. 특별한 이유가 없으면 쓰지 않아요.</p></div>
+</div>
+<div class="tbl"><table class="stack">
+<thead><tr><th><code>tree_method</code></th><th>분할점을 찾는 방법</th><th>DMatrix</th><th>Quantile DMatrix</th></tr></thead>
+<tbody>
+<tr><td><code>hist</code> (기본)</td><td>처음 한 번 최대 256구간으로 묶음</td><td>가능</td><td>가능</td></tr>
+<tr><td><code>approx</code></td><td>나무를 만들 때마다 다시 묶음</td><td>가능</td><td>에러</td></tr>
+<tr><td><code>exact</code></td><td>모든 값을 시험. 큰 데이터에서 느림</td><td>가능</td><td>에러</td></tr>
+</tbody></table></div>
+<p>구간은 같은 간격이 아니라 <b>데이터 양이 비슷하도록</b> 나눠요(<code>pd.cut</code>보다 <code>pd.qcut</code>에 가까움). <code>QuantileDMatrix</code>는 구간 번호만 저장해 메모리를 아끼고, 검증 데이터에는 <code>ref=qtrain</code>을 넣어 같은 구간을 쓰게 해요.</p>
+<p><b>무작위 정답도 외워요.</b> 수업의 <code>np.random</code> 데이터(100행)에 200그루를 학습하면 학습 데이터 AUC는 1.000이지만 새 데이터에서는 평균 0.498로 찍기 수준이에요. 학습 점수만 보면 안 되는 이유예요.</p>
+</div></section>
+
+<section class="t4 band" id="prob11"><div class="wrap">
+<h2>점수가 확률이 되기까지: 시그모이드와 소프트맥스</h2>
+<p>나무의 잎에는 확률이 아니라 <b>점수</b>가 적혀 있어요. iris 테스트 첫 번째 꽃의 versicolor 점수를 나무에서 직접 더해 볼게요.</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>더하는 값</th><th>점수</th></tr></thead>
+<tbody>
+<tr><td>시작값 (<code>base_score</code>)</td><td>0.025</td></tr>
+<tr><td>1번 나무 (1라운드): 꽃잎 길이 ≥ 3, 너비 &lt; 1.8</td><td>+1.159</td></tr>
+<tr><td>4번 나무 (2라운드): 꽃잎 길이 3 이상 5 미만</td><td>+0.548</td></tr>
+<tr><td><b>합계 = <code>output_margin=True</code>의 값</b></td><td><b>1.732</b></td></tr>
+</tbody></table></div>
+<p>세 클래스의 점수 [−1.25, 1.73, −1.27]에 소프트맥스를 적용하면 [0.046, <b>0.909</b>, 0.045]가 되고, 가장 큰 1번으로 예측해요. 다중 분류는 라운드마다 <b>클래스별로 한 그루씩</b> 만들어서 2라운드 × 3클래스 = 6그루예요. 나무 번호는 라운드 × 클래스 수 + 클래스 번호예요.</p>
+<h3>시그모이드: 점수 1개 → 확률 1개 (이진 분류)</h3>
+<div class="rxform"><label for="sgZ">점수 z <b id="sgZv"></b></label><input type="range" id="sgZ" min="-6" max="6" step="0.1" value="1.5"></div>
+<div class="canvas-wrap"><canvas id="sgCv" role="img" aria-label="S자 모양의 시그모이드 곡선"></canvas></div>
+<p class="note" id="sgNote" aria-live="polite"></p>
+<h3>소프트맥스: 점수 여러 개 → 합이 1인 확률 (다중 분류)</h3>
+<div class="rxform"><label for="sm0">클래스 1 점수 <b id="smv0"></b></label><input type="range" id="sm0" min="-6" max="6" step="0.01" value="-1.25"></div>
+<div class="rxform"><label for="sm1">클래스 2 점수 <b id="smv1"></b></label><input type="range" id="sm1" min="-6" max="6" step="0.01" value="1.73"></div>
+<div class="rxform"><label for="sm2">클래스 3 점수 <b id="smv2"></b></label><input type="range" id="sm2" min="-6" max="6" step="0.01" value="-1.27"></div>
+<div class="btns"><button class="btn" type="button" id="smA">모두 +1</button><button class="btn" type="button" id="smB">차이 2배</button><button class="btn" type="button" id="smC">모두 0</button><button class="btn" type="button" id="smD">처음 값</button></div>
+<div class="sm3" id="smOut"></div>
+<p class="note" id="smNote" aria-live="polite"></p>
+<div class="code"><pre><code>def softmax(x):
+    e_x = np.exp(x - np.max(x, axis=1, keepdims=True))   # 최댓값을 빼도 결과는 같고 오버플로를 막음
+    return e_x / np.sum(e_x, axis=1, keepdims=True)      # 행(샘플)마다 합이 1
+
+raw = bst.predict(dtest, output_margin=True)             # 확률로 바꾸기 전 점수
+softmax(raw)                                             # multi:softprob, predict_proba와 같은 값</code></pre></div>
+<p>클래스가 둘이고 점수가 [0, z]이면 소프트맥스가 곧 시그모이드예요. 정답이 하나뿐이면 소프트맥스, 한 사람이 당뇨와 고혈압을 함께 가질 수 있는 문제처럼 정답이 여러 개일 수 있으면 병마다 시그모이드를 써요.</p>
+</div></section>
+
+<section class="t4 band" id="use11"><div class="wrap">
+<h2>두 가지 사용법과 모델 들여다보기</h2>
+<p>원래 방식은 <code>xgb.train</code>(Booster), sklearn 방식은 이를 감싼 <code>XGBClassifier</code>, <code>XGBRegressor</code>예요.</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th></th><th>원래 방식</th><th>sklearn 방식</th></tr></thead>
+<tbody>
+<tr><td>데이터</td><td><code>DMatrix</code>로 변환</td><td>배열·DataFrame 그대로</td></tr>
+<tr><td>나무 수</td><td><code>num_boost_round</code></td><td><code>n_estimators</code></td></tr>
+<tr><td>클래스 수</td><td><code>num_class</code> 직접</td><td>자동</td></tr>
+<tr><td>이진 분류의 <code>predict</code></td><td>확률</td><td>0 / 1</td></tr>
+<tr><td>확률</td><td><code>predict</code> 또는 <code>softprob</code></td><td><code>predict_proba</code></td></tr>
+<tr><td>GridSearchCV·Pipeline·cross_val_score</td><td>바로 못 씀</td><td>바로 씀</td></tr>
+</tbody></table></div>
+<p>같은 설정이면 결과도 같아요. <code>XGBClassifier</code> 안에 같은 Booster가 들어 있고 <code>get_booster()</code>로 꺼낼 수 있어요.</p>
+<div class="code"><pre><code>cfg = json.loads(bst.save_config())                    # 괄호 필수. 실제로 적용된 설정 전체
+cfg["learner"]["gradient_booster"]["name"]             # 부스터 타입: 'gbtree'
+cfg["learner"]["gradient_booster"]["tree_train_param"]["reg_lambda"]   # '1' ← 넣지 않아도 L2가 켜져 있음
+
+xgb.plot_importance(bst, importance_type="gain", values_format="{v:.2f}")
+xgb.plot_tree(bst, tree_idx=1)                         # num_trees가 아니라 tree_idx (번호)</code></pre></div>
+<div class="two">
+<div><h3 style="margin-top:0">특성 중요도는 기준을 적어요</h3>
+<ul>
+<li><code>weight</code>(기본): 나눌 때 쓰인 횟수</li>
+<li><code>gain</code>: 나눌 때 평균 이득</li>
+<li><code>cover</code>: 지나간 샘플의 h 합 평균</li>
+</ul>
+<p>이 모델에서는 꽃잎 길이의 gain이 20.7, 너비가 5.8이에요. 10부의 나무에서는 너비가 1등이었어요. 비슷한 정보를 가진 특성끼리는 순위가 쉽게 바뀌니 "원인"으로 읽지 않아요.</p></div>
+<div><h3 style="margin-top:0">DART: 나무를 가끔 빼고 학습</h3>
+<p>기존 나무 일부를 무작위로 빼서(<code>rate_drop</code>) 처음 나무들에 의존하지 않게 해요. 딥러닝의 드롭아웃과 같은 생각이에요. 최신 버전은 <code>booster="dart"</code>를 없앨 예정이라고 경고하고, 일반 나무 부스터에 <code>rate_drop</code>, <code>skip_drop</code>을 바로 넣으라고 안내해요.</p></div>
+</div>
+<div class="warnbox"><p><b>정확도 1.0에 속지 마세요</b></p><p><code>learning_rate</code>를 <code>learner_rate</code>로 잘못 쓰면 경고만 나오고 기본값 0.3으로 학습돼요. 그래도 iris 테스트 정확도는 둘 다 <b>1.0</b>이에요. mlogloss는 0.536과 0.097로 크게 달라서 여기서야 실수가 드러나요. 테스트가 30송이뿐이라 정확도로는 구분이 안 되고, 10겹 교차검증 정확도는 0.947 ± 0.065예요.</p></div>
+<div class="warnbox"><p><b>숫자가 노트와 다르면 버전을 먼저 보세요</b></p><p>이 노트의 iris 결과는 수업 Colab과 같은 xgboost <b>3.4.1</b> 기준이에요. 3.5.0에서는 같은 코드라도 다중 분류의 점수와 확률이 달라요(첫 번째 꽃 0.909 → 0.942). 앞의 손계산 예제와 유방암 결과는 두 버전이 같았어요. <code>xgb.__version__</code>을 결과와 함께 적어 두면 좋아요.</p></div>
+<div class="warnbox"><p><b>11부(12/24) 수업에서 만난 에러·주의</b></p><p><code>data['traget']</code> → <code>'target'</code> · <code>bst.save_config</code>에 괄호 누락 → <code>TypeError</code> · 새로 만든 <code>param</code> 대신 예전 <code>params</code>(이진 분류 설정)를 넣어 <code>label must be in [0,1]</code> · f-string에서 <code>{}</code>가 따옴표 밖 → <code>SyntaxError</code> · <code>label  y</code>처럼 <code>=</code> 누락 · 특성 이름을 넣고 학습한 모델에 이름 없는 DMatrix로 예측 → <code>ValueError</code> · 다중 분류에서 <code>num_class</code> 누락</p></div>
+</div></section>
+
 <section class="band" id="rpy"><div class="wrap">
 <h2>R에서 넘어올 때 바뀌는 것</h2>
 <div class="tbl"><table class="stack">
@@ -2554,6 +2771,7 @@ study.best_params, study.best_value      # 끝에 _ 없음</code></pre></div></d
 <tr><td>10부 숲</td><td><code>randomForest(ntree = , mtry = )</code>, <code>importance</code></td><td><code>RandomForestClassifier(n_estimators=, max_features=)</code>, <code>feature_importances_</code></td></tr>
 <tr><td>10부 평가</td><td><code>caret::confusionMatrix(예측, 실제)</code> (행 = 예측)</td><td><code>confusion_matrix(실제, 예측)</code> (행 = 실제), <code>classification_report</code></td></tr>
 <tr><td>10부 ROC</td><td><code>pROC::roc(실제, 확률)</code>, <code>auc</code></td><td><code>roc_curve</code>, <code>roc_auc_score(실제, 확률)</code></td></tr>
+<tr><td>11부 XGBoost</td><td><code>xgb.DMatrix(as.matrix(x), label = y)</code>, <code>xgb.train(params, dtrain, nrounds = )</code></td><td><code>xgb.DMatrix(X, label=y)</code>, <code>xgb.train(params, dtrain, num_boost_round=)</code>, <code>XGBClassifier</code></td></tr>
 </tbody></table></div>
 </div></section>
 
@@ -2624,6 +2842,9 @@ study.best_params, study.best_value      # 끝에 _ 없음</code></pre></div></d
 <tr><td>10부 앙상블</td><td><code>BaggingClassifier  RandomForestClassifier  AdaBoostClassifier  GradientBoostingClassifier  VotingClassifier  StackingClassifier</code></td><td>sklearn.ensemble</td></tr>
 <tr><td>10부 탐색</td><td><code>GridSearchCV(param_grid=)  RandomizedSearchCV(param_distributions=, n_iter=)  HalvingRandomSearchCV(resource=, factor=)  optuna.create_study(direction=)</code></td><td>best_score_가 nan인지 확인</td></tr>
 <tr><td>10부 분류 평가</td><td><code>confusion_matrix(y, p).ravel()  recall_score(pos_label=)  precision_score  f1_score(average=)  roc_auc_score(y, 확률)  predict_proba(X)[:, 1]</code></td><td>tn, fp, fn, tp 순서</td></tr>
+<tr><td>11부 XGBoost 원래 방식</td><td><code>xgb.DMatrix  QuantileDMatrix(ref=)  xgb.train(evals=, evals_result=, early_stopping_rounds=)  xgb.cv  predict(output_margin=, iteration_range=)  save_config  save_model</code></td><td>predict가 확률</td></tr>
+<tr><td>11부 XGBoost sklearn 방식</td><td><code>XGBClassifier(n_estimators=, learning_rate=, max_depth=, subsample=, colsample_bytree=, reg_lambda=, early_stopping_rounds=)  fit(eval_set=)  best_iteration  get_booster</code></td><td>GridSearchCV 가능</td></tr>
+<tr><td>11부 XGBoost 그림</td><td><code>plot_importance(importance_type="gain")  plot_tree(tree_idx=)  to_graphviz(tree_idx=)</code></td><td>graphviz 필요</td></tr>
 </tbody></table></div>
 </div></section>
 
@@ -2833,9 +3054,28 @@ stats.norm.ppf(0.975), stats.norm.cdf(1.96), stats.norm.ppf(6.0)</code></pre></d
 <details><summary>86 · 87 · 88번 정답</summary><p>86. 필요 없어요. 값의 크기 순서만 보므로 단위를 바꿔도 나뉘는 방식이 같아요.<br>87. 키워요. 과대적합이라 규제를 강하게 해요. 수업 데이터에서는 10으로 키우자 CV가 0.892로 올랐어요.<br>88. 모델은 열 4개를 기대하는데 격자에는 2개뿐이에요. 두 특성만으로 다시 학습한 모델을 써요.</p></details>
 <details><summary>89 · 90 · 91번 정답</summary><p>89. 배깅. 나눌 때마다 특성을 모두 보니 나무끼리 비슷해져요.<br>90. 48 × 5 = 240번(+ 최적 설정으로 전체 재학습 1번) / 60 × 5 = 300번(+ 1번). 무작위 탐색이 항상 더 빠른 것은 아니에요.<br>91. 아니요. 채점이 모두 실패해서 첫 번째 후보가 들어간 것뿐이에요. <code>scoring</code> 설정부터 고쳐요.</p></details>
 <details><summary>92 · 93 · 94번 정답</summary><p>92. 행이 실제이므로 TN 90, FP 10, FN 5, TP 45 → 재현율 45/50 = 0.9, 정밀도 45/55 = 0.818<br>93. FN은 줄거나 같고 FP는 늘거나 같아요. AUC는 모든 임계값을 한꺼번에 본 값이라 변하지 않아요.<br>94. 정확도 95%, 재현율 0%. 불균형 데이터에서 정확도만 보면 안 되는 이유예요.</p></details>
+<h3>11부 확인 문제</h3>
+<ol class="quiz" start="95">
+<li>어떤 잎의 G = −8, H = 3이고 <code>reg_lambda=1</code>이에요. 잎의 값은? <code>learning_rate=0.1</code>이면 예측은 얼마나 바뀌나요?</li>
+<li><code>gamma</code>와 <code>reg_lambda</code>는 각각 무엇을 조절하나요?</li>
+<li>이진 분류에서 p = 0.9인 샘플의 h는? 정답이 1이라면 g는?</li>
+<li>이진 분류에서 <code>min_child_weight=1</code>을 "샘플 1개 이상"으로 읽으면 왜 틀리나요?</li>
+<li>2차 테일러 근사가 있는데도 <code>learning_rate</code>로 조금씩 움직이는 이유는?</li>
+<li>조기 종료에 테스트 데이터를 쓰면 안 되는 이유는?</li>
+<li><code>xgb.train</code>으로 조기 종료한 모델을 예측할 때 추가로 해야 할 일은?</li>
+<li><code>dm.slice([0, 1], [0, 1])</code>의 결과는 3열 데이터에서 몇 행 몇 열인가요?</li>
+<li>클래스 4개를 50라운드 학습하면 나무는 모두 몇 그루인가요?</li>
+<li>점수 [1, 2, 3]과 [11, 12, 13]에 소프트맥스를 적용하면 어느 쪽이 더 확신하나요?</li>
+<li><code>learner_rate=1</code>로 잘못 썼는데 정확도가 그대로 1.0이에요. 실수를 어떻게 찾을 수 있나요?</li>
+<li><code>XGBClassifier</code>와 <code>xgb.train</code> 모델의 <code>predict</code>는 이진 분류에서 무엇이 다른가요?</li>
+</ol>
+<details><summary>95 · 96 · 97번 정답</summary><p>95. −(−8) ÷ (3 + 1) = 2. 예측은 0.1 × 2 = 0.2만큼 올라가요.<br>96. gamma는 나눌지 말지(이득의 최소 기준), lambda는 잎의 값을 얼마나 줄일지.<br>97. h = 0.9 × 0.1 = 0.09, g = 0.9 − 1 = −0.1</p></details>
+<details><summary>98 · 99 · 100번 정답</summary><p>98. 샘플 수가 아니라 h = p(1 − p)의 합이라서요. h는 최대 0.25이니 적어도 4개가 필요해요.<br>99. 근사는 현재 위치 근처에서만 맞아요. 조금 움직인 뒤 g와 h를 다시 계산하는 편이 안전해요.<br>100. 테스트 점수가 가장 좋은 순간을 골라 멈추게 되어 점수가 부풀려져요. 검증 데이터를 따로 떼어요.</p></details>
+<details><summary>101 · 102 · 103번 정답</summary><p>101. <code>iteration_range=(0, bst.best_iteration + 1)</code>로 가장 좋은 라운드까지만 써요. <code>XGBClassifier</code>는 자동이에요.<br>102. 2행 3열. 두 번째 자리는 열 번호가 아니라 <code>allow_groups</code>예요.<br>103. 4 × 50 = 200그루. 라운드마다 클래스별로 한 그루씩 만들어요.</p></details>
+<details><summary>104 · 105 · 106번 정답</summary><p>104. 똑같아요([0.090, 0.245, 0.665]). 소프트맥스는 점수의 차이만 봐요.<br>105. "not used" 경고를 읽거나, <code>save_config()</code>로 적용된 학습률을 보거나, mlogloss를 비교해요.<br>106. <code>XGBClassifier</code>는 0/1, <code>xgb.train</code> 모델은 1일 확률을 줘요.</p></details>
 </div></section>
 
-<div class="band part-band" id="exam"><div class="wrap"><p class="part-no">시험 대비</p><h2 class="part-h">빅데이터분석기사 형식 문제</h2><p>9~10부 내용을 중심으로 직접 만든 연습 문제예요. <b>기출문제가 아니에요.</b> 필기형 30문항과 실기 작업형 1·2·3유형이 있어요. 먼저 풀고 정답을 펼쳐 보세요.</p></div></div>
+<div class="band part-band" id="exam"><div class="wrap"><p class="part-no">시험 대비</p><h2 class="part-h">빅데이터분석기사 형식 문제</h2><p>9~11부 내용을 중심으로 직접 만든 연습 문제예요. <b>기출문제가 아니에요.</b> 필기형 38문항과 실기 작업형 1·2·3유형이 있어요. 먼저 풀고 정답을 펼쳐 보세요.</p></div></div>
 
 <section class="band" id="bigq"><div class="wrap">
 <h2>시험 구성</h2>
@@ -2897,6 +3137,20 @@ stats.norm.ppf(0.975), stats.norm.cdf(1.96), stats.norm.ppf(6.0)</code></pre></d
 </ol>
 <details><summary>나무·앙상블·평가 10문항 정답과 해설</summary>
 <div class="tbl"><table class="stack"><thead><tr><th>번호</th><th>정답</th><th>해설</th></tr></thead><tbody><tr><td>21</td><td>③</td><td>1 − (0.8² + 0.2²) = 0.32. 엔트로피로 구하면 0.722예요.</td></tr><tr><td>22</td><td>①</td><td>크기 순서만 보므로 표준화가 필요 없어요. 표준화가 필요한 것은 KNN·SVM·규제 회귀 등이에요.</td></tr><tr><td>23</td><td>④</td><td>①②③은 모두 나무를 더 크게 만들어요.</td></tr><tr><td>24</td><td>②</td><td>Bootstrap aggregating의 줄임말이에요. ③은 여러 모델의 예측을 새 모델의 입력으로 쓰는 방법.</td></tr><tr><td>25</td><td>②</td><td>②는 배깅의 설명이에요. 부스팅은 순서대로 학습해요.</td></tr><tr><td>26</td><td>④</td><td>①②는 둘의 공통점, ③은 부스팅. 변수를 일부만 보면 나무끼리 덜 닮아서 합친 효과가 커져요.</td></tr><tr><td>27</td><td>①</td><td>재현율(민감도) = TP/(TP + FN). FN이 놓친 환자예요.</td></tr><tr><td>28</td><td>③</td><td>950명을 맞혀 정확도는 95%지만 이탈 고객은 한 명도 못 찾았어요.</td></tr><tr><td>29</td><td>②</td><td>①은 PR 곡선에 가까운 설명(보통 가로 재현율, 세로 정밀도). 0.5는 무작위 수준이고 1에 가까울수록 좋아요.</td></tr><tr><td>30</td><td>①</td><td>양성으로 부르는 기준이 느슨해져요. AUC는 임계값과 무관해요.</td></tr></tbody></table></div></details>
+
+<h3>필기형 · XGBoost와 확률 함수 8문항</h3>
+<ol class="quiz" start="31">
+<li>XGBoost가 잎의 값과 분할 이득을 구할 때 사용하는 것은?<ol class="opt"><li><span>①</span><div>손실함수의 1차 미분만</div></li><li><span>②</span><div>손실함수의 1차 미분과 2차 미분</div></li><li><span>③</span><div>정답과 예측의 상관계수</div></li><li><span>④</span><div>표본의 순위</div></li></ol></li>
+<li>XGBoost에서 분할로 얻는 손실 감소량이 이 값보다 작으면 나누지 않도록 하는 파라미터는?<ol class="opt"><li><span>①</span><div>eta</div></li><li><span>②</span><div>subsample</div></li><li><span>③</span><div>reg_lambda</div></li><li><span>④</span><div>gamma</div></li></ol></li>
+<li>한 잎의 gradient 합 G = −12, hessian 합 H = 5, L2 규제 λ = 1일 때 잎의 값은?<ol class="opt"><li><span>①</span><div>2.0</div></li><li><span>②</span><div>2.4</div></li><li><span>③</span><div>−2.0</div></li><li><span>④</span><div>−2.4</div></li></ol></li>
+<li>부스팅의 학습률(learning rate)을 낮출 때 일반적으로 함께 해야 할 일은?<ol class="opt"><li><span>①</span><div>나무 수를 줄인다</div></li><li><span>②</span><div>나무의 깊이를 최대로 늘린다</div></li><li><span>③</span><div>나무 수를 늘린다</div></li><li><span>④</span><div>검증 데이터를 없앤다</div></li></ol></li>
+<li>조기 종료(early stopping)에 대한 설명으로 옳은 것은?<ol class="opt"><li><span>①</span><div>학습 손실이 0이 될 때 멈춘다</div></li><li><span>②</span><div>정한 횟수 동안 검증 성능이 나아지지 않으면 멈춘다</div></li><li><span>③</span><div>테스트 데이터로 멈출 때를 정해야 한다</div></li><li><span>④</span><div>과소적합을 줄이기 위한 방법이다</div></li></ol></li>
+<li>점수 z = 0에 시그모이드 함수를 적용한 값은?<ol class="opt"><li><span>①</span><div>0</div></li><li><span>②</span><div>0.25</div></li><li><span>③</span><div>0.5</div></li><li><span>④</span><div>1</div></li></ol></li>
+<li>소프트맥스 함수에 대한 설명으로 <b>틀린</b> 것은?<ol class="opt"><li><span>①</span><div>모든 점수에 같은 수를 더하면 결과가 달라진다</div></li><li><span>②</span><div>출력값의 합은 1이다</div></li><li><span>③</span><div>출력값은 모두 0보다 크다</div></li><li><span>④</span><div>가장 큰 점수의 클래스가 가장 큰 확률을 갖는다</div></li></ol></li>
+<li>랜덤 포레스트와 XGBoost를 비교한 설명으로 옳은 것은?<ol class="opt"><li><span>①</span><div>둘 다 나무를 순서대로 학습한다</div></li><li><span>②</span><div>XGBoost는 나무를 서로 독립적으로 학습한다</div></li><li><span>③</span><div>랜덤 포레스트는 앞 나무의 오차를 다음 나무가 학습한다</div></li><li><span>④</span><div>XGBoost는 나무가 지나치게 많으면 과적합할 수 있다</div></li></ol></li>
+</ol>
+<details><summary>XGBoost와 확률 함수 8문항 정답과 해설</summary>
+<div class="tbl"><table class="stack"><thead><tr><th>번호</th><th>정답</th><th>해설</th></tr></thead><tbody><tr><td>31</td><td>②</td><td>손실을 2차 테일러 전개로 근사해 gradient와 hessian을 함께 써요.</td></tr><tr><td>32</td><td>④</td><td>gamma(min_split_loss). ①은 학습률, ②는 행 표본 비율, ③은 잎 값의 L2 규제예요.</td></tr><tr><td>33</td><td>①</td><td>−G/(H + λ) = 12/6 = 2. ②는 λ를 빼먹은 값, ③은 부호를 빼먹은 값이에요.</td></tr><tr><td>34</td><td>③</td><td>한 그루의 기여가 줄어드니 나무가 더 필요해요. 나무 수는 조기 종료로 정하면 편해요.</td></tr><tr><td>35</td><td>②</td><td>과적합을 막는 방법이고, 기준은 검증 데이터예요.</td></tr><tr><td>36</td><td>③</td><td>1/(1 + e⁰) = 1/2</td></tr><tr><td>37</td><td>①</td><td>점수의 차이만 보므로 같은 수를 더해도 그대로예요.</td></tr><tr><td>38</td><td>④</td><td>랜덤 포레스트는 독립 학습(배깅), XGBoost는 순차 학습(부스팅)이에요.</td></tr></tbody></table></div></details>
 
 <h3>실기 작업형 1유형 (전처리·요약)</h3>
 <p>실제 시험은 3문제예요. 여기서는 자주 나오는 형태 5개를 넣었어요. 실제 시험은 CSV를 읽지만, 바로 돌려 볼 수 있게 데이터를 코드로 만들었어요. 먼저 아래 준비 코드를 실행하세요.</p>
@@ -3084,6 +3338,26 @@ print(round(tp / (tp + fn), 3), round(recall_score(y_te, pred), 3))   # 0.922 0.
 <p class="note">원래 데이터는 0이 악성이라, 뒤집지 않고 <code>scoring="recall"</code>을 쓰면 암이 <b>아닌</b> 사람을 찾는 모델을 골라요. <code>predict_proba</code>를 낼 때도 어느 열이 1인지 <code>classes_</code>로 확인하세요. 재현율만 보면 모두 암이라고 해도 1.0이 되니 FP도 함께 봐요.</p>
 </details>
 
+<h3>실기 작업형 2유형 ⑤ XGBoost와 조기 종료</h3>
+<p>유방암 데이터를 학습 60%, 검증 20%, 테스트 20%로 나누고 XGBoost를 최대 1,000그루까지 학습하되, 검증 손실이 30라운드 동안 나아지지 않으면 멈추시오. 예측에 쓰인 나무 수와 테스트 ROC-AUC를 구하시오.</p>
+<details><summary>2유형 ⑤ 풀이 (① 다음에 실행)</summary>
+<div class="code" data-run><pre><code>from xgboost import XGBClassifier
+from sklearn.metrics import roc_auc_score
+
+X, y = load_breast_cancer(return_X_y=True, as_frame=True)
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)
+X_fit, X_val, y_fit, y_val = train_test_split(X_tr, y_tr, test_size=0.25, stratify=y_tr, random_state=42)
+
+model = XGBClassifier(n_estimators=1000, learning_rate=0.05, max_depth=3,
+                      subsample=0.8, colsample_bytree=0.8, eval_metric="logloss",
+                      early_stopping_rounds=30, random_state=42)
+model.fit(X_fit, y_fit, eval_set=[(X_val, y_val)], verbose=False)
+
+print(model.best_iteration + 1)                                          # 169
+print(round(roc_auc_score(y_te, model.predict_proba(X_te)[:, 1]), 4))    # 0.9911</code></pre></div>
+<p class="note">전체의 25%가 아니라 <b>남은 80%의 25%</b>라서 검증이 20%가 돼요. <code>best_iteration</code>은 0부터 세니 나무 수는 1을 더해요. xgboost가 시험 환경에 있는지는 시험 전 공지된 라이브러리 목록에서 확인하고, 없을 때를 대비해 <code>GradientBoostingClassifier(n_iter_no_change=…, validation_fraction=…)</code>도 알아 두세요.</p>
+</details>
+
 <h3>실기 작업형 3유형 (통계 검정·회귀)</h3>
 <p>실제 시험은 2문제예요. 네 가지 형태를 연습하세요. 반올림은 따로 말이 없으면 소수 셋째 자리까지예요.</p>
 <div class="code" data-run><pre><code>dia = load_diabetes(as_frame=True, scaled=False).frame       # 442명, target은 1년 후 진행 정도
@@ -3133,7 +3407,7 @@ print(res.expected_freq[1, 1])                               # (3) 49.5  (= 99 �
 </details>
 </div></section>
 
-<footer class="band"><div class="wrap"><p class="note">대전바이오융합 바이오메디컬 인공지능 과정 · Python 수업 학습노트 · 1부 2026-12-08 · 2부 2026-12-09 · 3부 2026-12-10 · 4부 2026-12-11 · 5부 2026-12-14 · 6부 2026-12-15 · 7부 2026-12-16 · 8부 2026-12-17 · 9부 2026-12-22 · 10부 2026-12-23 · NumPy 2.5, Matplotlib 3.11, SciPy 1.18, pandas 3.0, DuckDB 2.0, scikit-learn 1.9 기준으로 결과를 확인했어요. R 노트: <a href="https://jaesoon546.github.io/R/">jaesoon546.github.io/R</a></p></div></footer>
+<footer class="band"><div class="wrap"><p class="note">대전바이오융합 바이오메디컬 인공지능 과정 · Python 수업 학습노트 · 1부 2026-12-08 · 2부 2026-12-09 · 3부 2026-12-10 · 4부 2026-12-11 · 5부 2026-12-14 · 6부 2026-12-15 · 7부 2026-12-16 · 8부 2026-12-17 · 9부 2026-12-22 · 10부 2026-12-23 · 11부 2026-12-24 · NumPy 2.5, Matplotlib 3.11, SciPy 1.18, pandas 3.0, DuckDB 2.0, scikit-learn 1.9 기준으로 결과를 확인했어요. R 노트: <a href="https://jaesoon546.github.io/R/">jaesoon546.github.io/R</a></p></div></footer>
 
 <script>
 {
@@ -3632,6 +3906,83 @@ const fmt=(v,d=2)=>{const r=Math.abs(v)<0.5*Math.pow(10,-d)?0:v;return r.toFixed
       q('evNote').textContent='가로는 악성일 예측 확률, 빨간 점은 틀린 사람이에요. '+(fn?'암 환자 '+fn+'명을 놓쳤어요. ':'놓친 암 환자가 없어요. ')+(fp?'대신 암이 아닌 '+fp+'명이 추가 검사를 받아요. ':'헛경보는 없어요. ')+'임계값을 낮추면 놓치는 사람은 줄고 헛경보는 늘어요. 임계값은 테스트가 아니라 검증 데이터로 정해야 하고, 이 그림은 관계를 보기 위한 것이에요. ROC-AUC는 어디로 옮겨도 0.996 그대로예요.';
     };
     q('evT').addEventListener('input',draw);redraw.push(draw);
+  }
+  /* ===== 11부: 테일러 근사 · 잎의 값 · 조기 종료 · 시그모이드/소프트맥스 ===== */
+  const D11={"0.02":{"t":[0.6436,0.6276,0.6123,0.5975,0.5834,0.5698,0.5565,0.5437,0.5315,0.5196,0.5081,0.4965,0.4858,0.4749,0.4646,0.4549,0.4455,0.4359,0.4271,0.4181,0.4098,0.401,0.3928,0.3846,0.3767,0.3695,0.362,0.355,0.348,0.341,0.3346,0.3279,0.3219,0.3156,0.3098,0.304,0.2985,0.2928,0.2877,0.2823,0.2772,0.2724,0.2673,0.2626,0.2579,0.2532,0.249,0.2445,0.2403,0.2361,0.2321,0.2283,0.2243,0.2207,0.2168,0.2131,0.2096,0.2061,0.2028,0.1994,0.1964,0.1931,0.19,0.1869,0.1839,0.1812,0.1783,0.1753,0.1726,0.1698,0.1672,0.1646,0.1622,0.1597,0.1571,0.1548,0.1524,0.1502,0.1479,0.1456,0.1435,0.1415,0.1394,0.1374,0.1353,0.1334,0.1314,0.1297,0.1279,0.1261,0.1244,0.1227,0.1209,0.1193,0.1177,0.1161,0.1144,0.1129,0.1114,0.1099,0.1086,0.1072,0.1058,0.1045,0.1031,0.1018,0.1005,0.0992,0.098,0.0967,0.0955,0.0943,0.0931,0.092,0.0908,0.0897,0.0885,0.0875,0.0865,0.0854,0.0844,0.0834,0.0825,0.0815,0.0805,0.0796,0.0787,0.0778,0.0769,0.076,0.0751,0.0742,0.0734,0.0726,0.0719,0.071,0.0703,0.0696,0.0688,0.0681,0.0674,0.0667,0.0659,0.0652,0.0645,0.0639,0.0632,0.0625,0.0619,0.0613,0.0607,0.0601,0.0595,0.0589,0.0584,0.0578,0.0573,0.0567,0.0562,0.0556,0.0551,0.0546,0.0541,0.0536,0.053,0.0526,0.0522,0.0517,0.0512,0.0507,0.0503,0.0498,0.0494,0.0489,0.0485,0.0481,0.0477,0.0473,0.0469,0.0465,0.0461,0.0457,0.0453,0.0449,0.0445,0.0442,0.0438,0.0434,0.043,0.0427,0.0423,0.042,0.0416,0.0413,0.041,0.0406,0.0403,0.04,0.0397,0.0394,0.0391,0.0388,0.0385,0.0382,0.0379,0.0377,0.0374,0.0371,0.0369,0.0366,0.0363,0.0361,0.0358,0.0356,0.0353,0.0351,0.0348,0.0346,0.0344,0.0341,0.0339,0.0337,0.0335,0.0332,0.033,0.0328,0.0326,0.0324,0.0322,0.032,0.0318,0.0316,0.0314,0.0312,0.031,0.0308,0.0306,0.0304,0.0303,0.0301,0.0299,0.0298,0.0296,0.0294,0.0292,0.029,0.0289,0.0287,0.0285,0.0284,0.0282,0.028,0.0279,0.0277,0.0276,0.0274,0.0272,0.0271,0.0269,0.0268,0.0266,0.0265,0.0263,0.0262,0.026,0.0259,0.0257,0.0256,0.0254,0.0253,0.0252,0.025,0.0249,0.0248,0.0246,0.0245,0.0244,0.0242,0.0241,0.024,0.0239,0.0237,0.0236,0.0235,0.0234,0.0233,0.0232,0.0231,0.0229,0.0228,0.0227,0.0226,0.0225,0.0224,0.0223,0.0222,0.0221,0.022,0.0219,0.0218,0.0217,0.0216,0.0215,0.0214,0.0213,0.0212,0.0212,0.021,0.021,0.0209,0.0208,0.0207,0.0206,0.0205,0.0204,0.0204,0.0203,0.0202,0.0201,0.0201,0.02,0.0199,0.0198,0.0198,0.0197,0.0196,0.0195,0.0194,0.0194,0.0193,0.0192,0.0191,0.0191,0.019,0.0189,0.0189,0.0188,0.0188,0.0187,0.0186,0.0185,0.0185,0.0184,0.0184,0.0183,0.0182,0.0182,0.0181,0.018,0.018,0.0179,0.0179,0.0178,0.0178,0.0177,0.0177,0.0176,0.0175,0.0175,0.0174,0.0174,0.0173,0.0173,0.0172,0.0172,0.0171,0.0171,0.017,0.017,0.0169,0.0169,0.0168,0.0168,0.0168,0.0167,0.0166,0.0166,0.0166,0.0165,0.0164,0.0164,0.0164,0.0163,0.0163,0.0162,0.0162,0.0162,0.0161,0.0161,0.016,0.016,0.016,0.0159,0.0159,0.0159,0.0158,0.0158,0.0158,0.0157,0.0157],"v":[0.6472,0.6324,0.6182,0.6043,0.5911,0.5785,0.5663,0.5544,0.5431,0.5324,0.5221,0.5111,0.5014,0.4911,0.4813,0.4725,0.4641,0.4551,0.4472,0.4387,0.4315,0.4238,0.4165,0.409,0.402,0.3956,0.3887,0.3822,0.376,0.3699,0.3639,0.3579,0.3528,0.3473,0.3419,0.3368,0.3317,0.3266,0.3221,0.3174,0.3125,0.3085,0.3042,0.3001,0.2957,0.2916,0.2881,0.284,0.28,0.2765,0.2727,0.2695,0.2661,0.2632,0.2599,0.2566,0.2533,0.2502,0.2476,0.2446,0.2421,0.2395,0.2367,0.2339,0.2312,0.229,0.2266,0.2242,0.2217,0.2195,0.2174,0.2151,0.2133,0.2113,0.2092,0.207,0.2051,0.2034,0.2017,0.1998,0.1976,0.1962,0.1943,0.1927,0.191,0.1896,0.1878,0.1865,0.1852,0.1835,0.1823,0.1811,0.1795,0.1784,0.1773,0.1759,0.1743,0.1733,0.1719,0.171,0.17,0.1691,0.1678,0.167,0.1658,0.165,0.1638,0.1635,0.1629,0.1626,0.1616,0.161,0.1599,0.1597,0.1595,0.1584,0.1575,0.157,0.1569,0.156,0.1559,0.1554,0.1551,0.1543,0.1538,0.1539,0.1535,0.1528,0.1528,0.1523,0.1516,0.1513,0.1514,0.1512,0.1513,0.1506,0.1505,0.1506,0.1501,0.1502,0.1497,0.1495,0.1491,0.1485,0.1484,0.1483,0.1482,0.1478,0.1474,0.1469,0.1467,0.1467,0.1463,0.1462,0.1458,0.1458,0.1458,0.1454,0.1447,0.1447,0.1444,0.1441,0.1435,0.1431,0.1425,0.1422,0.1423,0.1417,0.1414,0.1408,0.1408,0.1402,0.1399,0.1401,0.1396,0.1397,0.1391,0.1389,0.1383,0.1381,0.1378,0.1376,0.1372,0.1369,0.137,0.1365,0.1364,0.1362,0.136,0.1361,0.1358,0.1356,0.1354,0.1352,0.135,0.1347,0.1347,0.1343,0.1342,0.134,0.1338,0.1338,0.1338,0.1336,0.1335,0.1334,0.1334,0.1333,0.1332,0.133,0.1332,0.1331,0.133,0.1329,0.133,0.1329,0.1331,0.133,0.1328,0.1328,0.1326,0.1324,0.1325,0.1324,0.1323,0.1323,0.1322,0.1321,0.1319,0.1318,0.1318,0.1317,0.1317,0.1317,0.1315,0.1314,0.1314,0.1313,0.1312,0.131,0.131,0.131,0.131,0.131,0.1311,0.1311,0.131,0.1311,0.1309,0.1309,0.1309,0.1308,0.1308,0.1303,0.1303,0.1303,0.1299,0.1299,0.1298,0.1298,0.1294,0.1293,0.1294,0.1294,0.1295,0.129,0.129,0.129,0.1291,0.1291,0.1291,0.1291,0.1291,0.1292,0.1292,0.1294,0.129,0.129,0.1291,0.1291,0.1287,0.1289,0.1289,0.1285,0.1286,0.1286,0.1287,0.1287,0.1283,0.1283,0.1284,0.1285,0.1285,0.1281,0.1282,0.1282,0.1282,0.1283,0.1283,0.1279,0.1282,0.1283,0.1279,0.1282,0.1282,0.1282,0.1279,0.1282,0.1282,0.1279,0.1279,0.1276,0.1279,0.1279,0.1278,0.1276,0.1279,0.1276,0.1276,0.1276,0.1275,0.1275,0.1273,0.1273,0.1274,0.1274,0.1274,0.1272,0.1272,0.1272,0.1273,0.1272,0.1269,0.127,0.127,0.1267,0.1268,0.1267,0.1267,0.1269,0.1269,0.1267,0.1265,0.1263,0.1263,0.1264,0.1265,0.1265,0.1265,0.1263,0.1263,0.1261,0.126,0.1261,0.1261,0.1262,0.1262,0.126,0.126,0.1261,0.126,0.1258,0.1256,0.1255,0.1256,0.1256,0.1257,0.1258,0.1256,0.1256,0.1256,0.1255,0.1256,0.1257,0.1258,0.1256,0.1256,0.1254,0.1254,0.1255,0.1252,0.1253,0.1252,0.1252,0.1251,0.1251,0.1251,0.1252,0.125,0.125,0.125,0.1249,0.1249,0.1249,0.1247,0.1248,0.1246,0.1246,0.1246,0.1247]},"0.1":{"t":[0.5802,0.5147,0.4574,0.4092,0.3703,0.3335,0.302,0.2755,0.2525,0.2304,0.2112,0.1944,0.179,0.1662,0.1547,0.1427,0.1329,0.1233,0.1152,0.1081,0.1009,0.0949,0.0895,0.084,0.0791,0.0748,0.0706,0.0671,0.0637,0.0604,0.0576,0.0551,0.0524,0.05,0.0482,0.0461,0.0443,0.0422,0.0406,0.0389,0.0375,0.0361,0.035,0.0338,0.0327,0.0317,0.0307,0.0297,0.0288,0.028,0.0273,0.0265,0.0258,0.0251,0.0245,0.0239,0.0233,0.0227,0.0221,0.0216,0.0213,0.0208,0.0204,0.02,0.0196,0.0192,0.0188,0.0185,0.0182,0.018,0.0177,0.0173,0.017,0.0168,0.0165,0.0163,0.016,0.0158,0.0156,0.0154,0.0153,0.0151,0.015,0.0147,0.0146,0.0144,0.0142,0.0141,0.014,0.0137,0.0136,0.0134,0.0133,0.0131,0.013,0.0129,0.0127,0.0126,0.0124,0.0124,0.0123,0.0121,0.012,0.0119,0.0118,0.0117,0.0116,0.0114,0.0113,0.0112,0.0112,0.0111,0.011,0.011,0.0109,0.0108,0.0107,0.0106,0.0106,0.0106,0.0105,0.0104,0.0103,0.0102,0.0102,0.0102,0.0101,0.01,0.01,0.01,0.0099,0.0099,0.0099,0.0098,0.0098,0.0098,0.0097,0.0097,0.0097,0.0096,0.0096,0.0096,0.0095,0.0095,0.0095,0.0095,0.0094,0.0094,0.0094,0.0093,0.0093,0.0093,0.0093,0.0092,0.0092,0.0092,0.0092,0.0091,0.0091,0.0091,0.0091,0.009,0.009,0.009,0.009,0.0089,0.0089,0.0089,0.0089,0.0088,0.0088,0.0088,0.0088,0.0088,0.0087,0.0087,0.0087,0.0087,0.0087,0.0086,0.0086,0.0086,0.0086,0.0085,0.0085,0.0085,0.0085,0.0085,0.0085,0.0084,0.0084,0.0084,0.0084,0.0084,0.0083,0.0083,0.0083,0.0083,0.0083,0.0083,0.0082,0.0082,0.0082,0.0082,0.0082,0.0082,0.0081,0.0081,0.0081,0.0081,0.0081,0.0081,0.008,0.008,0.008,0.008,0.008,0.008,0.0079,0.0079,0.0079,0.0079,0.0079,0.0079,0.0079,0.0078,0.0078,0.0078,0.0078,0.0078,0.0078,0.0078,0.0077,0.0077,0.0077,0.0077,0.0077,0.0077,0.0077,0.0077,0.0076,0.0076,0.0076,0.0076,0.0076,0.0076,0.0076,0.0076,0.0075,0.0075,0.0075,0.0075,0.0075,0.0075,0.0075,0.0075,0.0075,0.0074,0.0074,0.0074,0.0074,0.0074,0.0074,0.0074,0.0074,0.0074,0.0073,0.0073,0.0073,0.0073,0.0073,0.0073,0.0073,0.0073,0.0073,0.0072,0.0072,0.0072,0.0072,0.0072,0.0072,0.0072,0.0072,0.0072,0.0072,0.0071,0.0071,0.0071,0.0071,0.0071,0.0071,0.0071,0.0071,0.0071,0.0071,0.0071,0.007,0.007,0.007,0.007,0.007,0.007,0.007,0.007,0.007,0.007,0.007,0.007,0.0069,0.0069,0.0069,0.0069,0.0069,0.0069,0.0069,0.0069,0.0069,0.0069,0.0069,0.0069,0.0068,0.0068,0.0068,0.0068,0.0068,0.0068,0.0068,0.0068,0.0068,0.0068,0.0068,0.0068,0.0068,0.0068,0.0067,0.0067,0.0067,0.0067,0.0067,0.0067,0.0067,0.0067,0.0067,0.0067,0.0067,0.0067,0.0067,0.0067,0.0067,0.0067,0.0066,0.0066,0.0066,0.0066,0.0066,0.0066,0.0066,0.0066,0.0066,0.0066,0.0066,0.0066,0.0066,0.0066,0.0066,0.0066,0.0066,0.0066,0.0066,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065],"v":[0.5884,0.5273,0.4748,0.4298,0.3952,0.3629,0.3353,0.3108,0.2915,0.2719,0.2557,0.2401,0.2262,0.2164,0.2073,0.1967,0.189,0.1812,0.1731,0.1681,0.1619,0.158,0.1548,0.1503,0.15,0.1501,0.1465,0.1456,0.1446,0.1421,0.1417,0.1403,0.1387,0.1359,0.1352,0.133,0.1335,0.1329,0.132,0.131,0.1311,0.1305,0.1294,0.1291,0.1287,0.1282,0.1279,0.1277,0.1279,0.1281,0.1284,0.1283,0.1287,0.1273,0.1284,0.1271,0.1251,0.1252,0.1256,0.1257,0.1243,0.1241,0.1224,0.1222,0.1227,0.1227,0.1232,0.1229,0.1215,0.1203,0.1202,0.1198,0.1202,0.1202,0.1203,0.1208,0.1198,0.1197,0.1199,0.1188,0.1188,0.1186,0.1185,0.1185,0.1185,0.1175,0.1177,0.1178,0.1169,0.1181,0.1185,0.1186,0.1176,0.1183,0.1183,0.1181,0.1187,0.1183,0.1186,0.119,0.1181,0.1187,0.1188,0.1186,0.1192,0.1184,0.1188,0.1194,0.12,0.1199,0.1202,0.1203,0.1201,0.1204,0.1202,0.1205,0.1206,0.1205,0.1207,0.1211,0.121,0.1208,0.1213,0.1212,0.1216,0.1215,0.1214,0.1219,0.1222,0.1222,0.1224,0.1223,0.1228,0.1231,0.1232,0.1233,0.1231,0.123,0.1232,0.1231,0.1233,0.123,0.1233,0.1234,0.1232,0.1231,0.1233,0.1235,0.1234,0.1231,0.1234,0.1233,0.1237,0.1237,0.1234,0.1237,0.1237,0.1239,0.1241,0.124,0.1242,0.1239,0.1243,0.1245,0.1244,0.1244,0.1247,0.125,0.1247,0.1247,0.1249,0.1249,0.1252,0.1254,0.1251,0.1252,0.1252,0.1255,0.1255,0.1255,0.1256,0.1254,0.1256,0.1256,0.1257,0.1256,0.1258,0.1262,0.1262,0.126,0.1262,0.1261,0.1263,0.1265,0.1263,0.1262,0.1266,0.1265,0.1265,0.1268,0.1269,0.1267,0.1267,0.1268,0.1268,0.1271,0.1274,0.1273,0.1272,0.127,0.1271,0.1274,0.1276,0.1275,0.1274,0.1275,0.1273,0.1273,0.1276,0.1276,0.1279,0.128,0.1279,0.1278,0.128,0.1278,0.128,0.1279,0.1279,0.1282,0.1283,0.1283,0.1284,0.1282,0.1284,0.1283,0.1282,0.1284,0.1283,0.1284,0.1282,0.1283,0.1284,0.1284,0.1285,0.1285,0.1287,0.1286,0.1288,0.1289,0.1288,0.1287,0.1287,0.1287,0.1285,0.1288,0.1287,0.1287,0.1287,0.129,0.1291,0.129,0.1289,0.1288,0.1289,0.129,0.129,0.1291,0.1291,0.1293,0.1294,0.1292,0.1294,0.1295,0.1294,0.1293,0.1292,0.1293,0.1293,0.1295,0.1295,0.1295,0.1294,0.1294,0.1296,0.1297,0.1297,0.1296,0.1296,0.1296,0.1298,0.1296,0.1297,0.1298,0.1297,0.1298,0.1297,0.1299,0.1299,0.1298,0.1299,0.1299,0.1301,0.1302,0.1301,0.1301,0.1301,0.1302,0.1302,0.1304,0.1304,0.1303,0.1302,0.1304,0.1305,0.1306,0.1307,0.1307,0.1306,0.1306,0.1307,0.1308,0.1308,0.1308,0.1307,0.1306,0.1306,0.1307,0.1307,0.1308,0.1308,0.1309,0.1309,0.1308,0.1308,0.1308,0.1308,0.131,0.1309,0.131,0.1311,0.1312,0.1311,0.131,0.1311,0.1312,0.1311,0.1311,0.1311,0.1313,0.1313,0.1314,0.1315,0.1315,0.1314,0.1314,0.1315,0.1316,0.1316,0.1316,0.1318,0.1318,0.1319,0.1319,0.132,0.132,0.1321,0.1321,0.1323,0.1324,0.1324,0.1326,0.1326,0.1327,0.1328,0.1328,0.133,0.133,0.1331,0.1332,0.1333,0.1334,0.1335,0.1335,0.1336,0.1336,0.1336,0.1338,0.1338,0.1339,0.1339,0.134,0.134,0.1341,0.1341,0.1342,0.1342,0.1343,0.1343,0.1344]},"0.5":{"t":[0.3402,0.2063,0.1383,0.0992,0.0725,0.0568,0.0448,0.0373,0.0318,0.0272,0.0235,0.021,0.0192,0.0175,0.0163,0.0154,0.0143,0.0131,0.0125,0.0119,0.0113,0.0111,0.0107,0.0105,0.0099,0.0097,0.0095,0.0093,0.0092,0.0091,0.0089,0.0088,0.0087,0.0086,0.0084,0.0083,0.0082,0.0081,0.008,0.008,0.0079,0.0078,0.0077,0.0076,0.0076,0.0075,0.0074,0.0074,0.0073,0.0073,0.0072,0.0072,0.0071,0.0071,0.007,0.007,0.0069,0.0069,0.0068,0.0068,0.0068,0.0067,0.0067,0.0067,0.0066,0.0066,0.0066,0.0066,0.0066,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065,0.0065],"v":[0.3667,0.2527,0.1884,0.1622,0.137,0.1297,0.1243,0.1222,0.1253,0.1179,0.1192,0.1245,0.1245,0.1175,0.1177,0.1124,0.1155,0.1198,0.1199,0.1154,0.1166,0.1186,0.1174,0.1171,0.1171,0.1187,0.1179,0.1182,0.12,0.1199,0.1184,0.1183,0.1169,0.1185,0.1176,0.1191,0.1194,0.1196,0.1194,0.119,0.1203,0.1218,0.1216,0.1221,0.1218,0.121,0.1213,0.1224,0.1237,0.123,0.1241,0.1243,0.1244,0.1243,0.124,0.1242,0.1252,0.1256,0.125,0.1253,0.1263,0.1258,0.1256,0.1254,0.1262,0.126,0.1256,0.1256,0.1255,0.1252,0.1247,0.1254,0.126,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263,0.1263]}};
+  const sig=z=>1/(1+Math.exp(-z)),line=(c,pts,col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash||[]);c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke();c.setLineDash([])};
+  {
+    const LS=f=>Math.log(1+Math.exp(-f));
+    const draw=()=>{
+      const f=+q('tyF').value,l=+q('tyL').value,p=sig(f),g=p-1,h=p*(1-p),wv=-g/(h+l),th=T(),C=T3();
+      const {c,w,h:H}=setupCanvas(q('tyCv'),300),P=34,X=v=>P+(v+6)/14*(w-P-10),Y=v=>H-26-(v+.8)/6*(H-36);
+      c.font=F;c.fillStyle=th.mute;c.strokeStyle=th.rule;c.lineWidth=1;[0,1,2,3,4,5].forEach(v=>{c.beginPath();c.moveTo(P,Y(v));c.lineTo(w-10,Y(v));c.stroke();c.fillText(v,14,Y(v)+4)});for(let v=-6;v<=8;v+=2)c.fillText(v,X(v)-4,H-8);
+      const S=fn=>{const a=[];for(let v=-6;v<=8.01;v+=.1)a.push([X(v),Y(fn(v))]);return a};
+      c.save();c.beginPath();c.rect(P,4,w-P-10,H-30);c.clip();
+      line(c,S(v=>LS(f)+g*(v-f)),th.mute,1.8,[3,4]);line(c,S(v=>LS(f)+g*(v-f)+.5*h*(v-f)**2),C[0],2.4,[8,4]);line(c,S(LS),th.ink,2.8);
+      const nx=f+wv;c.fillStyle=th.ink;c.beginPath();c.arc(X(f),Y(LS(f)),6,0,7);c.fill();c.fillStyle=C[0];mark(c,2,X(nx),Y(LS(nx)),7);c.restore();
+      q('tyFv').textContent=f.toFixed(2);q('tyLv').textContent='= '+l;q('tyP').textContent=p.toFixed(3);q('tyG').textContent=g.toFixed(3);q('tyH').textContent=h.toFixed(3);q('tyW').textContent='+'+wv.toFixed(2);
+      q('tyNote').textContent='실선은 진짜 손실, 점선은 1차 근사(직선), 긴 점선은 2차 근사(포물선)예요. ● 현재 위치 ▲ 움직인 위치. '+(nx>8?'너무 멀리 뛰어서 그림 밖으로 나갔어요. h가 작은 곳에서는 뉴턴법이 지나치게 크게 움직여요. λ를 올리거나 learning_rate로 줄여서 막아요.':l>0?'λ가 분모에 더해져 조심스럽게 움직여요.':f<0?'틀린 쪽으로 확신할수록 h가 작아져서 크게 뛰어요.':'가까운 곳에서는 두 곡선이 거의 겹치고, 멀어지면 약도가 틀려요. 그래서 조금 움직이고 약도를 다시 그려요.');
+    };
+    ['tyF','tyL'].forEach(i=>q(i).addEventListener('input',draw));redraw.push(draw);
+  }
+  {
+    const gs=[6,4,-4,-6],ys=[10,12,20,22];
+    const fit=(l,a,g,m)=>{const t=G=>Math.sign(G)*Math.max(Math.abs(G)-a,0),s=(G,H)=>t(G)**2/(H+l);let b={gain:-1};
+      for(let k=1;k<4;k++){const GL=gs.slice(0,k).reduce((x,y)=>x+y,0),HL=k,HR=4-k;if(HL<m||HR<m)continue;const gain=s(GL,HL)+s(-GL,HR);if(gain>b.gain+1e-9)b={gain,k,wl:-t(GL)/(HL+l),wr:-t(-GL)/(HR+l)}}
+      b.ok=b.gain>1e-6&&b.gain>=g;return b};
+    window.__fit11=fit;
+    const draw=()=>{
+      const [l,a,g,m,e]=['lfL','lfA','lfG','lfM','lfE'].map(i=>+q(i).value),b=fit(l,a,g,m),th=T(),C=T3();
+      const pr=ys.map((_,i)=>16+(b.ok?e*(i<b.k?b.wl:b.wr):0));
+      const {c,w,h}=setupCanvas(q('lfCv'),230),P=34,X=v=>P+(v-.5)/4*(w-P-10),Y=v=>h-24-(v-8)/16*(h-36);
+      c.font=F;c.fillStyle=th.mute;c.strokeStyle=th.rule;c.lineWidth=1;[8,12,16,20,24].forEach(v=>{c.beginPath();c.moveTo(P,Y(v));c.lineTo(w-10,Y(v));c.stroke();c.fillText(v,8,Y(v)+4)});[1,2,3,4].forEach(v=>c.fillText('x='+v,X(v)-10,h-6));
+      line(c,[[X(.5),Y(16)],[X(4.5),Y(16)]],th.mute,1.6,[4,4]);
+      line(c,b.ok?[[X(.5),Y(pr[0])],[X(b.k+.5),Y(pr[0])],[X(b.k+.5),Y(pr[3])],[X(4.5),Y(pr[3])]]:[[X(.5),Y(16)],[X(4.5),Y(16)]],C[1],3);
+      ys.forEach((y,i)=>{line(c,[[X(i+1),Y(y)],[X(i+1),Y(pr[i])]],th.row,1.4,[2,3]);c.fillStyle=th.ink;c.beginPath();c.arc(X(i+1),Y(y),6,0,7);c.fill()});
+      q('lfLv').textContent='= '+l;q('lfAv').textContent='= '+a;q('lfGv').textContent='= '+g;q('lfMv').textContent='= '+m;q('lfEv').textContent='= '+e.toFixed(1);
+      q('lfGain').textContent=b.gain<0?'—':b.gain.toFixed(1);q('lfS').textContent=b.ok?'x ≤ '+(b.k+.5):'안 나눔';q('lfW').textContent=b.ok?b.wl.toFixed(2)+' / +'+b.wr.toFixed(2):'—';q('lfP').textContent=b.ok?pr[0].toFixed(2)+' / '+pr[3].toFixed(2):'16 / 16';
+      q('lfNote').textContent='● 정답, 굵은 선은 새 예측, 가로 점선은 시작값 16이에요. '+(b.gain<0?'가지마다 샘플이 '+m+'개씩 있어야 하는데 4개로는 나눌 수 없어요.':b.gain<=1e-6?'alpha가 G를 모두 지워서 잎의 값이 0이에요. 나눌 이유가 없어졌어요.':!b.ok?'이득 '+b.gain.toFixed(1)+'이 gamma '+g+'보다 작아서 나누지 않아요. 예측은 그대로 16이에요.':l===0&&a===0&&e===1?'규제가 없어서 각 가지의 평균(11, 21)까지 그대로 가요.':'gamma와 min_child_weight는 나눌지를, lambda·alpha·learning_rate는 얼마나 움직일지를 정해요.');
+    };
+    ['lfL','lfA','lfG','lfM','lfE'].forEach(i=>q(i).addEventListener('input',draw));redraw.push(draw);
+  }
+  {
+    let k='0.1';
+    const draw=()=>{
+      const d=D11[k],pt=+q('esP').value,th=T(),C=T3();let b=0,stop=400;
+      for(let i=1;i<d.v.length;i++){if(d.v[i]<d.v[b])b=i;else if(i-b>=pt){stop=i+1;break}}
+      const {c,w,h}=setupCanvas(q('esCv'),290),P=38,X=i=>P+i/399*(w-P-10),Y=v=>h-26-v/.7*(h-36);
+      c.font=F;c.fillStyle=th.mute;c.strokeStyle=th.rule;c.lineWidth=1;[0,.2,.4,.6].forEach(v=>{c.beginPath();c.moveTo(P,Y(v));c.lineTo(w-10,Y(v));c.stroke();c.fillText(v.toFixed(1),8,Y(v)+4)});[1,100,200,300,400].forEach(v=>c.fillText(v,X(v-1)-(v>1?14:0),h-6));
+      if(stop<400){c.globalAlpha=.08;c.fillStyle=th.ink;c.fillRect(X(stop-1),4,X(399)-X(stop-1),h-30);c.globalAlpha=1}
+      line(c,d.t.map((v,i)=>[X(i),Y(v)]),C[1],2,[6,4]);line(c,d.v.map((v,i)=>[X(i),Y(v)]),C[0],2.8);
+      c.fillStyle=th.ink;c.beginPath();c.arc(X(b),Y(d.v[b]),6,0,7);c.fill();
+      q('esPv').textContent='= '+pt;q('esN').textContent=(b+1)+'그루';q('esV').textContent=d.v[b].toFixed(3);q('esS').textContent=stop<400?stop+'그루째':'끝까지 감';q('esE').textContent=d.v[399].toFixed(3);
+      q('esNote').textContent='굵은 실선은 검증, 점선은 학습 손실(logloss, 낮을수록 좋음)이에요. ● 가장 좋은 곳, 회색 부분은 학습하지 않고 아낀 라운드예요. '+(k==='0.02'?'학습률이 작아서 400그루로도 아직 내려가는 중이에요. 이럴 때는 나무 수 한도를 늘려요.':k==='0.5'?'빨리 배우고 빨리 멈춰요. 이번 한 번의 분할에서는 손실이 가장 낮았지만 항상 그런 것은 아니에요.':'학습 손실은 끝까지 줄지만 검증 손실은 다시 올라가요. 이 벌어짐이 과적합이에요.');
+    };
+    document.querySelectorAll('#esB .btn').forEach(b=>b.addEventListener('click',()=>{k=b.dataset.k;press('esB',k);draw()}));
+    q('esP').addEventListener('input',draw);redraw.push(draw);
+  }
+  {
+    const draw=()=>{
+      const z=+q('sgZ').value,p=sig(z),th=T(),C=T3(),{c,w,h}=setupCanvas(q('sgCv'),210),P=38,X=v=>P+(v+6)/12*(w-P-10),Y=v=>h-26-v*(h-40);
+      c.font=F;c.fillStyle=th.mute;c.strokeStyle=th.rule;c.lineWidth=1;[0,.5,1].forEach(v=>{c.beginPath();c.moveTo(P,Y(v));c.lineTo(w-10,Y(v));c.stroke();c.fillText(v,8,Y(v)+4)});for(let v=-6;v<=6;v+=2)c.fillText(v,X(v)-(v>5?8:4),h-6);
+      const a=[];for(let v=-6;v<=6.01;v+=.1)a.push([X(v),Y(sig(v))]);line(c,a,C[1],2.8);line(c,[[X(z),Y(0)],[X(z),Y(p)],[P,Y(p)]],th.row,1.6,[5,4]);c.fillStyle=th.row;c.beginPath();c.arc(X(z),Y(p),6.5,0,7);c.fill();
+      q('sgZv').textContent=z.toFixed(1);q('sgNote').textContent='확률 = 1 ÷ (1 + e^('+(-z).toFixed(1)+')) = '+p.toFixed(3)+' → 기준 0.5로 '+(p>=.5?1:0)+' 예측. 양쪽 끝에서는 점수를 더 올려도 확률이 거의 안 변해요.';
+    };
+    q('sgZ').addEventListener('input',draw);redraw.push(draw);
+  }
+  {
+    const I0=[-1.25,1.73,-1.27],get=()=>[0,1,2].map(i=>+q('sm'+i).value),set=a=>{a.forEach((v,i)=>q('sm'+i).value=v);draw()};let msg='';
+    const draw=()=>{
+      const s=get(),e=s.map(Math.exp),t=e[0]+e[1]+e[2],p=e.map(v=>v/t),C=T3(),k=p.indexOf(Math.max(...p)),tie=p.filter(v=>Math.abs(v-p[k])<1e-6).length>1;
+      s.forEach((v,i)=>q('smv'+i).textContent=v.toFixed(2));
+      q('smOut').innerHTML=p.map((v,i)=>'<div class="kpi"><p class="kpi-l">클래스 '+(i+1)+' · e^점수 '+e[i].toFixed(3)+'</p><p class="kpi-v">'+v.toFixed(3)+'</p><i><b style="width:'+(v*100).toFixed(1)+'%;background:'+C[i]+'"></b></i></div>').join('');
+      q('smNote').textContent=(msg||'e^점수의 합 '+t.toFixed(3)+'으로 나눠서 확률의 합은 항상 1이에요. 예측은 '+(tie?'동점이라 정하기 어려워요.':'클래스 '+(k+1)+'예요.'))+' 클래스 1, 2, 3은 코드의 0, 1, 2번(setosa, versicolor, virginica)이에요.';msg='';
+    };
+    const full='점수가 슬라이더 끝에 닿았어요. 처음 값으로 돌린 뒤 눌러 보세요.';
+    [0,1,2].forEach(i=>q('sm'+i).addEventListener('input',draw));
+    q('smA').addEventListener('click',()=>{const s=get();if(Math.max(...s)<=5){msg='모두 1씩 올렸는데 확률은 그대로예요. 소프트맥스는 점수의 차이만 봐요.';set(s.map(v=>v+1))}else{msg=full;draw()}});
+    q('smB').addEventListener('click',()=>{const s=get();if(Math.max(...s.map(Math.abs))<=3){msg='점수 차이가 두 배가 되어 1등을 더 확신해요.';set(s.map(v=>v*2))}else{msg=full;draw()}});
+    q('smC').addEventListener('click',()=>{msg='아는 것이 없으면 똑같이 나눠 가져요.';set([0,0,0])});q('smD').addEventListener('click',()=>set(I0));redraw.push(draw);
   }
   const all=()=>redraw.forEach(f=>f());all();
   addEventListener('resize',all);matchMedia('(prefers-color-scheme: dark)').addEventListener('change',all);

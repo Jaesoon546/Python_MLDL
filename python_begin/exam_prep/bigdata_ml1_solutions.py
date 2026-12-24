@@ -1,4 +1,4 @@
-# 빅데이터분석기사 형식 대비 문제 풀이 (학습노트 #exam) — 머신러닝 1~2일차(12/22~23) 기반, 직접 만든 예제
+# 빅데이터분석기사 형식 대비 문제 풀이 (학습노트 #exam) — 머신러닝 1~3일차(12/22~24) 기반, 직접 만든 예제
 # 학습노트에 실린 코드를 순서대로 모은 파일이에요. 인터넷 없이 실행되고, result.csv를 실행 폴더에 저장해요.
 
 # ===== 작업형 1유형 준비 =====
@@ -162,6 +162,22 @@ pred = rs.predict(X_te)
 tn, fp, fn, tp = confusion_matrix(y_te, pred).ravel()        # 행 = 실제, 열 = 예측
 print(tn, fp, fn, tp)                                        # 104 3 5 59
 print(round(tp / (tp + fn), 3), round(recall_score(y_te, pred), 3))   # 0.922 0.922
+
+# ===== 작업형 2유형 ⑤ XGBoost 조기 종료 =====
+from xgboost import XGBClassifier
+from sklearn.metrics import roc_auc_score
+
+X, y = load_breast_cancer(return_X_y=True, as_frame=True)
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)
+X_fit, X_val, y_fit, y_val = train_test_split(X_tr, y_tr, test_size=0.25, stratify=y_tr, random_state=42)
+
+model = XGBClassifier(n_estimators=1000, learning_rate=0.05, max_depth=3,
+                      subsample=0.8, colsample_bytree=0.8, eval_metric="logloss",
+                      early_stopping_rounds=30, random_state=42)
+model.fit(X_fit, y_fit, eval_set=[(X_val, y_val)], verbose=False)
+
+print(model.best_iteration + 1)                                          # 169
+print(round(roc_auc_score(y_te, model.predict_proba(X_te)[:, 1]), 4))    # 0.9911
 
 # ===== 작업형 3유형 준비 =====
 dia = load_diabetes(as_frame=True, scaled=False).frame       # 442명, target은 1년 후 진행 정도
