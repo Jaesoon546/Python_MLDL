@@ -1,4 +1,4 @@
-# 빅데이터분석기사 형식 대비 문제 풀이 (학습노트 #exam) — 머신러닝 1~3일차(12/22~24) 기반, 직접 만든 예제
+# 빅데이터분석기사 형식 대비 문제 풀이 (학습노트 #exam) — 머신러닝 1~4일차(12/22~28) 기반, 직접 만든 예제
 # 학습노트에 실린 코드를 순서대로 모은 파일이에요. 인터넷 없이 실행되고, result.csv를 실행 폴더에 저장해요.
 
 # ===== 작업형 1유형 준비 =====
@@ -178,6 +178,21 @@ model.fit(X_fit, y_fit, eval_set=[(X_val, y_val)], verbose=False)
 
 print(model.best_iteration + 1)                                          # 169
 print(round(roc_auc_score(y_te, model.predict_proba(X_te)[:, 1]), 4))    # 0.9911
+
+# ===== 마할라노비스 거리로 이상치 찾기 =====
+from sklearn.datasets import load_wine
+from scipy.spatial.distance import mahalanobis
+from scipy.stats import chi2
+
+wine = load_wine(as_frame=True).frame
+X = wine.loc[wine["target"] == 1, ["alcohol", "malic_acid", "color_intensity"]].values
+
+mean = X.mean(axis=0)
+inv_cov = np.linalg.inv(np.cov(X, rowvar=False))        # 열이 변수
+d = np.array([mahalanobis(x, mean, inv_cov) for x in X])
+
+limit = np.sqrt(chi2.ppf(0.975, df=X.shape[1]))         # 변수 3개
+print(round(limit, 2), (d > limit).sum(), round(d.max(), 2))   # 3.06 3 4.1
 
 # ===== 작업형 3유형 준비 =====
 dia = load_diabetes(as_frame=True, scaled=False).frame       # 442명, target은 1년 후 진행 정도

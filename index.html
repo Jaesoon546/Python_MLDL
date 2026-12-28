@@ -226,6 +226,7 @@ nav.js .toc-s{display:none}nav.js .toc-s.on{display:flex}
 .opt{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:2px 24px}.opt li{display:grid;grid-template-columns:1.6em minmax(0,1fr)}.opt span{color:var(--mute)}ol.quiz>li{margin-bottom:18px}
 .cm{display:grid;grid-template-columns:auto repeat(2,minmax(0,1fr));gap:6px;align-items:stretch;max-width:460px;font-size:14px;margin:0 0 1em}.cm b{align-self:center;font-weight:600;text-align:center}.cm span{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:12px 6px;text-align:center;font-size:26px;font-weight:700;line-height:1.2}.cm small{display:block;font-size:13px;font-weight:400;color:var(--mute)}.cm .x{background:var(--rowbg);border-color:var(--row);color:var(--row)}
 .sm3{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}.sm3 i{display:block;height:12px;background:var(--rule);border-radius:4px;overflow:hidden;margin-top:8px}.sm3 i b{display:block;height:100%}
+.mhf{margin:0}.mhf figcaption{font-weight:600;margin-bottom:6px}.mhf svg{width:100%;display:block;border:1px solid var(--rule);border-radius:8px;background:var(--bg)}
 @media print{nav.toc,.copy{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -260,11 +261,11 @@ nav.js .toc-s{display:none}nav.js .toc-s.on{display:flex}
 </div>
 </header>
 
-<nav class="toc" aria-label="목차"><div class="toc-p"><a href="#map" data-p="map">흐름</a><a href="#part1" data-p="1" class="t1">1부</a><a href="#part2" data-p="2" class="t1">2부</a><a href="#part3" data-p="3" class="t2">3부</a><a href="#part4" data-p="4" class="t2">4부</a><a href="#part5" data-p="5" class="t2">5부</a><a href="#part6" data-p="6" class="t3">6부</a><a href="#part7" data-p="7" class="t3">7부</a><a href="#part8" data-p="8" class="t3">8부</a><a href="#part9" data-p="9" class="t4">9부</a><a href="#part10" data-p="10" class="t4">10부</a><a href="#part11" data-p="11" class="t4">11부</a><a href="#rpy" data-p="rpy">R ↔ Python</a><a href="#cheat" data-p="cheat">명령어</a><a href="#quiz" data-p="quiz">확인 문제</a><a href="#exam" data-p="exam">시험 대비</a></div><div class="toc-s t1" data-p="1"><a href="#why">왜 ndarray</a><a href="#attr">속성·dtype</a><a href="#create">만들기</a><a href="#random">난수</a><a href="#axis">axis</a><a href="#reshape">reshape·차원</a><a href="#index">인덱싱</a><a href="#method">함수 vs 메서드</a><a href="#ops">연산·행렬곱</a><a href="#bcast">브로드캐스팅</a><a href="#vector">벡터화·ufunc</a></div><div class="toc-s t1" data-p="2"><a href="#fancy">팬시·불리언</a><a href="#where">where</a><a href="#math">수학 함수</a><a href="#linalg">선형대수</a><a href="#extrema">★ 극값·변곡점</a><a href="#fit">최소제곱·과적합</a><a href="#stats">기술통계</a><a href="#mpl">Matplotlib</a></div><div class="toc-s t2" data-p="3"><a href="#series">Series·DataFrame</a><a href="#pdindex">★ loc·iloc</a><a href="#filter">행 고르기</a><a href="#sqlx">pandas ↔ SQL</a><a href="#derive">파생변수·집계</a><a href="#stats3">요약 통계</a><a href="#time">시계열</a><a href="#sqltools">DuckDB</a><a href="#heart">과제: 심장질환</a></div><div class="toc-s t2" data-p="4"><a href="#prep">★ 누수·fit/transform</a><a href="#combine">merge·concat</a><a href="#clean4">중복·replace</a><a href="#missing">결측</a><a href="#outlier">★ 이상치</a><a href="#scaling">스케일링</a><a href="#category4">범주화·one-hot</a><a href="#custeda">고객 데이터</a><a href="#regex4">정규표현식</a></div><div class="toc-s t2" data-p="5"><a href="#acc5">accessor·날짜</a><a href="#bin5">cut·KDE</a><a href="#multi5">MultiIndex</a><a href="#gtf5">agg·transform·filter</a><a href="#long5">melt·stack</a><a href="#chi5">★ 카이제곱</a><a href="#pivot5">pivot_table</a><a href="#scipy5">scipy.stats</a><a href="#scrape5">웹 표</a><a href="#nyc311">과제: 311</a></div><div class="toc-s t3" data-p="6"><a href="#time6">시간 인덱스</a><a href="#resample6">resample</a><a href="#roll6">shift·rolling</a><a href="#stat6">★ 정상성</a><a href="#decomp6">분해·평활</a></div><div class="toc-s t3" data-p="7"><a href="#aic7">AIC·ACF</a><a href="#diag7">잔차 진단</a><a href="#box7">★ Box-Jenkins</a></div><div class="toc-s t3" data-p="8"><a href="#var8">VAR</a><a href="#vecm8">★ VECM</a><a href="#irf8">IRF·퍼즐</a></div><div class="toc-s t4" data-p="9"><a href="#learn9">Estimator</a><a href="#lin9">선형 회귀</a><a href="#scale9">스케일링</a><a href="#reg9">규제</a><a href="#poly9">다항 회귀</a><a href="#sk9">★ 파이프라인·CV</a><a href="#dist9">거리</a></div><div class="toc-s t4" data-p="10"><a href="#tree10">의사결정나무</a><a href="#imp10">★ 불순도</a><a href="#bound10">경계·규제</a><a href="#ens10">배깅·부스팅</a><a href="#search10">탐색 4가지</a><a href="#eval10">분류 평가</a></div><div class="toc-s t4" data-p="11"><a href="#xgb11">한눈에</a><a href="#leaf11">★ 잎의 값</a><a href="#stop11">조기 종료</a><a href="#dm11">DMatrix</a><a href="#prob11">시그모이드·소프트맥스</a><a href="#use11">사용법</a></div></nav>
+<nav class="toc" aria-label="목차"><div class="toc-p"><a href="#map" data-p="map">흐름</a><a href="#part1" data-p="1" class="t1">1부</a><a href="#part2" data-p="2" class="t1">2부</a><a href="#part3" data-p="3" class="t2">3부</a><a href="#part4" data-p="4" class="t2">4부</a><a href="#part5" data-p="5" class="t2">5부</a><a href="#part6" data-p="6" class="t3">6부</a><a href="#part7" data-p="7" class="t3">7부</a><a href="#part8" data-p="8" class="t3">8부</a><a href="#part9" data-p="9" class="t4">9부</a><a href="#part10" data-p="10" class="t4">10부</a><a href="#part11" data-p="11" class="t4">11부</a><a href="#part12" data-p="12" class="t4">12부</a><a href="#rpy" data-p="rpy">R ↔ Python</a><a href="#cheat" data-p="cheat">명령어</a><a href="#quiz" data-p="quiz">확인 문제</a><a href="#exam" data-p="exam">시험 대비</a></div><div class="toc-s t1" data-p="1"><a href="#why">왜 ndarray</a><a href="#attr">속성·dtype</a><a href="#create">만들기</a><a href="#random">난수</a><a href="#axis">axis</a><a href="#reshape">reshape·차원</a><a href="#index">인덱싱</a><a href="#method">함수 vs 메서드</a><a href="#ops">연산·행렬곱</a><a href="#bcast">브로드캐스팅</a><a href="#vector">벡터화·ufunc</a></div><div class="toc-s t1" data-p="2"><a href="#fancy">팬시·불리언</a><a href="#where">where</a><a href="#math">수학 함수</a><a href="#linalg">선형대수</a><a href="#extrema">★ 극값·변곡점</a><a href="#fit">최소제곱·과적합</a><a href="#stats">기술통계</a><a href="#mpl">Matplotlib</a></div><div class="toc-s t2" data-p="3"><a href="#series">Series·DataFrame</a><a href="#pdindex">★ loc·iloc</a><a href="#filter">행 고르기</a><a href="#sqlx">pandas ↔ SQL</a><a href="#derive">파생변수·집계</a><a href="#stats3">요약 통계</a><a href="#time">시계열</a><a href="#sqltools">DuckDB</a><a href="#heart">과제: 심장질환</a></div><div class="toc-s t2" data-p="4"><a href="#prep">★ 누수·fit/transform</a><a href="#combine">merge·concat</a><a href="#clean4">중복·replace</a><a href="#missing">결측</a><a href="#outlier">★ 이상치</a><a href="#scaling">스케일링</a><a href="#category4">범주화·one-hot</a><a href="#custeda">고객 데이터</a><a href="#regex4">정규표현식</a></div><div class="toc-s t2" data-p="5"><a href="#acc5">accessor·날짜</a><a href="#bin5">cut·KDE</a><a href="#multi5">MultiIndex</a><a href="#gtf5">agg·transform·filter</a><a href="#long5">melt·stack</a><a href="#chi5">★ 카이제곱</a><a href="#pivot5">pivot_table</a><a href="#scipy5">scipy.stats</a><a href="#scrape5">웹 표</a><a href="#nyc311">과제: 311</a></div><div class="toc-s t3" data-p="6"><a href="#time6">시간 인덱스</a><a href="#resample6">resample</a><a href="#roll6">shift·rolling</a><a href="#stat6">★ 정상성</a><a href="#decomp6">분해·평활</a></div><div class="toc-s t3" data-p="7"><a href="#aic7">AIC·ACF</a><a href="#diag7">잔차 진단</a><a href="#box7">★ Box-Jenkins</a></div><div class="toc-s t3" data-p="8"><a href="#var8">VAR</a><a href="#vecm8">★ VECM</a><a href="#irf8">IRF·퍼즐</a></div><div class="toc-s t4" data-p="9"><a href="#learn9">Estimator</a><a href="#lin9">선형 회귀</a><a href="#scale9">스케일링</a><a href="#reg9">규제</a><a href="#poly9">다항 회귀</a><a href="#sk9">★ 파이프라인·CV</a><a href="#dist9">거리</a></div><div class="toc-s t4" data-p="10"><a href="#tree10">의사결정나무</a><a href="#imp10">★ 불순도</a><a href="#bound10">경계·규제</a><a href="#ens10">배깅·부스팅</a><a href="#search10">탐색 4가지</a><a href="#eval10">분류 평가</a></div><div class="toc-s t4" data-p="11"><a href="#xgb11">한눈에</a><a href="#leaf11">★ 잎의 값</a><a href="#stop11">조기 종료</a><a href="#dm11">DMatrix</a><a href="#prob11">시그모이드·소프트맥스</a><a href="#use11">사용법</a></div><div class="toc-s t4" data-p="12"><a href="#knn12">KNN</a><a href="#maha12">★ 마할라노비스 거리</a><a href="#mcl12">거리로 진단</a><a href="#km12">K-means·DBSCAN</a><a href="#lof12">LOF·Isomap·PCA</a></div></nav>
 
 <section class="band" id="map"><div class="wrap">
 <h2>이 노트의 흐름: NumPy → 데이터 → 머신러닝 → 딥러닝</h2>
-<p>수업이 진행되면 부를 하나씩 추가해요. 지금은 1부(12/08)부터 11부(12/24)까지 있어요. 처음 읽는다면 위에서 아래로, 복습할 때는 각 부의 ★ 핵심과 <a href="#quiz">확인 문제</a>부터 보세요. R 노트에서 손으로 계산한 행렬·통계가 여기서는 배열 연산 한 줄로 바뀌어요.</p>
+<p>수업이 진행되면 부를 하나씩 추가해요. 지금은 1부(12/08)부터 12부(12/28)까지 있어요. 처음 읽는다면 위에서 아래로, 복습할 때는 각 부의 ★ 핵심과 <a href="#quiz">확인 문제</a>부터 보세요. R 노트에서 손으로 계산한 행렬·통계가 여기서는 배열 연산 한 줄로 바뀌어요.</p>
 <div class="tracks">
 <section class="trk t1"><div class="trk-h"><h3>배열과 수학</h3><p>숫자를 담고 계산하는 방법. 뒤의 모든 도구가 이 위에서 돌아가요.</p></div><ol>
 <li><a class="num" href="#part1" aria-label="1부로 이동">1</a><div><p class="part-title">NumPy ndarray 기초 <span>12/08</span></p><p><a href="#why">왜 ndarray</a> · <a href="#attr">속성·dtype</a> · <a href="#create">만들기</a> · <a href="#random">난수</a> · <a href="#axis">axis</a> · <a href="#reshape">reshape</a> · <a href="#index">인덱싱</a> · <a href="#method">함수 vs 메서드</a> · <a href="#ops">행렬곱</a> · <a href="#bcast">브로드캐스팅</a> · <a href="#vector">벡터화</a></p></div></li>
@@ -284,6 +285,7 @@ nav.js .toc-s{display:none}nav.js .toc-s.on{display:flex}
 <li><a class="num" href="#part9" aria-label="9부로 이동">9</a><div><p class="part-title">머신러닝 1일차: scikit-learn과 선형 회귀 <span>12/22</span></p><p><a href="#learn9">학습 방법·Estimator</a> · <a href="#lin9">선형 회귀·R²</a> · <a href="#scale9">스케일링 실습</a> · <a href="#reg9">Lasso·Ridge</a> · <a href="#poly9">다항 회귀</a> · <b><a href="#sk9">★ 파이프라인·GridSearchCV</a></b> · <a href="#dist9">거리·유사도</a></p></div></li>
 <li><a class="num" href="#part10" aria-label="10부로 이동">10</a><div><p class="part-title">머신러닝 2일차: 의사결정나무와 하이퍼파라미터 탐색 <span>12/23</span></p><p><a href="#tree10">의사결정나무</a> · <b><a href="#imp10">★ 불순도·정보 이득</a></b> · <a href="#bound10">결정 경계·규제</a> · <a href="#ens10">배깅·부스팅</a> · <a href="#search10">Grid·Random·Halving·Optuna</a> · <a href="#eval10">혼동행렬·AUC</a></p></div></li>
 <li><a class="num" href="#part11" aria-label="11부로 이동">11</a><div><p class="part-title">머신러닝 3일차: XGBoost <span>12/24</span></p><p><a href="#xgb11">XGBoost 한눈에</a> · <b><a href="#leaf11">★ 테일러·뉴턴·잎의 값</a></b> · <a href="#stop11">학습 곡선·조기 종료</a> · <a href="#dm11">DMatrix</a> · <a href="#prob11">시그모이드·소프트맥스</a> · <a href="#use11">XGBClassifier</a></p></div></li>
+<li><a class="num" href="#part12" aria-label="12부로 이동">12</a><div><p class="part-title">머신러닝 4일차: 거리로 판단하기 <span>12/28</span></p><p><a href="#knn12">KNN</a> · <b><a href="#maha12">★ 마할라노비스 거리</a></b> · <a href="#mcl12">거리로 진단하기</a> · <a href="#km12">K-means·DBSCAN</a> · <a href="#lof12">LOF·Isomap·PCA</a></p></div></li>
 </ol></section>
 </div>
 <h3>앞에서 배운 것이 뒤에서 다시 나와요</h3>
@@ -300,6 +302,7 @@ nav.js .toc-s{display:none}nav.js .toc-s.on{display:flex}
 <tr><td><a href="#prep">fit은 train에서만</a></td><td>테스트 정보가 새면 점수가 부풀려져요</td><td>9부 파이프라인이 이 규칙을 지켜 줘요. 시계열은 섞지 않고 시간순으로 나눠요</td></tr>
 <tr><td><a href="#sk9">교차검증·GridSearchCV</a></td><td>여러 번 나눠 재고 평균으로 골라요</td><td>10부 <a href="#search10">네 가지 탐색</a>이 모두 이 위에서 돌아가요</td></tr>
 <tr><td><a href="#ens10">배깅·부스팅</a></td><td>나무를 여러 그루 모아요</td><td>11부 <a href="#xgb11">XGBoost</a>가 부스팅에 2차 미분과 규제를 더한 모델이에요</td></tr>
+<tr><td>2부 공분산행렬, 9부 거리</td><td>함께 움직이는 정도와 두 점의 차이</td><td>12부 <a href="#maha12">마할라노비스 거리</a>가 둘을 합쳐 데이터 모양에 맞춘 거리예요</td></tr>
 </tbody></table></div>
 </div></section>
 
@@ -2710,6 +2713,250 @@ xgb.plot_tree(bst, tree_idx=1)                         # num_trees가 아니라 
 <div class="warnbox"><p><b>11부(12/24) 수업에서 만난 에러·주의</b></p><p><code>data['traget']</code> → <code>'target'</code> · <code>bst.save_config</code>에 괄호 누락 → <code>TypeError</code> · 새로 만든 <code>param</code> 대신 예전 <code>params</code>(이진 분류 설정)를 넣어 <code>label must be in [0,1]</code> · f-string에서 <code>{}</code>가 따옴표 밖 → <code>SyntaxError</code> · <code>label  y</code>처럼 <code>=</code> 누락 · 특성 이름을 넣고 학습한 모델에 이름 없는 DMatrix로 예측 → <code>ValueError</code> · 다중 분류에서 <code>num_class</code> 누락</p></div>
 </div></section>
 
+<div class="band part-band t4" id="part12"><div class="wrap pb"><span class="pb-n" aria-hidden="true">12</span><div><p class="part-no">12부 · 12/28</p><h2 class="part-h">머신러닝 4일차: 거리로 판단하기</h2><p>가까운 이웃에게 묻는 <a href="#knn12">KNN</a>, 비슷한 점끼리 묶는 <a href="#km12">군집화</a>, 외딴 점을 찾는 <a href="#lof12">LOF</a>는 모두 "얼마나 가까운가"에서 출발해요. 그 거리를 <b>데이터가 퍼진 모양</b>에 맞춰 재는 <a href="#maha12">마할라노비스 거리</a>가 이 부의 핵심이에요.</p></div></div></div>
+
+<section class="t4 band" id="knn12"><div class="wrap">
+<h2>KNN: 가까운 k개에게 물어봐요</h2>
+<p><code>fit</code>에서는 데이터를 저장만 하고, 예측할 때 거리를 재요. 분류는 이웃의 <b>투표</b>, 회귀는 이웃 값의 <b>평균</b>이에요.</p>
+<div class="two">
+<div><h3 style="margin-top:0">손계산: 점 (4.3, 2.7)의 이웃 5개</h3>
+<div class="tbl"><table class="stack">
+<thead><tr><th>순위</th><th>점</th><th>차이²의 합</th><th>거리</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>[5.1, 2.2]</td><td>0.64 + 0.25</td><td>0.943</td></tr>
+<tr><td>2</td><td>[3.8, 3.7]</td><td>0.25 + 1.00</td><td>1.118</td></tr>
+<tr><td>3</td><td>[3.4, 1.9]</td><td>0.81 + 0.64</td><td>1.204</td></tr>
+<tr><td>4</td><td>[2.9, 2.5]</td><td>1.96 + 0.04</td><td>1.414</td></tr>
+<tr><td>5</td><td>[5.7, 3.5]</td><td>1.96 + 0.64</td><td>1.612</td></tr>
+</tbody></table></div></div>
+<div><h3 style="margin-top:0">같은 계산을 코드로</h3>
+<div class="code"><pre><code>diff = X - np.array([4.3, 2.7])
+sq = (diff ** 2).sum(axis=1)     # 행마다 합
+order = np.argsort(sq)[:5]       # [12 7 9 2 10]
+np.sqrt(sq[order])</code></pre></div>
+<p>순서만 필요하면 √는 없어도 돼요. <code>axis=1</code>을 빼면 모든 점의 합 하나만 나와요.</p></div>
+</div>
+<h3>k와 스케일이 결과를 바꿔요</h3>
+<div class="tbl"><table class="stack">
+<thead><tr><th>실험 (교차검증 정확도)</th><th>결과</th><th>읽는 법</th></tr></thead>
+<tbody>
+<tr><td>iris, k = 1 / 5 / 15 / 51 / 101</td><td>.959 / .963 / <b>.973</b> / .938 / .660</td><td>작으면 잡음까지 따라가고, 너무 크면 다수 쪽으로 쏠려요</td></tr>
+<tr><td>wine, 원래 값 → 표준화</td><td>.680 → <b>.972</b></td><td>단위가 큰 변수가 거리를 독차지하기 때문이에요</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>결과를 바꾸는 파라미터</b>: <code>n_neighbors</code>, <code>weights</code>(<code>'distance'</code>면 가까울수록 큰 표), <code>p</code>(1 맨해튼, 2 유클리드), <code>metric</code></li>
+<li><b>속도만 바꾸는 파라미터</b>: <code>algorithm</code>, <code>leaf_size</code>, <code>n_jobs</code>. KDTree와 BallTree는 먼 구역을 통째로 건너뛰어 빠르지만, 변수가 많으면 효과가 없어요. 5만 개 점에서 변수 2개일 때는 30 → 1.6ms로 빨라졌고, 50개일 때는 38 → 1,369ms로 오히려 느려졌어요.</li>
+<li><b>회귀는 밖을 예측하지 못해요.</b> y = 2x + 8을 x = 1~10으로 배운 모델은 x = 100에서 208이 아니라 약 26을 줘요.</li>
+<li><b>이웃 관계는 한쪽만 성립할 수 있어요.</b> 점 15개의 3-이웃 그래프는 화살표 45개 중 서로 이웃인 쌍이 17, 한쪽만인 것이 11이었어요. 그래서 인접행렬 <code>A</code>와 <code>A.T</code>가 달라요.</li>
+</ul>
+<div class="code"><pre><code>joblib.dump(model, "m.joblib", compress=3)      # 저장: 큰 numpy 배열에 유리
+model = joblib.load("m.joblib")                 # 불러오기
+with open("m.pkl", "wb") as f: pickle.dump(model, f)   # 파이썬 기본 내장</code></pre></div>
+<p class="note">pickle과 joblib 파일은 열 때 코드가 실행될 수 있으니 믿을 수 있는 파일만 열어요. 저장할 때와 같은 scikit-learn 버전을 쓰는 편이 안전해요.</p>
+</div></section>
+
+<section class="t4 band key-band" id="maha12"><div class="wrap">
+<p class="key-tag">★ 12부 핵심</p>
+<h2>마할라노비스 거리: 자를 데이터 모양에 맞춰요</h2>
+<p>키 평균 170cm(표준편차 6), 몸무게 평균 65kg(표준편차 10), 상관계수 0.7인 집단에 두 사람이 있어요. 누가 더 특이할까요?</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>사람</th><th>평균과의 차이</th><th>유클리드 거리</th><th>마할라노비스 거리</th></tr></thead>
+<tbody>
+<tr><td>A: 182cm, 85kg</td><td>키 +12, 몸무게 +20</td><td>23.3</td><td><b>2.17</b></td></tr>
+<tr><td>B: 182cm, 45kg</td><td>키 +12, 몸무게 −20</td><td>23.3</td><td><b>5.16</b></td></tr>
+</tbody></table></div>
+<p>유클리드 거리는 같아요. 하지만 키가 크면 몸무게도 느는 집단이라 A는 있을 법하고, B는 드물어요. 마할라노비스 거리는 <b>흩어진 정도</b>와 <b>함께 움직이는 관계</b>를 모두 반영해요.</p>
+<h3>z점수를 여러 변수로 넓힌 거예요</h3>
+<div class="tbl"><table class="stack">
+<thead><tr><th></th><th>식</th><th>"나누기"에 해당하는 것</th></tr></thead>
+<tbody>
+<tr><td>변수 1개 (z점수)</td><td>|x − 평균| ÷ 표준편차</td><td>표준편차</td></tr>
+<tr><td><b>변수 여러 개</b></td><td><b>D = √( (x − μ)ᵀ Σ⁻¹ (x − μ) )</b></td><td>공분산의 역행렬 Σ⁻¹</td></tr>
+</tbody></table></div>
+<ol>
+<li><b>x − μ</b>: 중심에서 얼마나 떨어졌는지 구해요.</li>
+<li><b>Σ⁻¹</b>: 많이 퍼진 방향의 차이는 작게, 좁은 방향의 차이는 크게 바꿔요.</li>
+<li><b>(x − μ)ᵀ를 한 번 더 곱하고 √</b>: 숫자 하나로 만들어 거리로 되돌려요.</li>
+</ol>
+<h3>왼쪽의 타원이 오른쪽에서는 원이 돼요</h3>
+<p>퍼진 모양을 둥글게 펴는 것을 화이트닝이라고 해요. <b>펴 놓은 공간에서 잰 평범한 유클리드 거리가 바로 마할라노비스 거리</b>예요. 상관계수를 바꾸고, 왼쪽 그림을 눌러 점을 옮겨 보세요.</p>
+<div class="rxform"><label for="mhR">상관계수 <b id="mhRv"></b></label><input type="range" id="mhR" min="-0.9" max="0.9" step="0.1" value="0.8"></div>
+<div class="rxform"><label for="mhS">세로로 퍼진 정도 <b id="mhSv"></b></label><input type="range" id="mhS" min="1" max="3" step="0.1" value="2.2"></div>
+<div class="btns" id="mhB"><button class="btn" type="button" data-p="3,3">점 (3, 3)</button><button class="btn" type="button" data-p="3,-3">점 (3, −3)</button><button class="btn" type="button" data-p="0,4.2">점 (0, 4.2)</button></div>
+<div class="kpis">
+<div class="kpi"><p class="kpi-l">유클리드 거리</p><p class="kpi-v" id="mhE">—</p></div>
+<div class="kpi"><p class="kpi-l">마할라노비스 거리</p><p class="kpi-v" id="mhD">—</p></div>
+</div>
+<div class="two">
+<figure class="mhf"><figcaption>원래 공간</figcaption><svg id="mhA" viewBox="0 0 320 320" role="img" aria-label="원래 공간의 점들과 마할라노비스 거리 1, 2, 3을 나타내는 타원"></svg></figure>
+<figure class="mhf"><figcaption>둥글게 편 공간</figcaption><svg id="mhW" viewBox="0 0 320 320" role="img" aria-label="화이트닝한 공간의 점들과 거리 1, 2, 3을 나타내는 원"></svg></figure>
+</div>
+<p class="note" id="mhNote" aria-live="polite"></p>
+<h3>얼마부터 이상한가요?</h3>
+<p>정규분포를 따르면 D²은 자유도가 변수 개수인 카이제곱 분포를 따라요. <b>변수가 늘면 기준도 커져요.</b> 변수 1개에서 쓰던 "2를 넘으면 이상"을 그대로 가져오면 안 돼요.</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>변수 개수</th><th>97.5% 기준 거리</th><th>코드</th></tr></thead>
+<tbody>
+<tr><td>2</td><td>2.72</td><td rowspan="3"><code>np.sqrt(chi2.ppf(0.975, df=변수 개수))</code></td></tr>
+<tr><td>3</td><td>3.06</td></tr>
+<tr><td>13</td><td>4.97</td></tr>
+</tbody></table></div>
+<p class="note">변수가 2개일 때 거리 1, 2, 3 안에는 각각 39%, 86%, 99%가 들어와요. 1차원의 68%, 95%, 99.7%와 달라요.</p>
+<div class="code"><pre><code>mean = X.mean(axis=0)                                  # 중심
+inv_cov = np.linalg.inv(np.cov(X, rowvar=False))       # rowvar=False: 열이 변수
+d = mahalanobis(x, mean, inv_cov)                      # scipy: 점 하나, 거리
+
+d2 = EmpiricalCovariance().fit(X).mahalanobis(X)       # sklearn: 여러 점, 거리의 제곱!</code></pre></div>
+<div class="two">
+<div><h3 style="margin-top:0">scipy와 sklearn 값이 다른 이유</h3>
+<p>수업의 5행 3열 데이터에서 첫 점은 scipy가 1.782, sklearn이 3.970이에요. sklearn은 <b>제곱된 거리</b>를 주고, 공분산을 구할 때 n − 1이 아니라 <b>n으로</b> 나눠요. √를 씌워도 1.993이라 조금 달라요.</p></div>
+<div><h3 style="margin-top:0">스케일링은 필요 없어요</h3>
+<p>역공분산이 단위 차이를 이미 없애요. 유방암 데이터로 확인하니 표준화 전후의 거리와 예측이 모두 같았어요. 표준화해도 해롭지는 않지만, 새 데이터에도 <b>같은 scaler</b>를 써야 해요. KNN과 유클리드 거리에는 스케일링이 꼭 필요해요.</p></div>
+</div>
+<h3>개념 확인</h3>
+<details><summary>변수들의 상관이 0이고 분산이 모두 1이면 마할라노비스 거리는 무엇과 같아지나요?</summary><p>유클리드 거리예요. Σ가 단위행렬이라 역행렬을 곱해도 아무것도 바뀌지 않아요.</p></details>
+<details><summary>변수가 1개이고 평균 50, 표준편차 5일 때 값 60의 거리는?</summary><p>|60 − 50| ÷ 5 = 2. z점수의 크기와 같아요.</p></details>
+<details><summary>키의 단위를 cm에서 m로 바꾸면 거리는 어떻게 되나요?</summary><p>그대로예요. 차이가 1/100이 되는 만큼 공분산도 함께 바뀌어 상쇄돼요.</p></details>
+</div></section>
+
+<section class="t4 band" id="mcl12"><div class="wrap">
+<h2>마할라노비스 거리로 진단하기</h2>
+<p>유형마다 중심과 역공분산을 따로 구하고, 새 환자는 <b>거리가 더 짧은 유형</b>으로 판정해요. 수업 예제의 12명(바이러스 6명, 세균 6명)이에요.</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>유형</th><th>CRP, PCT 값</th><th>중심</th><th>상관계수</th></tr></thead>
+<tbody>
+<tr><td>Viral</td><td>(42, 33) (57, 29) (38, 39) (43, 40) (30, 45) (58, 39)</td><td>(44.7, 37.5)</td><td>−0.64</td></tr>
+<tr><td>Bacterial</td><td>(61, 67) (70, 60) (55, 62) (74, 75) (56, 55) (72, 70)</td><td>(64.7, 64.8)</td><td>+0.70</td></tr>
+</tbody></table></div>
+<p>두 유형은 퍼진 방향이 반대예요. 그래서 <b>유형마다 공분산을 따로</b> 써야 해요. 슬라이더로 새 환자를 넣어 보세요.</p>
+<div class="rxform"><label for="ifC">CRP <b id="ifCv"></b></label><input type="range" id="ifC" min="20" max="90" step="1" value="50"></div>
+<div class="rxform"><label for="ifP">PCT <b id="ifPv"></b></label><input type="range" id="ifP" min="20" max="85" step="1" value="53"></div>
+<div class="kpis">
+<div class="kpi"><p class="kpi-l">Viral까지</p><p class="kpi-v" id="ifV">—</p></div>
+<div class="kpi"><p class="kpi-l">Bacterial까지</p><p class="kpi-v" id="ifB">—</p></div>
+<div class="kpi"><p class="kpi-l">유클리드라면</p><p class="kpi-v" id="ifE">—</p></div>
+<div class="kpi"><p class="kpi-l">판정</p><p class="kpi-v" id="ifR">—</p></div>
+</div>
+<div class="canvas-wrap"><canvas id="ifCv2" role="img" aria-label="바이러스와 세균 환자 12명의 산점도와 새 환자의 위치"></canvas></div>
+<p class="note" id="ifNote" aria-live="polite"></p>
+<div class="code"><pre><code>data = {"CRP": [42, 57, 38, 43, 30, 58, 61, 70, 55, 74, 56, 72],
+        "PCT": [33, 29, 39, 40, 45, 39, 67, 60, 62, 75, 55, 70],
+        "Infection": ["Viral"] * 6 + ["Bacterial"] * 6}
+df = pd.DataFrame(data)
+
+models = {}
+for name, g in df.groupby("Infection"):                       # 유형마다 따로
+    X = g[["CRP", "PCT"]].values
+    models[name] = (X.mean(axis=0), np.linalg.inv(np.cov(X, rowvar=False)))
+
+def diagnose(crp, pct, limit=np.sqrt(chi2.ppf(0.975, df=2))):  # 2.72
+    dist = {k: mahalanobis([crp, pct], m, inv) for k, (m, inv) in models.items()}
+    best = min(dist, key=dist.get)
+    return (best if dist[best] &lt;= limit else "판정 보류"), dist
+
+diagnose(50, 53)      # Bacterial: 1.84 (Viral 3.99)</code></pre></div>
+<p class="note">연습용 숫자라 실제 진단에는 쓸 수 없어요. 유형마다 6명뿐이라 공분산도 불안정해요. 한 명씩 빼고 맞혀 보면 12명 중 11명이 맞고, (58, 39)는 4.30과 4.27로 거의 비겨 틀려요.</p>
+<h3>★ 정확도가 이상할 때: 심장질환 이상 탐지</h3>
+<p>정상인의 중심에서 멀면 환자로 보는 방법이에요. 처음 코드의 정확도는 0.459로 동전 던지기보다 나빴어요. 원인을 하나씩 고쳤어요.</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>문제</th><th>고친 방법</th></tr></thead>
+<tbody>
+<tr><td>이 파일은 <code>target = 1</code>이 정상으로 보이는데 0을 정상으로 씀</td><td>변수 분포를 보고 1과 0의 뜻부터 확인</td></tr>
+<tr><td>예측의 1은 "이상", 정답의 1은 "정상"</td><td><code>y_abnormal = (y_test == 0).astype(int)</code>로 뜻을 맞춤</td></tr>
+<tr><td>기준값을 테스트 거리의 95%로 정함</td><td>학습 데이터의 <b>정상인</b> 거리로 정함</td></tr>
+<tr><td>나누기 전에 전체를 스케일링</td><td>나눈 뒤 학습 데이터로만 fit</td></tr>
+<tr><td>범주형 숫자를 크기처럼 사용</td><td>원-핫 인코딩, <code>drop="first"</code>. 빼면 역행렬을 구할 수 없어요</td></tr>
+</tbody></table></div>
+<p><b>한 번 나눈 점수는 믿기 어려워요.</b> 고친 뒤에도 나누는 방법에 따라 정확도가 0.82였다가 0.66이 됐어요. 5겹 × 5회 교차검증 평균은 정확도 0.68, 재현율 0.45, AUC 0.80이고, 같은 데이터에서 로지스틱 회귀는 정확도 0.85, AUC 0.92였어요. 두 유형의 정답이 모두 있다면 정상만 배우는 이상 탐지보다 분류 모델이 유리해요.</p>
+<h3>같은 환자, 네 가지 판단 (유방암 데이터)</h3>
+<p>테스트 112번 환자의 정답은 <b>악성</b>이에요. 특성 두 개(<code>worst perimeter</code>, <code>worst concave points</code>)만 썼어요.</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>모델</th><th>판단 방법</th><th>경계 모양</th><th>112번 환자</th></tr></thead>
+<tbody>
+<tr><td>의사결정나무</td><td>예/아니요 질문</td><td>계단</td><td>잎에 양성 10 : 악성 7 → 양성 (틀림)</td></tr>
+<tr><td>로지스틱 회귀</td><td>점수 → 확률</td><td>직선</td><td>악성 확률 0.44 → 양성 (틀림)</td></tr>
+<tr><td>KNN (k = 5)</td><td>이웃의 투표</td><td>울퉁불퉁한 곡선</td><td>악성 3표 → 악성 (맞음)</td></tr>
+<tr><td>마할라노비스</td><td>가까운 중심</td><td>부드러운 곡선</td><td>양성 2.25, 악성 1.23 → 악성 (맞음)</td></tr>
+</tbody></table></div>
+<p>교차검증(5겹 × 5회)에서는 순위가 지표마다 달라요. 정확도는 로지스틱 0.938, KNN 0.934, 나무 0.927, 마할라노비스 0.917이고, 악성 재현율은 마할라노비스가 0.976으로 가장 높아요. 넓게 퍼진 악성 쪽 거리가 작게 나와 악성으로 판정하기 쉽기 때문이에요. 그만큼 양성을 악성으로 보는 일도 많아요.</p>
+</div></section>
+
+<section class="t4 band" id="km12"><div class="wrap">
+<h2>K-means와 DBSCAN: 정답 없이 묶어요</h2>
+<p>오늘 수업 자료의 첫 주제예요. K-means는 <b>가까운 중심에 배정 → 중심을 평균으로 이동</b>을 반복하고, DBSCAN은 <b>빽빽하게 이어진 점</b>을 따라가요. 같은 데이터에 둘을 눌러 비교해 보세요.</p>
+<div class="btns" role="group" aria-label="데이터" id="clD"><button class="btn" type="button" data-k="b" aria-pressed="true">덩어리 3개 + 이상치 3개</button><button class="btn" type="button" data-k="m" aria-pressed="false">초승달 2개</button></div>
+<div class="btns" role="group" aria-label="방법" id="clM"><button class="btn" type="button" data-k="k" aria-pressed="true">K-means</button><button class="btn" type="button" data-k="d" aria-pressed="false">DBSCAN</button></div>
+<div id="clK"><div class="rxform"><label for="clN">군집 수 K <b id="clNv"></b></label><input type="range" id="clN" min="2" max="5" step="1" value="3"></div><div class="btns"><button class="btn" type="button" id="clS">다음 단계</button><button class="btn" type="button" id="clE">끝까지</button><button class="btn" type="button" id="clR">중심 다시 뽑기</button></div></div>
+<div id="clB" hidden><div class="rxform"><label for="clP">반경 eps <b id="clPv"></b></label><input type="range" id="clP" min="0.06" max="0.4" step="0.02" value="0.16"></div><div class="rxform"><label for="clQ">min_samples <b id="clQv"></b></label><input type="range" id="clQ" min="2" max="8" step="1" value="4"></div></div>
+<div class="canvas-wrap"><svg id="clV" viewBox="0 0 680 400" style="width:100%;display:block" role="img" aria-label="군집 산점도"></svg></div>
+<p class="note" id="clNote" aria-live="polite"></p>
+<div class="tbl"><table class="stack">
+<thead><tr><th></th><th>K-means</th><th>DBSCAN</th></tr></thead>
+<tbody>
+<tr><td>먼저 정할 것</td><td>군집 수 K</td><td>반경 <code>eps</code>, 최소 개수 <code>min_samples</code>(자신 포함)</td></tr>
+<tr><td>잘 맞는 모양</td><td>둥글고 크기가 비슷한 덩어리</td><td>길고 휘어진 모양도 가능</td></tr>
+<tr><td>이상치</td><td>반드시 어느 군집에 넣음</td><td>노이즈(−1)로 남김</td></tr>
+<tr><td>약점</td><td>처음 중심에 따라 결과가 달라짐</td><td>빽빽한 정도가 군집마다 다르면 어려움</td></tr>
+<tr><td>초승달 300개, 정답과의 일치(ARI)</td><td>0.25</td><td><b>1.0</b> (<code>eps=0.2</code>)</td></tr>
+</tbody></table></div>
+<h3>WSS와 K 고르기</h3>
+<p><b>WSS</b>는 점마다 자기 중심까지 거리의 <b>제곱</b>을 더한 값이에요(<code>inertia_</code>). 1, 2, 3, 10, 11, 12를 둘로 나누면 중심은 2와 11이고 WSS = (1 + 0 + 1) + (1 + 0 + 1) = 4예요. K를 늘리면 WSS는 계속 줄어서 가장 작은 K를 고르면 안 돼요.</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>iris</th><th>K = 2</th><th>K = 3</th><th>K = 4</th><th>고르는 법</th></tr></thead>
+<tbody>
+<tr><td>WSS</td><td>152.3</td><td>78.9</td><td>57.2</td><td>줄어드는 폭이 꺾이는 곳</td></tr>
+<tr><td>실루엣</td><td><b>.681</b></td><td>.553</td><td>.498</td><td>클수록 좋음</td></tr>
+<tr><td>CH 지수</td><td>514</td><td><b>562</b></td><td>531</td><td>클수록 좋음</td></tr>
+<tr><td>DB 지수</td><td><b>.404</b></td><td>.662</td><td>.780</td><td>작을수록 좋음</td></tr>
+</tbody></table></div>
+<p>실제 품종은 3개인데 지표끼리 의견이 갈려요. 두 품종이 겹쳐 있기 때문이에요. <b>실루엣도 둥근 덩어리를 좋아해요.</b> 초승달에서는 틀린 K-means(.488)가 맞힌 DBSCAN(.331)보다 높아요. 숫자와 함께 그림과 목적을 보고 정해요.</p>
+<p class="note">군집 번호는 이름표일 뿐이라 실행할 때마다 바뀔 수 있어요. K-means와 DBSCAN도 거리를 쓰니 표준화가 필요해요.</p>
+</div></section>
+
+<section class="t4 band" id="lof12"><div class="wrap">
+<h2>이상치 찾기와 차원 줄이기: LOF · Isomap · PCA</h2>
+<div class="two">
+<div><h3 style="margin-top:0">LOF: 이웃보다 외로운가</h3>
+<p>내 주변의 빽빽함을 이웃들의 빽빽함과 비교해요. 1 근처면 정상, 클수록 이상해요. <code>fit_predict</code>는 점수가 아니라 <b>판정(1, −1)</b>이고, 점수는 <code>-lof.negative_outlier_factor_</code>예요.</p>
+<p>정상 200개에 이상치 20개를 섞고 <code>contamination=0.1</code>로 찾으면 22개를 골라 진짜 18개를 찾고 4개는 잘못 짚어요. <code>contamination</code>은 찾아 주는 값이 아니라 <b>몇 %를 이상치로 부를지 내가 정하는 값</b>이에요.</p></div>
+<div><h3 style="margin-top:0">Isomap: 길을 따라 잰 거리</h3>
+<p>KNN 그래프의 선을 따라간 거리를 지키면서 펼쳐요. 말린 종이 모양 데이터(swiss roll)를 1차원으로 줄이면 원래 순서와의 순위 상관이 0.9999이고, 곧은 방향만 보는 PCA는 0.21이에요. <code>n_neighbors</code>가 너무 크면 층을 건너뛰는 지름길이 생겨요.</p></div>
+</div>
+<h3>얼굴 사진으로 본 PCA</h3>
+<p>LFW 얼굴 사진 3,023장(62명)에서 사람마다 최대 50장만 남겨 2,063장을 썼어요. 한 장은 87 × 65 = 5,655픽셀이에요.</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>1-최근접 이웃</th><th>차원</th><th>테스트 정확도</th></tr></thead>
+<tbody>
+<tr><td>픽셀 그대로</td><td>5,655</td><td>0.22</td></tr>
+<tr><td>PCA + 화이트닝</td><td>100</td><td><b>0.30</b> (설명한 분산 89.8%)</td></tr>
+</tbody></table></div>
+<p>픽셀끼리 비교하면 얼굴이 조금만 움직여도 거리가 커져요. PCA는 얼굴이 많이 달라지는 방향 100개만 남겨요. 62명 중 하나를 찍으면 약 2%라서 0.22도 찍기보다는 훨씬 나아요.</p>
+<div class="code"><pre><code>pca = PCA(n_components=100, whiten=True, random_state=0).fit(X_train)   # 학습 데이터로만
+X_train_pca = pca.transform(X_train)          # (1547, 5655) → (1547, 100)
+pca.components_.shape                         # (100, 5655): 방향 100개, 한 줄이 얼굴 모양
+pca.inverse_transform(X_train_pca)            # 원본에 가까운 복원. 버린 정보는 돌아오지 않음</code></pre></div>
+<p><b>whiten=True</b>는 줄인 축마다 퍼진 정도를 1로 맞춰요. 위의 <a href="#maha12">둥글게 편 공간</a>과 같은 생각이라, 여기서 잰 유클리드 거리는 남긴 100개 방향에서 잰 마할라노비스 거리와 같아요.</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th></th><th>PCA</th><th>오토인코더</th><th>풀링 (max, mean)</th></tr></thead>
+<tbody>
+<tr><td>방법</td><td>분산이 큰 방향으로 투영</td><td>신경망이 줄였다가 복원하도록 학습</td><td>구역마다 최댓값이나 평균</td></tr>
+<tr><td>데이터에서 배우나요?</td><td>네 (선형)</td><td>네 (비선형도 가능)</td><td>아니요, 정해진 규칙</td></tr>
+<tr><td>위치 정보</td><td>없음, 전체를 섞음</td><td>구조에 따라 다름</td><td>대략 남음</td></tr>
+</tbody></table></div>
+<h3>표 데이터에 1D CNN을 쓰면?</h3>
+<p>유방암 데이터에서 랜덤 포레스트의 <b>지니 중요도</b>로 특성을 골라 1D CNN(Conv 32 → 64 → 64)을 5겹 교차검증했어요. 수업 Colab 결과예요.</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>특성 수</th><th>정확도</th><th>악성 재현율</th></tr></thead>
+<tbody>
+<tr><td>상위 5개</td><td>94.2%</td><td>89.2%</td></tr>
+<tr><td>상위 10개</td><td>94.7%</td><td>92.9%</td></tr>
+<tr><td>30개 전부</td><td>97.2%</td><td>94.3%</td></tr>
+</tbody></table></div>
+<p>같은 분할에서 특성 30개를 쓴 KNN은 96.3%, 로지스틱 회귀는 96.5%로 차이가 작아요. 특성의 순서에는 사진 같은 이웃 관계가 없어 CNN의 장점이 줄어요. 표 데이터는 <b>단순한 모델부터</b> 비교해요. 특성은 겹마다 학습 데이터에서만 골라야 누수가 없어요.</p>
+<div class="warnbox"><p><b>12부(12/28) 수업에서 만난 에러·주의</b></p><p><code>X[:.0]</code> → <code>X[:, 0]</code> · <code>people.image</code> → <code>images</code> · <code>train_tset_split</code> · 딕셔너리 안에 <code>=</code> → <code>:</code> · <code>df["traget_name"]</code> → <code>KeyError</code> · 앞 셀이 멈춰 <code>viral_data</code>가 없음 → <code>NameError</code> · import 누락 → <code>name 'confusion_matrix' is not defined</code> · 회귀 결과에 <code>accuracy_score</code> → <code>ValueError</code></p></div>
+<div class="warnbox"><p><b>에러 없이 틀리는 실수가 더 위험해요</b></p><p>① <code>eigvecs @ D @ eigvecs.T</code>에서 마지막을 <code>eigvals.T</code>로 쓰면 행렬이 아닌 숫자 2개가 나와요. ② <code>np.cov</code>에 <code>rowvar=False</code>를 빼면 환자를 변수로 봐요. ③ 유형 이름을 <code>"Bacteria"</code>로 잘못 쓰면 빈 표가 나와요. ④ <code>X</code>, <code>X_test</code>, <code>data</code>, <code>df</code>를 다시 쓰면 다음 셀이 다른 데이터로 돌아가요. <code>heart</code>, <code>infection</code>처럼 이름을 나누고, 셀마다 <code>shape</code>와 <code>columns</code>를 확인해요.</p></div>
+</div></section>
+
 <section class="band" id="rpy"><div class="wrap">
 <h2>R에서 넘어올 때 바뀌는 것</h2>
 <div class="tbl"><table class="stack">
@@ -2772,6 +3019,9 @@ xgb.plot_tree(bst, tree_idx=1)                         # num_trees가 아니라 
 <tr><td>10부 평가</td><td><code>caret::confusionMatrix(예측, 실제)</code> (행 = 예측)</td><td><code>confusion_matrix(실제, 예측)</code> (행 = 실제), <code>classification_report</code></td></tr>
 <tr><td>10부 ROC</td><td><code>pROC::roc(실제, 확률)</code>, <code>auc</code></td><td><code>roc_curve</code>, <code>roc_auc_score(실제, 확률)</code></td></tr>
 <tr><td>11부 XGBoost</td><td><code>xgb.DMatrix(as.matrix(x), label = y)</code>, <code>xgb.train(params, dtrain, nrounds = )</code></td><td><code>xgb.DMatrix(X, label=y)</code>, <code>xgb.train(params, dtrain, num_boost_round=)</code>, <code>XGBClassifier</code></td></tr>
+<tr><td>12부 KNN</td><td><code>class::knn(train, test, cl, k = 5)</code></td><td><code>KNeighborsClassifier(n_neighbors=5).fit(X, y)</code></td></tr>
+<tr><td>12부 마할라노비스</td><td><code>mahalanobis(x, center, cov)</code> (거리의 <b>제곱</b>, 공분산을 그대로 넣음)</td><td><code>scipy…mahalanobis(x, mean, inv_cov)</code> (거리, <b>역행렬</b>을 넣음)</td></tr>
+<tr><td>12부 군집</td><td><code>kmeans(x, 3)</code>, <code>dbscan::dbscan(x, eps, minPts)</code></td><td><code>KMeans(3).fit(X)</code>, <code>DBSCAN(eps=, min_samples=).fit(X)</code></td></tr>
 </tbody></table></div>
 </div></section>
 
@@ -2845,6 +3095,10 @@ xgb.plot_tree(bst, tree_idx=1)                         # num_trees가 아니라 
 <tr><td>11부 XGBoost 원래 방식</td><td><code>xgb.DMatrix  QuantileDMatrix(ref=)  xgb.train(evals=, evals_result=, early_stopping_rounds=)  xgb.cv  predict(output_margin=, iteration_range=)  save_config  save_model</code></td><td>predict가 확률</td></tr>
 <tr><td>11부 XGBoost sklearn 방식</td><td><code>XGBClassifier(n_estimators=, learning_rate=, max_depth=, subsample=, colsample_bytree=, reg_lambda=, early_stopping_rounds=)  fit(eval_set=)  best_iteration  get_booster</code></td><td>GridSearchCV 가능</td></tr>
 <tr><td>11부 XGBoost 그림</td><td><code>plot_importance(importance_type="gain")  plot_tree(tree_idx=)  to_graphviz(tree_idx=)</code></td><td>graphviz 필요</td></tr>
+<tr><td>12부 이웃 찾기</td><td><code>KNeighborsClassifier(n_neighbors=, weights=)  KNeighborsRegressor  NearestNeighbors().kneighbors(점)  KDTree(X).query(점, k=)</code></td><td>스케일링 먼저</td></tr>
+<tr><td>12부 마할라노비스</td><td><code>np.cov(X, rowvar=False)  np.linalg.inv  mahalanobis(x, mean, inv_cov)  EmpiricalCovariance().fit(X).mahalanobis(X)  chi2.ppf(0.975, df=변수 개수)</code></td><td>sklearn은 제곱값</td></tr>
+<tr><td>12부 군집·이상치</td><td><code>KMeans(n_clusters=, n_init=10, random_state=)  inertia_  DBSCAN(eps=, min_samples=)  silhouette_score(X, labels)  LocalOutlierFactor(n_neighbors=, contamination=)</code></td><td>−1은 노이즈·이상치</td></tr>
+<tr><td>12부 차원 축소·저장</td><td><code>PCA(n_components=, whiten=True)  inverse_transform  explained_variance_ratio_  Isomap(n_neighbors=, n_components=)  joblib.dump  joblib.load</code></td><td>학습 데이터로만 fit</td></tr>
 </tbody></table></div>
 </div></section>
 
@@ -3073,9 +3327,28 @@ stats.norm.ppf(0.975), stats.norm.cdf(1.96), stats.norm.ppf(6.0)</code></pre></d
 <details><summary>98 · 99 · 100번 정답</summary><p>98. 샘플 수가 아니라 h = p(1 − p)의 합이라서요. h는 최대 0.25이니 적어도 4개가 필요해요.<br>99. 근사는 현재 위치 근처에서만 맞아요. 조금 움직인 뒤 g와 h를 다시 계산하는 편이 안전해요.<br>100. 테스트 점수가 가장 좋은 순간을 골라 멈추게 되어 점수가 부풀려져요. 검증 데이터를 따로 떼어요.</p></details>
 <details><summary>101 · 102 · 103번 정답</summary><p>101. <code>iteration_range=(0, bst.best_iteration + 1)</code>로 가장 좋은 라운드까지만 써요. <code>XGBClassifier</code>는 자동이에요.<br>102. 2행 3열. 두 번째 자리는 열 번호가 아니라 <code>allow_groups</code>예요.<br>103. 4 × 50 = 200그루. 라운드마다 클래스별로 한 그루씩 만들어요.</p></details>
 <details><summary>104 · 105 · 106번 정답</summary><p>104. 똑같아요([0.090, 0.245, 0.665]). 소프트맥스는 점수의 차이만 봐요.<br>105. "not used" 경고를 읽거나, <code>save_config()</code>로 적용된 학습률을 보거나, mlogloss를 비교해요.<br>106. <code>XGBClassifier</code>는 0/1, <code>xgb.train</code> 모델은 1일 확률을 줘요.</p></details>
+<h3>12부 확인 문제</h3>
+<ol class="quiz" start="107">
+<li>평균 (0, 0), 공분산이 [[4, 0], [0, 1]]인 집단에서 점 (4, 0)과 (0, 4)의 마할라노비스 거리는 각각 얼마인가요?</li>
+<li>키와 몸무게의 상관이 양수일 때, 키 +12·몸무게 −20인 사람이 키 +12·몸무게 +20인 사람보다 마할라노비스 거리가 큰 이유는?</li>
+<li>scipy와 scikit-learn의 마할라노비스 결과가 다른 이유 두 가지는?</li>
+<li><code>np.cov(X)</code>에서 <code>rowvar=False</code>를 빼면 어떤 일이 생기나요? X는 (30, 2)예요.</li>
+<li>변수 13개로 구한 거리 3.5를 "2.72보다 크니 이상치"라고 하면 왜 틀리나요?</li>
+<li>KNN 분류에서 k = 1의 학습 정확도는 보통 얼마이고, 왜 믿으면 안 되나요?</li>
+<li>KNN 회귀로 학습 범위를 벗어난 값을 예측하면 어떻게 되나요?</li>
+<li>1, 2, 3, 10, 11, 12를 {1, 2, 3}과 {10, 11, 12}로 묶었을 때 WSS는?</li>
+<li>WSS가 가장 작은 K를 고르면 안 되는 이유는?</li>
+<li>DBSCAN에서 핵심점과 경계점은 어떻게 다른가요?</li>
+<li>LOF의 <code>contamination=0.1</code>은 무엇을 정하나요?</li>
+<li>이상 탐지에서 예측은 1 = 이상, 정답은 1 = 정상이에요. 그대로 정확도를 구하면 어떻게 되나요?</li>
+</ol>
+<details><summary>107 · 108 · 109번 정답</summary><p>107. 4 ÷ 2 = 2와 4 ÷ 1 = 4. 넓게 퍼진 가로 방향은 같은 차이도 가깝게 봐요.<br>108. 집단의 흐름(키가 크면 몸무게도 큼)을 거스르는 조합이라서요.<br>109. scikit-learn은 제곱된 거리를 주고, 공분산을 n − 1이 아니라 n으로 나눠 구해요.</p></details>
+<details><summary>110 · 111 · 112번 정답</summary><p>110. 행을 변수로 봐서 (2, 2)가 아니라 (30, 30) 행렬이 나와요.<br>111. 기준은 변수 개수에 따라 커져요. 13개라면 97.5% 기준이 4.97이라 3.5는 평범한 값이에요.<br>112. 자기 자신이 가장 가까운 이웃이라 보통 1.0이에요. 새 데이터의 성능을 말해 주지 않아요.</p></details>
+<details><summary>113 · 114 · 115번 정답</summary><p>113. 가장자리 이웃의 평균에서 멈춰요. 추세를 이어 가지 못해요.<br>114. (1 + 0 + 1) + (1 + 0 + 1) = 4<br>115. K를 늘리면 WSS는 계속 줄고, 점마다 군집을 만들면 0이 되기 때문이에요.</p></details>
+<details><summary>116 · 117 · 118번 정답</summary><p>116. 핵심점은 반경 안에 자신을 포함해 <code>min_samples</code>개 이상이 있어요. 경계점은 그만큼은 없지만 핵심점의 반경 안에 있어요.<br>117. 전체의 10%를 이상치로 부르겠다는 비율이에요. 실제 비율을 찾아 주는 값이 아니에요.<br>118. 맞힌 것이 틀린 것으로 세어져 정확도가 뒤집혀요. 두 배열에서 1의 뜻을 먼저 맞춰요.</p></details>
 </div></section>
 
-<div class="band part-band" id="exam"><div class="wrap"><p class="part-no">시험 대비</p><h2 class="part-h">빅데이터분석기사 형식 문제</h2><p>9~11부 내용을 중심으로 직접 만든 연습 문제예요. <b>기출문제가 아니에요.</b> 필기형 38문항과 실기 작업형 1·2·3유형이 있어요. 먼저 풀고 정답을 펼쳐 보세요.</p></div></div>
+<div class="band part-band" id="exam"><div class="wrap"><p class="part-no">시험 대비</p><h2 class="part-h">빅데이터분석기사 형식 문제</h2><p>9~12부 내용을 중심으로 직접 만든 연습 문제예요. <b>기출문제가 아니에요.</b> 필기형 46문항과 실기 작업형 1·2·3유형이 있어요. 먼저 풀고 정답을 펼쳐 보세요.</p></div></div>
 
 <section class="band" id="bigq"><div class="wrap">
 <h2>시험 구성</h2>
@@ -3151,6 +3424,20 @@ stats.norm.ppf(0.975), stats.norm.cdf(1.96), stats.norm.ppf(6.0)</code></pre></d
 </ol>
 <details><summary>XGBoost와 확률 함수 8문항 정답과 해설</summary>
 <div class="tbl"><table class="stack"><thead><tr><th>번호</th><th>정답</th><th>해설</th></tr></thead><tbody><tr><td>31</td><td>②</td><td>손실을 2차 테일러 전개로 근사해 gradient와 hessian을 함께 써요.</td></tr><tr><td>32</td><td>④</td><td>gamma(min_split_loss). ①은 학습률, ②는 행 표본 비율, ③은 잎 값의 L2 규제예요.</td></tr><tr><td>33</td><td>①</td><td>−G/(H + λ) = 12/6 = 2. ②는 λ를 빼먹은 값, ③은 부호를 빼먹은 값이에요.</td></tr><tr><td>34</td><td>③</td><td>한 그루의 기여가 줄어드니 나무가 더 필요해요. 나무 수는 조기 종료로 정하면 편해요.</td></tr><tr><td>35</td><td>②</td><td>과적합을 막는 방법이고, 기준은 검증 데이터예요.</td></tr><tr><td>36</td><td>③</td><td>1/(1 + e⁰) = 1/2</td></tr><tr><td>37</td><td>①</td><td>점수의 차이만 보므로 같은 수를 더해도 그대로예요.</td></tr><tr><td>38</td><td>④</td><td>랜덤 포레스트는 독립 학습(배깅), XGBoost는 순차 학습(부스팅)이에요.</td></tr></tbody></table></div></details>
+
+<h3>필기형 · 거리, 군집, 이상치 8문항</h3>
+<ol class="quiz" start="39">
+<li>마할라노비스 거리에 대한 설명으로 옳은 것은?<ol class="opt"><li><span>①</span><div>변수 사이의 상관을 무시한다</div></li><li><span>②</span><div>변수의 분산과 공분산을 함께 고려한다</div></li><li><span>③</span><div>변수의 단위를 바꾸면 값이 달라진다</div></li><li><span>④</span><div>범주형 변수 사이의 일치 개수를 센다</div></li></ol></li>
+<li>평균이 50, 표준편차가 5인 변수 하나에서 값 40의 마할라노비스 거리는?<ol class="opt"><li><span>①</span><div>10</div></li><li><span>②</span><div>5</div></li><li><span>③</span><div>0.4</div></li><li><span>④</span><div>2</div></li></ol></li>
+<li>공분산행렬이 단위행렬일 때 마할라노비스 거리와 같아지는 것은?<ol class="opt"><li><span>①</span><div>유클리드 거리</div></li><li><span>②</span><div>맨해튼 거리</div></li><li><span>③</span><div>체비쇼프 거리</div></li><li><span>④</span><div>코사인 거리</div></li></ol></li>
+<li>K-최근접 이웃(KNN)에 대한 설명으로 <b>틀린</b> 것은?<ol class="opt"><li><span>①</span><div>학습 단계에서 데이터를 저장해 두고 예측할 때 계산한다</div></li><li><span>②</span><div>변수의 단위가 다르면 스케일링이 필요하다</div></li><li><span>③</span><div>k를 크게 할수록 항상 과대적합이 심해진다</div></li><li><span>④</span><div>분류와 회귀에 모두 쓸 수 있다</div></li></ol></li>
+<li>K-평균 군집화에 대한 설명으로 옳은 것은?<ol class="opt"><li><span>①</span><div>군집 수를 자동으로 찾아 준다</div></li><li><span>②</span><div>초기 중심에 따라 결과가 달라질 수 있다</div></li><li><span>③</span><div>이상치를 노이즈로 분리한다</div></li><li><span>④</span><div>초승달처럼 휘어진 군집을 잘 찾는다</div></li></ol></li>
+<li>DBSCAN에서 반경 eps 안에 자신을 포함해 min_samples개 이상의 점을 가진 점은?<ol class="opt"><li><span>①</span><div>경계점</div></li><li><span>②</span><div>노이즈</div></li><li><span>③</span><div>중심점(centroid)</div></li><li><span>④</span><div>핵심점</div></li></ol></li>
+<li>군집화 결과를 평가하는 실루엣 계수에 대한 설명으로 옳은 것은?<ol class="opt"><li><span>①</span><div>−1에서 1 사이이고 1에 가까울수록 좋다</div></li><li><span>②</span><div>0에 가까울수록 군집이 잘 나뉜 것이다</div></li><li><span>③</span><div>정답 레이블이 있어야 계산할 수 있다</div></li><li><span>④</span><div>군집 수가 늘면 항상 커진다</div></li></ol></li>
+<li>점의 주변 밀도를 이웃들의 주변 밀도와 비교해 이상치를 찾는 방법은?<ol class="opt"><li><span>①</span><div>주성분 분석</div></li><li><span>②</span><div>엘보 방법</div></li><li><span>③</span><div>LOF(Local Outlier Factor)</div></li><li><span>④</span><div>라쏘 회귀</div></li></ol></li>
+</ol>
+<details><summary>거리·군집·이상치 8문항 정답과 해설</summary>
+<div class="tbl"><table class="stack"><thead><tr><th>번호</th><th>정답</th><th>해설</th></tr></thead><tbody><tr><td>39</td><td>②</td><td>공분산의 역행렬을 써서 퍼진 정도와 상관을 모두 반영해요. 단위를 바꿔도 값이 같아요.</td></tr><tr><td>40</td><td>④</td><td>|40 − 50| ÷ 5 = 2. 변수가 하나면 z점수의 절댓값과 같아요.</td></tr><tr><td>41</td><td>①</td><td>역행렬도 단위행렬이라 √((x − μ)ᵀ(x − μ))만 남아요.</td></tr><tr><td>42</td><td>③</td><td>반대예요. k가 작을수록 과대적합, 지나치게 크면 과소적합이 돼요.</td></tr><tr><td>43</td><td>②</td><td>①은 K를 먼저 정해야 해서 틀려요. ③④는 DBSCAN의 특징이에요.</td></tr><tr><td>44</td><td>④</td><td>핵심점(core point). 경계점은 개수는 모자라지만 핵심점의 반경 안에 있어요.</td></tr><tr><td>45</td><td>①</td><td>(b − a)/max(a, b). a는 같은 군집, b는 가장 가까운 다른 군집까지의 평균 거리예요.</td></tr><tr><td>46</td><td>③</td><td>LOF가 1 근처면 정상, 클수록 이웃보다 외딴 점이에요.</td></tr></tbody></table></div></details>
 
 <h3>실기 작업형 1유형 (전처리·요약)</h3>
 <p>실제 시험은 3문제예요. 여기서는 자주 나오는 형태 5개를 넣었어요. 실제 시험은 CSV를 읽지만, 바로 돌려 볼 수 있게 데이터를 코드로 만들었어요. 먼저 아래 준비 코드를 실행하세요.</p>
@@ -3358,6 +3645,25 @@ print(round(roc_auc_score(y_te, model.predict_proba(X_te)[:, 1]), 4))    # 0.991
 <p class="note">전체의 25%가 아니라 <b>남은 80%의 25%</b>라서 검증이 20%가 돼요. <code>best_iteration</code>은 0부터 세니 나무 수는 1을 더해요. xgboost가 시험 환경에 있는지는 시험 전 공지된 라이브러리 목록에서 확인하고, 없을 때를 대비해 <code>GradientBoostingClassifier(n_iter_no_change=…, validation_fraction=…)</code>도 알아 두세요.</p>
 </details>
 
+<h3>수업 평가 대비 · 마할라노비스 거리로 이상치 찾기</h3>
+<p><code>wine</code>의 품종 1에서 <code>alcohol</code>, <code>malic_acid</code>, <code>color_intensity</code> 세 변수로 마할라노비스 거리를 구하고, 카이제곱 97.5% 기준을 넘는 행의 개수와 가장 큰 거리를 구하시오.</p>
+<details><summary>마할라노비스 풀이 (① 다음에 실행)</summary>
+<div class="code" data-run><pre><code>from sklearn.datasets import load_wine
+from scipy.spatial.distance import mahalanobis
+from scipy.stats import chi2
+
+wine = load_wine(as_frame=True).frame
+X = wine.loc[wine["target"] == 1, ["alcohol", "malic_acid", "color_intensity"]].values
+
+mean = X.mean(axis=0)
+inv_cov = np.linalg.inv(np.cov(X, rowvar=False))        # 열이 변수
+d = np.array([mahalanobis(x, mean, inv_cov) for x in X])
+
+limit = np.sqrt(chi2.ppf(0.975, df=X.shape[1]))         # 변수 3개
+print(round(limit, 2), (d &gt; limit).sum(), round(d.max(), 2))   # 3.06 3 4.1</code></pre></div>
+<p class="note">자유도는 <b>변수 개수</b>인 3이에요. 데이터가 정규분포가 아니면 97.5%라는 비율은 정확하지 않으니 이상치 <b>후보</b>로만 봐요. 거리의 제곱을 주는 함수를 썼다면 √를 씌우거나 기준을 <code>chi2.ppf(0.975, 3)</code>으로 맞춰요.</p>
+</details>
+
 <h3>실기 작업형 3유형 (통계 검정·회귀)</h3>
 <p>실제 시험은 2문제예요. 네 가지 형태를 연습하세요. 반올림은 따로 말이 없으면 소수 셋째 자리까지예요.</p>
 <div class="code" data-run><pre><code>dia = load_diabetes(as_frame=True, scaled=False).frame       # 442명, target은 1년 후 진행 정도
@@ -3407,7 +3713,7 @@ print(res.expected_freq[1, 1])                               # (3) 49.5  (= 99 �
 </details>
 </div></section>
 
-<footer class="band"><div class="wrap"><p class="note">대전바이오융합 바이오메디컬 인공지능 과정 · Python 수업 학습노트 · 1부 2026-12-08 · 2부 2026-12-09 · 3부 2026-12-10 · 4부 2026-12-11 · 5부 2026-12-14 · 6부 2026-12-15 · 7부 2026-12-16 · 8부 2026-12-17 · 9부 2026-12-22 · 10부 2026-12-23 · 11부 2026-12-24 · NumPy 2.5, Matplotlib 3.11, SciPy 1.18, pandas 3.0, DuckDB 2.0, scikit-learn 1.9 기준으로 결과를 확인했어요. R 노트: <a href="https://jaesoon546.github.io/R/">jaesoon546.github.io/R</a></p></div></footer>
+<footer class="band"><div class="wrap"><p class="note">대전바이오융합 바이오메디컬 인공지능 과정 · Python 수업 학습노트 · 1부 2026-12-08 · 2부 2026-12-09 · 3부 2026-12-10 · 4부 2026-12-11 · 5부 2026-12-14 · 6부 2026-12-15 · 7부 2026-12-16 · 8부 2026-12-17 · 9부 2026-12-22 · 10부 2026-12-23 · 11부 2026-12-24 · 12부 2026-12-28 · NumPy 2.5, Matplotlib 3.11, SciPy 1.18, pandas 3.0, DuckDB 2.0, scikit-learn 1.9 기준으로 결과를 확인했어요. R 노트: <a href="https://jaesoon546.github.io/R/">jaesoon546.github.io/R</a></p></div></footer>
 
 <script>
 {
@@ -3983,6 +4289,60 @@ const fmt=(v,d=2)=>{const r=Math.abs(v)<0.5*Math.pow(10,-d)?0:v;return r.toFixed
     q('smA').addEventListener('click',()=>{const s=get();if(Math.max(...s)<=5){msg='모두 1씩 올렸는데 확률은 그대로예요. 소프트맥스는 점수의 차이만 봐요.';set(s.map(v=>v+1))}else{msg=full;draw()}});
     q('smB').addEventListener('click',()=>{const s=get();if(Math.max(...s.map(Math.abs))<=3){msg='점수 차이가 두 배가 되어 1등을 더 확신해요.';set(s.map(v=>v*2))}else{msg=full;draw()}});
     q('smC').addEventListener('click',()=>{msg='아는 것이 없으면 똑같이 나눠 가져요.';set([0,0,0])});q('smD').addEventListener('click',()=>set(I0));redraw.push(draw);
+  }
+  /* ===== 12부: 마할라노비스 · 감염 유형 진단 · K-means/DBSCAN ===== */
+  {
+    const K=22;let p=[3,-3],sd=5;const u=()=>{sd=sd*16807%2147483647;return sd/2147483647},Z=[...Array(140)].map(()=>{const a=Math.sqrt(-2*Math.log(u())),t=6.2832*u();return[a*Math.cos(t),a*Math.sin(t)]});
+    const draw=()=>{const r=+q('mhR').value,sy=+q('mhS').value,sx=2.2,a=sx*sx,d=sy*sy,b=r*sx*sy,t=.5*Math.atan2(2*b,a-d),c=Math.cos(t),s=Math.sin(t),l1=a*c*c+2*b*c*s+d*s*s,l2=a+d-l1;
+      const M=(f,x)=>{const A=c*x[0]+s*x[1],B=-s*x[0]+c*x[1],m=f(l1)*A,n=f(l2)*B;return[c*m-s*n,s*m+c*n]},up=x=>M(Math.sqrt,x),dn=x=>M(v=>1/Math.sqrt(v),x);
+      const L=x=>[160+x[0]*K,160-x[1]*K],R=x=>[160+x[0]*46,160-x[1]*46],path=(g,k)=>{let h='';for(let i=0;i<=72;i++){const w=i/72*6.28319,e=g([k*Math.cos(w),k*Math.sin(w)]);h+=(i?'L':'M')+e[0].toFixed(1)+' '+e[1].toFixed(1)}return h+'Z'};
+      const w=dn(p),dm=Math.hypot(...w),de=Math.hypot(...p);
+      for(const[id,T_,pt,g]of[['mhA',L,p,x=>L(up(x))],['mhW',R,w,R]]){let h='<rect width="320" height="320" fill="transparent"/>';Z.forEach(z=>{const e=g(z);h+=`<circle cx="${e[0].toFixed(1)}" cy="${e[1].toFixed(1)}" r="2.5" style="fill:var(--mute)" opacity=".5"/>`});
+        [1,2,3].forEach(k=>{h+=`<path d="${path(g,k)}" fill="none" style="stroke:var(--col)" stroke-width="1.6"/>`});
+        if(id==='mhA')h+=`<circle cx="160" cy="160" r="${de*K}" fill="none" style="stroke:var(--row)" stroke-dasharray="5 4"/>`;
+        const e=T_(pt);h+=`<line x1="160" y1="160" x2="${e[0]}" y2="${e[1]}" style="stroke:var(--row)" stroke-width="2.4"/><circle cx="160" cy="160" r="4" style="fill:var(--ink)"/><circle cx="${e[0]}" cy="${e[1]}" r="7" style="fill:var(--row)"/>`;q(id).innerHTML=h}
+      q('mhRv').textContent=r.toFixed(1);q('mhSv').textContent=sy.toFixed(1);q('mhE').textContent=de.toFixed(2);q('mhD').textContent=dm.toFixed(2);
+      q('mhNote').textContent=`점 (${p[0].toFixed(1)}, ${p[1].toFixed(1)}). 파란 선은 마할라노비스 거리 1, 2, 3이고 붉은 점선은 유클리드 거리가 같은 곳이에요. `+(dm<1.5?'이 무리에서 흔한 위치예요.':dm<2.72?'조금 벗어났지만 있을 수 있는 위치예요.':'2.72를 넘어서 이 무리에서는 드문 위치예요.')+(Math.abs(r)<.05?' 상관이 0이면 타원이 기울지 않아요.':'')};
+    ['mhR','mhS'].forEach(i=>q(i).addEventListener('input',draw));document.querySelectorAll('#mhB .btn').forEach(b=>b.onclick=()=>{p=b.dataset.p.split(',').map(Number);draw()});
+    q('mhA').style.cursor='crosshair';q('mhA').onclick=e=>{const b=q('mhA').getBoundingClientRect(),f=320/b.width;p=[((e.clientX-b.left)*f-160)/K,(160-(e.clientY-b.top)*f)/K];draw()};redraw.push(draw);
+  }
+  {
+    const G={V:[[42,33],[57,29],[38,39],[43,40],[30,45],[58,39]],B:[[61,67],[70,60],[55,62],[74,75],[56,55],[72,70]]},S={};
+    for(const k in G){const d=G[k],n=d.length,m=[0,1].map(j=>d.reduce((s,r)=>s+r[j],0)/n),c=(i,j)=>d.reduce((s,r)=>s+(r[i]-m[i])*(r[j]-m[j]),0)/(n-1);S[k]={m,a:c(0,0),b:c(0,1),d:c(1,1)}}
+    const md=(s,x)=>{const e=x[0]-s.m[0],f=x[1]-s.m[1];return Math.sqrt((s.d*e*e-2*s.b*e*f+s.a*f*f)/(s.a*s.d-s.b*s.b))};window.__inf12=(c,p)=>[md(S.V,[c,p]),md(S.B,[c,p])];
+    const draw=()=>{const x=[+q('ifC').value,+q('ifP').value],v=md(S.V,x),b=md(S.B,x),ev=Math.hypot(x[0]-S.V.m[0],x[1]-S.V.m[1]),eb=Math.hypot(x[0]-S.B.m[0],x[1]-S.B.m[1]),th=T(),C={V:th.row,B:th.col};
+      const {c,w,h}=setupCanvas(q('ifCv2'),380),P=40,X=a=>P+(a-15)/80*(w-P-12),Y=a=>h-34-(a-15)/75*(h-48);
+      c.font=F;c.fillStyle=th.mute;c.strokeStyle=th.rule;c.lineWidth=1;for(let i=20;i<=80;i+=20){c.beginPath();c.moveTo(P,Y(i));c.lineTo(w-12,Y(i));c.stroke();c.fillText(i,14,Y(i)+4);c.fillText(i,X(i)-7,h-16)}c.fillText('CRP →',w-52,h-2);c.fillText('PCT ↑',4,12);
+      c.save();c.beginPath();c.rect(P,14,w-P-12,h-48);c.clip();
+      for(const k in S){const s=S[k],l=Math.sqrt(s.a),l2=s.b/l,l3=Math.sqrt(s.d-l2*l2);[1,2,2.72].forEach((r,i)=>{const pts=[];for(let t=0;t<=72;t++){const g=t/72*6.28319,co=r*Math.cos(g),si=r*Math.sin(g);pts.push([X(s.m[0]+l*co),Y(s.m[1]+l2*co+l3*si)])}line(c,pts,C[k],i===2?2.2:1,i===2?[6,4]:[])})}
+      for(const k in S){c.fillStyle=C[k];c.strokeStyle=C[k];G[k].forEach(r=>mark(c,k==='V'?0:1,X(r[0]),Y(r[1]),5));mark(c,2,X(S[k].m[0]),Y(S[k].m[1]),9);line(c,[[X(x[0]),Y(x[1])],[X(S[k].m[0]),Y(S[k].m[1])]],C[k],1.4,[3,4])}
+      c.fillStyle=th.ink;c.beginPath();for(let i=0;i<10;i++){const r=i%2?4.5:11,g=-Math.PI/2+i*Math.PI/5;c[i?'lineTo':'moveTo'](X(x[0])+r*Math.cos(g),Y(x[1])+r*Math.sin(g))}c.closePath();c.fill();c.restore();
+      const best=v<b?'Viral':'Bacterial',eu=ev<eb?'Viral':'Bacterial',hold=Math.min(v,b)>2.7162;
+      q('ifCv').textContent=x[0];q('ifPv').textContent=x[1];q('ifV').textContent=v.toFixed(2);q('ifB').textContent=b.toFixed(2);q('ifE').textContent=eu;q('ifR').textContent=hold?'판정 보류':best;
+      q('ifNote').textContent='● Viral  ■ Bacterial  ▲ 중심  ★ 새 환자. 굵은 점선은 거리 2.72예요. '+(hold?'가까운 쪽도 2.72를 넘어서 어느 유형이라고 말하기 어려워요.':eu!==best?`유클리드로는 ${eu}이 더 가깝지만(${Math.min(ev,eb).toFixed(1)} 대 ${Math.max(ev,eb).toFixed(1)}), 퍼진 방향까지 보면 ${best} 쪽이에요.`:'두 거리의 판단이 같아요. PCT를 50 근처로 옮겨 경계를 찾아보세요.')};
+    ['ifC','ifP'].forEach(i=>q(i).addEventListener('input',draw));redraw.push(draw);
+  }
+  {
+    const D=(()=>{let r=7;const u=()=>{r=r*16807%2147483647;return r/2147483647},n=()=>Math.sqrt(-2*Math.log(u()))*Math.cos(6.2832*u()),b=[],m=[];[[-.43,.34],[.43,.34],[0,-.37]].forEach(o=>{for(let i=0;i<40;i++)b.push([o[0]+n()*.11,o[1]+n()*.11])});b.push([-.86,-.57],[.89,-.6],[0,.74]);for(let i=0;i<60;i++){const a=Math.PI*i/59;m.push([(Math.cos(a)-.5)/1.75+n()*.028,(Math.sin(a)-.25)/1.75+n()*.028],[(.5-Math.cos(a))/1.75+n()*.028,(.25-Math.sin(a))/1.75+n()*.028])}return{b,m}})(),C=['var(--row)','var(--col)','var(--t2)','var(--t3)','var(--t1)'],GR='var(--mute)';
+    let ds='b',mt='k',c=[],lb=[],ph=0,it=0,seed=1,pk=-1;
+    const X=p=>340+p[0]*330,ky=()=>ds==='b'?235:330,Y=p=>200-p[1]*ky(),di=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),rnd=()=>{seed=seed*16807%2147483647;return seed/2147483647};
+    const init=()=>{const P=D[ds],K=+q('clN').value,s=new Set();while(s.size<K)s.add(Math.floor(rnd()*P.length));c=[...s].map(i=>P[i].slice());lb=P.map(()=>-1);ph=0;it=0};
+    const asg=()=>{const n=D[ds].map(p=>{let b=0;c.forEach((o,i)=>{if(di(p,o)<di(p,c[b]))b=i});return b}),ch=n.some((v,i)=>v!==lb[i]);lb=n;return ch},mv=()=>{c=c.map((o,i)=>{const m=D[ds].filter((_,j)=>lb[j]===i);return m.length?[0,1].map(a=>m.reduce((s,p)=>s+p[a],0)/m.length):o})};
+    const step=()=>{if(ph===0){if(!asg())ph=2;else{it++;ph=1}}else if(ph===1){mv();ph=0}},wss=()=>D[ds].reduce((s,p,i)=>s+(lb[i]<0?0:di(p,c[lb[i]])**2),0);
+    const db=()=>{const P=D[ds],e=+q('clP').value,m=+q('clQ').value,N=P.map(p=>P.map((o,j)=>di(p,o)<=e+1e-12?j:-1).filter(j=>j>=0)),co=N.map(n=>n.length>=m),L=P.map(()=>-1);let k=0;P.forEach((_,i)=>{if(!co[i]||L[i]>=0)return;const st=[i];L[i]=k;while(st.length){const a=st.pop();if(co[a])N[a].forEach(j=>{if(L[j]<0){L[j]=k;st.push(j)}})}k++});return{L,co,k,N}};
+    window.__cl12={D,db,wss,get lb(){return lb}};
+    const draw=()=>{const P=D[ds];let h='';q('clK').hidden=mt!=='k';q('clB').hidden=mt==='k';q('clNv').textContent=q('clN').value;q('clPv').textContent=(+q('clP').value).toFixed(2);q('clQv').textContent=q('clQ').value;
+      if(mt==='k'){P.forEach((p,i)=>{if(lb[i]>=0)h+=`<line x1="${X(p)}" y1="${Y(p)}" x2="${X(c[lb[i]])}" y2="${Y(c[lb[i]])}" style="stroke:${C[lb[i]]}" stroke-width=".6" opacity=".45"/>`});P.forEach((p,i)=>h+=`<circle cx="${X(p)}" cy="${Y(p)}" r="5" style="fill:${lb[i]<0?GR:C[lb[i]]}"/>`);c.forEach((o,i)=>h+=`<path d="M${X(o)-11} ${Y(o)-11}l22 22m0 -22l-22 22" style="stroke:var(--bg)" stroke-width="10"/><path d="M${X(o)-10} ${Y(o)-10}l20 20m0 -20l-20 20" style="stroke:${C[i]}" stroke-width="5"/>`);
+        q('clNote').textContent=ph===2?`더 바뀌는 점이 없어서 끝났어요. 배정 ${it}번, WSS ${wss().toFixed(2)}. `+(ds==='m'?'초승달을 곧게 잘라 버려요. DBSCAN과 비교해 보세요.':'이상치 3개도 어느 군집엔가 들어가요.'):ph===1?`${it}번째 배정: 가까운 중심의 색으로 칠했어요. WSS ${wss().toFixed(2)}. 다음은 중심 이동이에요.`:it?`중심(×)을 각 색의 평균으로 옮겼어요. WSS ${wss().toFixed(2)}. 다음은 다시 배정이에요.`:'중심(×)을 무작위 점에 놓았어요. "다음 단계"를 눌러 보세요.'}
+      else{const r=db(),e=+q('clP').value;if(pk>=0&&P[pk])h+=`<ellipse cx="${X(P[pk])}" cy="${Y(P[pk])}" rx="${e*330}" ry="${e*ky()}" fill="none" style="stroke:var(--ink)" stroke-dasharray="4 4"/>`;
+        P.forEach((p,i)=>{const o=r.L[i]<0,k=o?GR:C[r.L[i]%5];h+=o?`<path d="M${X(p)-5} ${Y(p)-5}l10 10m0 -10l-10 10" style="stroke:${k}" stroke-width="2"/>`:`<circle cx="${X(p)}" cy="${Y(p)}" r="5" style="fill:${r.co[i]?k:'var(--bg)'};stroke:${k}" stroke-width="2"/>`;h+=`<circle cx="${X(p)}" cy="${Y(p)}" r="12" fill="transparent" data-i="${i}"/>`});
+        const n=r.L.filter(v=>v<0).length,cn=r.co.filter(Boolean).length;q('clNote').textContent=`군집 ${r.k}개. 핵심점(채운 원) ${cn}, 경계점(빈 원) ${P.length-cn-n}, 노이즈(×) ${n}. `+(pk>=0?`고른 점의 반경 안에 ${r.N[pk].length}개(자신 포함)가 있어요.`:'점을 누르면 반경이 보여요.')}
+      q('clV').innerHTML=h};
+    document.querySelectorAll('#clD .btn').forEach(b=>b.onclick=()=>{ds=b.dataset.k;press('clD',ds);pk=-1;q('clN').value=ds==='b'?3:2;init();draw()});
+    document.querySelectorAll('#clM .btn').forEach(b=>b.onclick=()=>{mt=b.dataset.k;press('clM',mt);draw()});
+    q('clN').addEventListener('input',()=>{init();draw()});q('clS').onclick=()=>{step();draw()};q('clE').onclick=()=>{let n=0;while(ph!==2&&n++<200)step();draw()};q('clR').onclick=()=>{init();draw()};
+    ['clP','clQ'].forEach(i=>q(i).addEventListener('input',draw));q('clV').onclick=e=>{const i=e.target.dataset&&e.target.dataset.i;if(mt==='d'&&i!==undefined){pk=+i;draw()}};
+    init();redraw.push(draw);
   }
   const all=()=>redraw.forEach(f=>f());all();
   addEventListener('resize',all);matchMedia('(prefers-color-scheme: dark)').addEventListener('change',all);
