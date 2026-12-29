@@ -2778,6 +2778,24 @@ with open("m.pkl", "wb") as f: pickle.dump(model, f)   # 파이썬 기본 내장
 <li><b>Σ⁻¹</b>: 많이 퍼진 방향의 차이는 작게, 좁은 방향의 차이는 크게 바꿔요.</li>
 <li><b>(x − μ)ᵀ를 한 번 더 곱하고 √</b>: 숫자 하나로 만들어 거리로 되돌려요.</li>
 </ol>
+<h3>공식 속에 "회전"과 "나누기"가 들어 있어요</h3>
+<p>마할라노비스 거리는 <b>데이터가 퍼진 방향으로 회전한 뒤, 퍼진 만큼 나눠서</b> 잰 유클리드 거리예요. 회전만으로는 거리가 바뀌지 않고, 나눌 때 바뀌어요.</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th>단계</th><th>식</th><th>뜻</th></tr></thead>
+<tbody>
+<tr><td>1. 분해</td><td>Σ = V Λ Vᵀ</td><td>V는 퍼진 방향(고유벡터), Λ는 방향마다의 분산 λ(고유값)</td></tr>
+<tr><td>2. 회전</td><td>z = Vᵀ (x − μ)</td><td>퍼진 방향에 축을 맞춰요. 길이는 그대로예요</td></tr>
+<tr><td>3. 나누기</td><td><b>D = √( z₁²/λ₁ + z₂²/λ₂ + … )</b></td><td>축마다 표준편차 √λ로 나눈 뒤 거리를 재요</td></tr>
+</tbody></table></div>
+<div class="tbl"><table class="stack">
+<thead><tr><th>기호</th><th>읽기</th><th>뜻</th><th>코드</th></tr></thead>
+<tbody>
+<tr><td>μ</td><td>뮤</td><td>평균(중심)</td><td><code>X.mean(axis=0)</code></td></tr>
+<tr><td>σ</td><td>시그마(소문자)</td><td>표준편차</td><td><code>X.std(axis=0, ddof=1)</code></td></tr>
+<tr><td>Σ</td><td>시그마(대문자)</td><td>공분산 행렬</td><td><code>np.cov(X, rowvar=False)</code></td></tr>
+<tr><td>λ</td><td>람다</td><td>고유값, 그 방향의 분산</td><td><code>np.linalg.eigh(cov)</code></td></tr>
+</tbody></table></div>
+<p class="note">수열의 Σ(모두 더하기)와 글자만 같아요. 여기서는 공분산 행렬의 이름이에요. 변수가 1개일 때 σ²로 나누던 것이, 여러 개일 때는 Σ⁻¹을 곱하는 것으로 바뀌어요.</p>
 <h3>왼쪽의 타원이 오른쪽에서는 원이 돼요</h3>
 <p>퍼진 모양을 둥글게 펴는 것을 화이트닝이라고 해요. <b>펴 놓은 공간에서 잰 평범한 유클리드 거리가 바로 마할라노비스 거리</b>예요. 상관계수를 바꾸고, 왼쪽 그림을 눌러 점을 옮겨 보세요.</p>
 <div class="rxform"><label for="mhR">상관계수 <b id="mhRv"></b></label><input type="range" id="mhR" min="-0.9" max="0.9" step="0.1" value="0.8"></div>
@@ -2813,6 +2831,48 @@ d2 = EmpiricalCovariance().fit(X).mahalanobis(X)       # sklearn: 여러 점, �
 <div><h3 style="margin-top:0">스케일링은 필요 없어요</h3>
 <p>역공분산이 단위 차이를 이미 없애요. 유방암 데이터로 확인하니 표준화 전후의 거리와 예측이 모두 같았어요. 표준화해도 해롭지는 않지만, 새 데이터에도 <b>같은 scaler</b>를 써야 해요. KNN과 유클리드 거리에는 스케일링이 꼭 필요해요.</p></div>
 </div>
+<h3>손으로 계산해 보기</h3>
+<p>점 5개 (1, 2), (2, 1), (3, 3), (4, 5), (5, 4)가 있어요. 새 점 <b>A(6, 6)</b>과 <b>B(6, 0)</b> 중 어느 쪽이 더 이상할까요? 유클리드 거리는 둘 다 √18 = 4.24예요.</p>
+<p><b>① 중심</b>: x와 y의 평균이 모두 15 ÷ 5 = 3이라 μ = (3, 3)이에요.</p>
+<p><b>② 공분산</b>: 중심과의 차이를 제곱하고 곱해서 더한 뒤 n − 1 = 4로 나눠요.</p>
+<div class="tbl"><table>
+<thead><tr><th>점</th><th>x − 3</th><th>y − 3</th><th>x차이²</th><th>y차이²</th><th>x차이 × y차이</th></tr></thead>
+<tbody>
+<tr><td>(1, 2)</td><td>−2</td><td>−1</td><td>4</td><td>1</td><td>2</td></tr>
+<tr><td>(2, 1)</td><td>−1</td><td>−2</td><td>1</td><td>4</td><td>2</td></tr>
+<tr><td>(3, 3)</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>(4, 5)</td><td>1</td><td>2</td><td>1</td><td>4</td><td>2</td></tr>
+<tr><td>(5, 4)</td><td>2</td><td>1</td><td>4</td><td>1</td><td>2</td></tr>
+<tr><td><b>합</b></td><td>0</td><td>0</td><td><b>10</b></td><td><b>10</b></td><td><b>8</b></td></tr>
+</tbody></table></div>
+<p><b>③ 역행렬</b>: 2×2는 대각선끼리 바꾸고, 나머지는 부호를 바꾸고, 행렬식으로 나눠요.</p>
+<div class="code"><pre><code>Σ   = [2.5  2.0]
+      [2.0  2.5]
+
+행렬식 = 2.5×2.5 − 2×2 = 2.25
+
+Σ⁻¹ = [ 2.5  −2.0] ÷ 2.25
+      [−2.0   2.5]</code></pre></div>
+<p><b>④ A의 거리</b>: 역행렬에 차이를 곱하고, 차이를 한 번 더 곱해 더해요.</p>
+<div class="code"><pre><code>A − μ = (3, 3)
+첫째 칸: ( 2.5×3 − 2×3) ÷ 2.25 = 2/3
+둘째 칸: (−2×3 + 2.5×3) ÷ 2.25 = 2/3
+D² = 3 × 2/3 + 3 × 2/3 = 4   →   D = 2</code></pre></div>
+<p><b>⑤ B는 직접</b>: B − μ = (3, −3)으로 ④만 다시 하면 돼요. A보다 클지 작을지 먼저 예상해 보세요.</p>
+<details><summary>B의 풀이</summary><p>첫째 칸: (2.5×3 + 2×3) ÷ 2.25 = 6<br>둘째 칸: (−2×3 − 2.5×3) ÷ 2.25 = −6<br>D² = 3 × 6 + (−3) × (−6) = 36 → <b>D = 6</b><br>점들이 오른쪽 위로 늘어서 있어, 그 흐름을 거스르는 B가 3배 더 멀어요.</p></details>
+<details><summary>회전과 나누기로 다시 풀기</summary><p>Σ의 고유값은 ↗ 방향 4.5, ↘ 방향 0.5예요. A는 ↗ 방향으로만 √18만큼 떨어져 √(18 ÷ 4.5) = 2, B는 ↘ 방향으로만 떨어져 √(18 ÷ 0.5) = 6이에요. 위와 같은 답이 나와요.</p></details>
+<details><summary>코드로 확인하기</summary>
+<div class="code"><pre><code>import numpy as np
+from scipy.spatial.distance import mahalanobis
+
+P = np.array([[1, 2], [2, 1], [3, 3], [4, 5], [5, 4]])
+mu = P.mean(axis=0)
+cov = np.cov(P, rowvar=False)
+lam, V = np.linalg.eigh(cov)                  # [0.5 4.5], 방향
+for x in [np.array([6, 6]), np.array([6, 0])]:
+    z = V.T @ (x - mu)                        # 회전
+    d = np.sqrt((z ** 2 / lam).sum())         # 나누고 거리 재기
+    print(d, mahalanobis(x, mu, np.linalg.inv(cov)))</code></pre></div></details>
 <h3>개념 확인</h3>
 <details><summary>변수들의 상관이 0이고 분산이 모두 1이면 마할라노비스 거리는 무엇과 같아지나요?</summary><p>유클리드 거리예요. Σ가 단위행렬이라 역행렬을 곱해도 아무것도 바뀌지 않아요.</p></details>
 <details><summary>변수가 1개이고 평균 50, 표준편차 5일 때 값 60의 거리는?</summary><p>|60 − 50| ÷ 5 = 2. z점수의 크기와 같아요.</p></details>
