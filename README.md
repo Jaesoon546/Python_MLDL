@@ -26,7 +26,7 @@ R 수업을 마치고 NumPy부터 다시 시작했어요. 수업 진도에 맞�
 
 **[학습노트 열기 → jaesoon546.github.io/Python_MLDL](https://jaesoon546.github.io/Python_MLDL/)** (원본: [index.html](index.html))
 
-수업 코드를 개념 중심으로 다시 정리한 한 페이지 노트예요. [R 학습노트](https://jaesoon546.github.io/R/)와 같은 디자인과 색 규칙(빨강 = 행·앞 피연산자, 파랑 = 열·뒤 피연산자)을 써요. 값을 직접 바꿔 보는 그림(axis 집계, strides 계산기, 슬라이싱, 브로드캐스팅 판정, 극값·변곡점 탐색, 과적합 비교, loc·iloc 비교, pandas ↔ SQL 탐색, merge 방식 비교, 이상치 기준 비교, 카이제곱 계산기, AR(1)과 정상성, Lasso·Ridge 계수, 다항 회귀 차수·규제, 교차검증 분할, 두 벡터의 거리, 나무의 질문 고르기, 결정 경계와 규제, 임계값과 혼동행렬, 테일러 근사, XGBoost 잎의 값, 조기 종료, 시그모이드·소프트맥스, 마할라노비스 거리와 화이트닝, 감염 유형 진단, K-means·DBSCAN, 덴드로그램 자르기), R ↔ Python 대응표, 명령어 모음, 정답이 있는 확인 문제가 들어 있어요.
+수업 코드를 개념 중심으로 다시 정리한 한 페이지 노트예요. [R 학습노트](https://jaesoon546.github.io/R/)와 같은 디자인과 색 규칙(빨강 = 행·앞 피연산자, 파랑 = 열·뒤 피연산자)을 써요. 값을 직접 바꿔 보는 그림(axis 집계, strides 계산기, 슬라이싱, 브로드캐스팅 판정, 극값·변곡점 탐색, 과적합 비교, loc·iloc 비교, pandas ↔ SQL 탐색, merge 방식 비교, 이상치 기준 비교, 카이제곱 계산기, AR(1)과 정상성, Lasso·Ridge 계수, 다항 회귀 차수·규제, 교차검증 분할, 두 벡터의 거리, 나무의 질문 고르기, 결정 경계와 규제, 임계값과 혼동행렬, 테일러 근사, XGBoost 잎의 값, 조기 종료, 시그모이드·소프트맥스, 마할라노비스 거리와 화이트닝, 감염 유형 진단, K-means·DBSCAN, 덴드로그램 자르기, 직선거리와 종이를 따라간 거리), R ↔ Python 대응표, 명령어 모음, 정답이 있는 확인 문제가 들어 있어요.
 
 | 부 | 내용 |
 |---|---|
@@ -43,7 +43,8 @@ R 수업을 마치고 NumPy부터 다시 시작했어요. 수업 진도에 맞�
 | 11부 머신러닝 3일차 (12/24) | XGBoost: objective와 규제, **★ 테일러 급수·뉴턴법·잎의 값**(숫자 네 개로 손계산), 학습 곡선과 조기 종료, DMatrix·tree_method, 시그모이드와 소프트맥스, `xgb.train`과 `XGBClassifier` 비교, 특성 중요도·DART |
 | 12부 머신러닝 4일차 (12/28) | KNN(손계산, k와 스케일, KDTree·그래프), **★ 마할라노비스 거리**(z점수의 확장, 회전·나누기 공식, 손계산, 화이트닝, 카이제곱 기준, scipy·sklearn 차이), 감염 유형 진단과 심장질환 이상 탐지(코드 수정 과정), 네 모델의 판단 과정 비교, K-means·DBSCAN(WSS·실루엣), LOF·Isomap, 얼굴 데이터 PCA, 1D CNN과 단순 모델 비교 |
 | 13부 머신러닝 5일차 (12/29) | 군집 분석: K-means로 임시 정답 만들기(실루엣으로 K 선택, 군집 번호와 실제 라벨 맞추기, 정확도의 뜻), 이미지 벡터 양자화, 원형 이상치 제거, PCA + K-means와 실루엣 함정, 병합 군집(연결 방법·덴드로그램), DBSCAN의 점별 역할과 `eps`, **★ GMM·AIC·BIC**, 데이터 모양으로 방법 고르기 |
-| 복습·시험 대비 | R ↔ Python 대응표, 명령어 모음, 확인 문제 128문항(1~13부), **빅데이터분석기사 형식 문제**(필기형 46문항, 실기 1유형 5문제·2유형 5문제·3유형 4문제와 풀이) |
+| 14부 머신러닝 6일차 (12/30) | 차원 축소: 고유값·SVD와 저차원 복원, PCA의 속(공분산·SVD와 비교), MNIST 95% 복원·노이즈 제거, IncrementalPCA와 memmap, **★ 다양체 학습**(MDS·LLE·Isomap), UMAP·LDA·ICA, 목적으로 방법 고르기, 벡터 DB |
+| 복습·시험 대비 | R ↔ Python 대응표, 명령어 모음, 확인 문제 138문항(1~14부), **빅데이터분석기사 형식 문제**(필기형 46문항, 실기 1유형 5문제·2유형 5문제·3유형 4문제와 풀이) |
 
 ## 폴더 구조
 
@@ -64,6 +65,7 @@ Python_MLDL/
 │   ├── Python_programing_11.py     # XGBoost (DMatrix·조기 종료·XGBClassifier)
 │   ├── Python_programing_12.py     # KNN·LOF·PCA·마할라노비스 거리·1D CNN
 │   ├── Python_programing_13.py     # 군집 분석: K-means·병합 군집·DBSCAN·GMM
+│   ├── Python_programing_14.py     # 차원 축소: SVD·PCA·다양체 학습·LDA·ICA
 │   ├── exam_prep/                  # 빅데이터분석기사 형식 대비 문제 풀이
 │   │   └── bigdata_ml1_solutions.py
 │   └── timeseries_extra/           # 수업 내용을 정리해 다시 만든 노트북
@@ -98,6 +100,7 @@ Python_MLDL/
 | 12/24 | [Python_programing_11.py](python_begin/Python_programing_11.py) | 머신러닝: XGBoost | DMatrix(slice·저장·가중치), QuantileDMatrix, iris 다중 분류(`xgb.train`), `output_margin`과 softmax 직접 계산, `save_config`, `evals_result` 학습 곡선, 특성 중요도·나무 그림, DART, 조기 종료, XGBClassifier·`predict_proba` |
 | 12/28 | [Python_programing_12.py](python_begin/Python_programing_12.py) | 머신러닝: 거리 기반 방법 | KDTree·NearestNeighbors와 손계산, KNN 분류(GridSearchCV)·회귀, joblib·pickle, KNN 그래프·인접행렬, Isomap, LOF, LFW 얼굴 1-NN·PCA(whiten·복원), 마할라노비스 거리(scipy·sklearn)와 분류기 클래스, 심장질환 이상 탐지, CRP·PCT 감염 유형 진단, 유방암 진단과 네 모델의 결정 경계·판단 과정, 지니 중요도 상위 특징과 1D CNN 교차검증 |
 | 12/29 | [Python_programing_13.py](python_begin/Python_programing_13.py) | 머신러닝: 군집 분석 | iris K-means(K 비교·WSS·실루엣 그림), 유방암 데이터 `select_best_k`와 군집 번호로 배운 랜덤 포레스트·정답 검토, 연꽃·china.jpg 벡터 양자화와 `recreate_image`, 상위 5% 원형 이상치 제거, 손글씨·iris PCA + K-means, 연결 방법 비교와 덴드로그램, make_moons DBSCAN·Core/Border 확인, GMM(AIC·BIC·타원·실루엣) |
+| 12/30 | [Python_programing_14.py](python_begin/Python_programing_14.py) | 머신러닝: 차원 축소 | chromadb 벡터 검색, 고유값(공식·거듭제곱법)과 SVD, 추천·단어-문서 행렬 복원, iris PCA, 공분산·SVD로 PCA 확인, Kernel PCA, MNIST PCA 95% 복원·노이즈 제거와 `show_images`, IncrementalPCA·memmap, HELLO 점 데이터로 MDS·LLE·Isomap·UMAP, 와인 LDA, FastICA 신호 분리, 팀과제용 뇌파 데이터 불러오기 |
 | 12/16~17 | [timeseries_extra/](python_begin/timeseries_extra/) | 정리 노트북 | 수업 질문을 바탕으로 다시 만든 실행 완료 노트북: 맥주 SARIMA 전체 흐름(검정 → 탐색 → 진단 → 미래 24개월), 푸리에 K 비교, 주가 VAR 11단계 |
 
 ## 과제 assignment/
@@ -136,6 +139,7 @@ python assignment/services_311/services_311_analysis.py data/services.csv
 | 11 | `xgboost`(수업 3.4.1), `scikit-learn`, `numpy`, `pandas`, `matplotlib`, `seaborn`, `scipy`, `graphviz` | 나무 그림은 graphviz 프로그램과 파이썬 패키지가 둘 다 필요해요. xgboost 3.4.1로 끝까지 실행해 Colab과 같은 값이 나왔어요(시드 없는 난수 셀 제외). 3.5.0에서는 iris 다중 분류의 점수와 확률이 달라요. `data.dmatrix`, `train.buffer`를 실행 폴더에 저장해요 |
 | 12 | `scikit-learn`, `numpy`, `pandas`, `matplotlib`, `seaborn`, `scipy`, `networkx`, `joblib`, (`tensorflow`) | 얼굴 사진(`fetch_lfw_people`)은 처음 한 번 인터넷에서 내려받아요(약 200MB). 심장질환 셀은 수업 자료 `heart.csv`가 필요해요(저장소에는 올리지 않았어요). 얼굴 사진 셀은 Colab 실행 결과를 확인했고, 나머지 머신러닝 셀은 로컬에서도 실행해 Colab과 같은 값이 나왔어요. 1D CNN 교차검증은 몇 분 걸리고, 시드를 고정해도 환경에 따라 값이 조금 달라요. CRP·PCT 코드의 `multivariate_normal` 데이터는 연습용 가짜 데이터예요 |
 | 13 | `scikit-learn`, `numpy`, `pandas`, `matplotlib`, `seaborn`, `scipy`, `pillow`, `requests`, `mglearn` | 양자화 셀은 사진 `flowerimage.jpg`, `lenaimage.jpg`가 필요해요(저장소에는 올리지 않았어요). 다른 사진을 같은 이름으로 넣고 `DATA_DIR=경로/`로 지정해도 돼요. 처음부터 끝까지 로컬에서 오류 없이 실행했어요. 원형 이상치 셀은 시드가 없어 실행할 때마다 값이 달라요 |
+| 14 | `scikit-learn`, `numpy`, `pandas`, `matplotlib`, `seaborn`, `scipy`, `chromadb`, `tensorflow`, `umap-learn`, `mne[hdf5]` | 수업 환경은 scikit-learn 1.6.1이에요(`MDS(dissimilarity="precomputed")`). MNIST는 `tensorflow` 대신 같은 데이터 파일로 바꿔 실행해 확인했어요. 마지막 뇌파 셀은 약 1.6GB를 내려받아서 로컬에서는 실행하지 않았어요. 실행하면 현재 폴더에 `my_mnist.data`(약 188MB) 등이 생겨요 |
 | 과제 | `pandas`, `numpy`, `matplotlib`, `scipy`, `duckdb` | 실행 폴더의 `data/processed.cleveland.data`를 쓰고, 없으면 UCI에서 내려받아요. 결과로 `heart_cleveland_clean.csv`를 저장해요. 311 과제는 `services.csv` 경로를 인자로 주고, `figures/`에 그래프 2개를 저장해요 |
 
-NumPy 2.5.3 · Matplotlib 3.11 · SciPy 1.18 · pandas 3.0.5 · DuckDB 2.0.1 · scikit-learn 1.9.1 · seaborn 0.13.2 / Python 3에서 1~5·9·13일차 파일(9일차의 집값 데이터와 13일차의 사진은 대체 자료로 확인)과 과제, `exam_prep/`, `timeseries_extra/`가 처음부터 끝까지 오류 없이 실행되는 것을 확인했어요(statsmodels 0.15).
+NumPy 2.5.3 · Matplotlib 3.11 · SciPy 1.18 · pandas 3.0.5 · DuckDB 2.0.1 · scikit-learn 1.9.1 · seaborn 0.13.2 / Python 3에서 1~5·9·13일차 파일(9일차의 집값 데이터와 13일차의 사진은 대체 자료로 확인), 14일차 파일(scikit-learn 1.6.1, 뇌파 셀 제외)과 과제, `exam_prep/`, `timeseries_extra/`가 처음부터 끝까지 오류 없이 실행되는 것을 확인했어요(statsmodels 0.15).
